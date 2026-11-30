@@ -349,6 +349,14 @@ describe('posters', () => {
     expect(await loadSharePoster(poster('type=video&id=bad'), 'production', async () => json([]))).toEqual({ status: 404 })
   })
 
+  it('centres a larger text block when the poster has no cover (11-30 走查)', async () => {
+    const { readFileSync } = await import('node:fs')
+    const source = readFileSync('api/_lib/sharePoster.js', 'utf8')
+    // A spacer before the title only when there is no cover, so the text sits between the kind line and the QR card.
+    expect(source).toMatch(/const bare = !coverBytes\n\s*if \(bare\) children\.push\(node\('div', \{ flexGrow: 1, display: 'flex' \}, ''\)\)/)
+    expect(source).toMatch(/fontSize: story \? \(bare \? 92 : 76\)/)
+  })
+
   it('formats a track’s length in the sharer’s language', async () => {
     const track = async () => json([{ id: 1, title: '百字明', collection: '梵音与藏音', duration_seconds: 214, audio_url: 'https://music.buddhachat.online/audio/a.mp3' }])
     expect((await getSharePage(new URL('https://www.buddhachat.online/s/music/1?l=en'), 'production', track)).meta.description).toBe('梵音与藏音 · 4 min')
