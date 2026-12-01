@@ -19,6 +19,7 @@ import xuyunLettersNext from './xuyun-letters-next-20261009.json';
 import xuyunLettersFinal from './xuyun-letters-final-20261010.json';
 import xuyunEssaysShort from './xuyun-essays-short-20261010.json';
 import xuyunEssaysNext from './xuyun-essays-next-20261010.json';
+import supplementLibrary from './supplement-library-20261130.json';
 import additionalArticles from './article-index.json';
 import additionalCollections from './collection-index.json';
 import readingContent from './reading-content.json';
@@ -39,6 +40,7 @@ export const articleSummaries: MastersArticleSummary[] = [
   ...additionalArticles,
   ...louYulieOriginals.articles,
   ...yinshunLibrary.articles,
+  ...supplementLibrary.articles,
   ...louYulieReading.chapters.map(({ id, book_id, person_id, title, author, source_sha256, text_version, source_order, paragraphs }) =>
     ({ id, book_id, person_id, title, author, source_sha256, text_version, source_order, paragraph_count: paragraphs.length })),
 ];
@@ -94,9 +96,10 @@ export const collections = [
     ...collection,
     ...xuyunEssaysNext.collection_updates.find(update => update.id === collection.id),
   })),
-  ...bibliographicCollections,
   ...louYulieReading.collections,
   ...louYulieOriginals.collections,
+  ...supplementLibrary.collections,
+  ...bibliographicCollections,
 ];
 
 export type MastersArticle = typeof articles[number];
