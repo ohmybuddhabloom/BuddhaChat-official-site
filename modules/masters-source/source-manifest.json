@@ -1,7 +1,7 @@
 {
   "sourceRepository": "https://github.com/ohmybuddhabloom/buddhachat-rn-expo-claude-to-codex",
-  "baseCommit": "27756dce29f1aaf31738081f56e39d19bfed1381",
-  "sourceState": "synced-shared-masters-62-people-regions-supplement-library-from-staging-27756dce; preserves-official-site-staging-people-overlay",
+  "baseCommit": "6ada10d2c7a0d687d9f379d6e3f51c1bf9b31f08",
+  "sourceState": "synced-shared-masters-cleaned-texts-and-default-region-from-staging-6ada10d2; preserves-official-site-staging-people-overlay",
   "files": {
     "assets/masters/lou-yulie.jpg": "f210ca270630f5ddd01fb1590a19f4e18904492f667975ed75201132a0c83af7",
     "content/masters/lou-yulie-originals.json": "39791b10fa8cc03fd0e888c630b2fe9f3b3e4b80275de8d643504305f5cfe9d2",
@@ -814,13 +814,13 @@
     "shared/masters/profileCopy.ts": "2d0c05a048793ebb5c52dcb414a9b51aae3cde82a31e9523c2fddcc1f3fa585f",
     "shared/masters/reading-content.json": "9bfed0a4a814b44ca33265bd212a5c4586f0452264ace306db787d2640f54901",
     "shared/masters/readingFeed.ts": "c27a3859364b8259a92c00f2f9f11105ec1992967f4afbc23bd0fb5908482fec",
-    "shared/masters/regions.ts": "cffdf8079896f4f86e3be391c17004441fdf685daf2f90f0771301ba87679f2a",
+    "shared/masters/regions.ts": "d238168bd03bb119ba69ea575b90699675b0e7ce1b28c803fe2b5d71512e64a3",
     "shared/masters/shareLinks.ts": "52fcde8d9593e926ec0f61d9f273a9270b1eb642bf8308d710969704272b1aae",
     "shared/masters/shengyen-videos.json": "a0447468aa53f5b3c7d67f2e4c740b0b0e8964292304fb96a86af7b93d9377a4",
     "shared/masters/sourceAuthorPeople.ts": "b4a7680ad7eac6a18016752a2c81e943bf9cd25b72a75fedb8214d48c01e3c57",
     "shared/masters/sourceChannelProfiles.ts": "0112e7a8aac8275e59d1356256cfd7c99df7dd8f652b51b3623f599596dccf5f",
     "shared/masters/supplement-guides-20261130.json": "5579765fd15035fa8ebc576316a519405994db386bff3636e18f7b4ee0e1a224",
-    "shared/masters/supplement-library-20261130.json": "da97970327a0dd32ca09e77ee5e1002bbd2407c9e9201d884b4d6635895018ea",
+    "shared/masters/supplement-library-20261130.json": "5813f809754a744292bfb16c7c1085d4e6458d5179fa9a07d96af8704b572366",
     "shared/masters/videoCatalog.ts": "b2411328bf0940013f1b486951d0121b49516476a1718effd82d54e3c851b54b",
     "shared/masters/visitQueue.ts": "5e184d5eb2ca0fd4829d361a78e6f4f069c19b84dabe00ad9d09d8c215a624d4",
     "shared/masters/xuyun-causality-20261009.json": "9ffc26e47b0ff7ade4c56b210130e7096f5814b6f10d1d54e9d9d01b726363f8",
@@ -951,7 +951,7 @@
       "files": [
         "shared/masters/article-index.json"
       ],
-      "note": "One independently read1933printed music abridgement appended to existing Hongyi collection. Original\u4e2d\u7565 and printedglyphs retained; allold21481summaries/metadata/files preserved. Modern806private research and raw/book bodies not copied to site."
+      "note": "One independently read1933printed music abridgement appended to existing Hongyi collection. Original中略 and printedglyphs retained; allold21481summaries/metadata/files preserved. Modern806private research and raw/book bodies not copied to site."
     },
     {
       "sourceCommit": "755728cb81aede123551ce1f4ad0c5f020d940c9",
@@ -1830,7 +1830,7 @@
         "shared/masters/article-index.json",
         "shared/masters/xuyun-letters-next-20261009.json"
       ],
-      "purpose": "Append eight complete scanned correspondence entries as existing-book orders12\u201319; preserve previous eleven letters, Hongyi law collection, other authors and Staging discovery overlay. Exact native Release acceptance remains pending."
+      "purpose": "Append eight complete scanned correspondence entries as existing-book orders12–19; preserve previous eleven letters, Hongyi law collection, other authors and Staging discovery overlay. Exact native Release acceptance remains pending."
     },
     {
       "sourceCommit": "65a10dd64c53a2817571cb3304c2bdc7d7427350",
@@ -1842,7 +1842,7 @@
         "prototypes/masters-h5/src/share-link.mjs",
         "prototypes/masters-h5/src/share-link.d.mts"
       ],
-      "purpose": "Append16 complete letters as existing-book orders20\u201335, preserve19oldbodies and Staging Yinshun discovery/portrait credit overlay. Patch only Header import/effect in Prototype, preserve all other overlay lines; avoid redundant history replacement. Exact native Release acceptance remains pending."
+      "purpose": "Append16 complete letters as existing-book orders20–35, preserve19oldbodies and Staging Yinshun discovery/portrait credit overlay. Patch only Header import/effect in Prototype, preserve all other overlay lines; avoid redundant history replacement. Exact native Release acceptance remains pending."
     },
     {
       "sourceCommit": "f64016c2dd82c786210430a84c8e6c925b753f6f",

@@ -219,6 +219,23 @@ export function resolvePreferredMasterRegion(context: MasterRegionContext): Mast
   return geoRegion;
 }
 
+/**
+ * Which region filter chip should be selected by default when opening the Masters directory.
+ * - For specific countries (e.g. Japan when community language is Japanese, Thailand for Thai,
+ *   Taiwan for Traditional Chinese), select that country chip by default so the top label
+ *   matches the local masters shown.
+ * - For Simplified Chinese users in Mainland/default zh-Hans, keep "All regions" selected so
+ *   curated Mainland and Taiwan Chinese masters stay visible together.
+ */
+export function defaultSelectedMasterRegion(
+  preferredRegion: MastersRegionId | null | undefined,
+  locale: MastersLocale,
+): MastersRegionId | null {
+  if (!preferredRegion) return null;
+  if (preferredRegion === 'cn-mainland' && locale === 'zh-Hans') return null;
+  return preferredRegion;
+}
+
 export function mastersRegionLabel(locale: MastersLocale, region?: string): string {
   if (!region) return '';
   const meta = regionById.get(region);
