@@ -34,8 +34,13 @@ backend approval. Publishing the immutable Production object or updating the sta
 without that recorded approval is prohibited.
 
 The script verifies the production package name and signing certificate before uploading. It
-then writes both the immutable versioned object and the stable `latest` object. No website code
-or Vercel deployment is needed for later APK updates.
+then writes both the immutable versioned object and the stable `latest` object. 每次发布新版官网包时，经批准将正式环境的 `ANDROID_APK_URL` 更新为
+`https://dl.buddhachat.online/cos/tokyo/apk/releases/BuddhaChat-<版本>-<构建号>.apk`。
+用已合并的正式 main 提交重新部署，先在候选部署核对，再切换正式域名。
+用 `curl -sI https://www.buddhachat.online/downloads/android/latest.apk` 回读 302 的
+`Location`，核对完整目标地址、版本和构建号。跟随跳转完整下载并与
+`latest.json` 的 SHA-256 比对，用 Range 请求验证 206 和 Content-Range。
+`latest.json` 的 `apkUrl` 始终使用官网稳定入口。
 
 Direct APK installs use the upload-key signature. Google Play installs use Google's app-signing
 certificate, so users must uninstall before switching between those two distribution channels.
