@@ -4,12 +4,11 @@ The public download button always uses:
 
 `https://www.buddhachat.online/downloads/android/latest.apk`
 
-Vercel routes that stable URL through `api/android-apk`, which redirects to the environment-specific
-`ANDROID_APK_URL`. Production and staging must set that URL separately so APK delivery changes pass
-through staging before production. The legacy `/download/android/latest.apk` entry remains as a
-compatibility alias and uses the same API route.
+Vercel 把稳定入口和历史入口 `/download/android/latest.apk` 都交给 `api/android-apk`。接口从环境变量
+`ANDROID_APK_URL` 读取版本化对象键。正式和测试环境分别配置。国家为 `CN` 或缺少国家值时走东京锐驰
+`https://dl.buddhachat.online/r2/`，其他国家直连 `https://media.buddhachat.cc/`。
 
-Changing `ANDROID_APK_URL`, either stable download route, the COS object/ACL/bucket policy, or a
+Changing `ANDROID_APK_URL`, either stable download route, the R2 objects or bucket policy, or a
 stable APK pointer is a Production release. It must follow
 [`PRODUCTION_RELEASE_POLICY.md`](./PRODUCTION_RELEASE_POLICY.md). Agents may validate the Staging
 target, but must not update the Production variable, create a Production deployment with CLI, move a
@@ -22,7 +21,7 @@ working. Every release is also retained under `apk/releases/`.
 
 ## Publish A New APK
 
-Use an APK signed with the BuddhaChat Android upload key, then run:
+使用 BuddhaChat Android 上传密钥签名的 APK。本机安装 AWS CLI v2，并使用已有的 `buddha-media` 上传凭据。
 
 ```sh
 npm run publish:android-apk -- /absolute/path/BuddhaChat-x.y.z-code.apk
@@ -33,12 +32,14 @@ the Staging release batch, record artifact size/hash/signing identity, and wait 
 backend approval. Publishing the immutable Production object or updating the stable `latest` object
 without that recorded approval is prohibited.
 
-The script verifies the production package name and signing certificate before uploading. It
-then writes both the immutable versioned object and the stable `latest` object. 每次发布新版官网包时，经批准将正式环境的 `ANDROID_APK_URL` 更新为
-`https://dl.buddhachat.online/cos/tokyo/apk/releases/BuddhaChat-<版本>-<构建号>.apk`。
+脚本先核对正式包名和签名证书，再用 `R2_S3_ENDPOINT`、`R2_ACCESS_KEY_ID` 和
+`R2_SECRET_ACCESS_KEY` 写入 `buddha-media/apk/releases/` 下的不可变版本对象，以及
+`buddha-media/apk/BuddhaChat-latest.apk`。每次发布新版官网包时，经批准将正式环境的
+`ANDROID_APK_URL` 更新为 `https://media.buddhachat.cc/apk/releases/BuddhaChat-<版本>-<构建号>.apk`。
 用已合并的正式 main 提交重新部署，先在候选部署核对，再切换正式域名。
-用 `curl -sI https://www.buddhachat.online/downloads/android/latest.apk` 回读 302 的
-`Location`，核对完整目标地址、版本和构建号。跟随跳转完整下载并与
+从国内和海外分别请求 `curl -sI https://www.buddhachat.online/downloads/android/latest.apk`。
+核对 302 的 `Location` 在国内指向 `dl.buddhachat.online/r2/apk/releases/`，海外指向
+`media.buddhachat.cc/apk/releases/`，并且文件名包含正确版本和构建号。跟随跳转完整下载并与
 `latest.json` 的 SHA-256 比对，用 Range 请求验证 206 和 Content-Range。
 `latest.json` 的 `apkUrl` 始终使用官网稳定入口。
 
