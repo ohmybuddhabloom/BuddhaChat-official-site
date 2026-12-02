@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { createReadStream, existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { homedir, tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 
@@ -20,13 +20,20 @@ function run(command, args, options = {}) {
     stdio: options.capture ? 'pipe' : 'inherit',
   })
 
-  if (result.error) fail(`${command}: ${result.error.message}`)
+  if (result.error) throw result.error
   if (result.status !== 0) {
-    if (options.capture && result.stderr) console.error(result.stderr.trim())
-    process.exit(result.status ?? 1)
+    if (options.allowExistingRelease &&
+      /An error occurred \((?:PreconditionFailed|412)\) when calling the PutObject operation/.test(result.stderr ?? '')) return null
+    throw new Error(result.stderr?.trim() || `${command} failed (exit ${result.status ?? 1})`)
   }
 
   return result.stdout || ''
+}
+
+async function hashFile(file) {
+  const hash = createHash('sha256')
+  for await (const chunk of createReadStream(file)) hash.update(chunk)
+  return hash.digest('hex')
 }
 
 function findBuildTool(name) {
@@ -62,7 +69,6 @@ if (!existsSync(apkPath)) fail(`APK not found: ${apkPath}`)
 const aapt = findBuildTool('aapt')
 const apksigner = findBuildTool('apksigner')
 
-
 const badging = run(aapt, ['dump', 'badging', apkPath], { capture: true })
 const packageLine = badging.split('\n').find((line) => line.startsWith('package:'))
 const packageName = packageLine?.match(/name='([^']+)'/)?.[1]
@@ -97,21 +103,32 @@ const uploadEnv = {
   AWS_EC2_METADATA_DISABLED: 'true',
 }
 delete uploadEnv.AWS_SESSION_TOKEN
+const s3Args = ['--endpoint-url', R2_S3_ENDPOINT, '--region', 'auto', '--no-cli-pager', '--bucket', BUCKET]
 const putArgs = [
-  's3api', 'put-object', '--endpoint-url', R2_S3_ENDPOINT, '--region', 'auto', '--no-cli-pager',
-  '--bucket', BUCKET, '--body', apkPath,
+  's3api', 'put-object', ...s3Args, '--body', apkPath,
   '--content-type', 'application/vnd.android.package-archive',
   '--content-disposition', `attachment; filename="${releaseName}"`,
 ]
-run('aws', [
-  ...putArgs, '--key', `apk/releases/${releaseName}`, '--if-none-match', '*',
+const releaseKey = `apk/releases/${releaseName}`
+const sha256 = await hashFile(apkPath)
+const putRelease = run('aws', [
+  ...putArgs, '--key', releaseKey, '--if-none-match', '*',
   '--cache-control', 'public,max-age=31536000,immutable',
-], { env: uploadEnv })
+], { env: uploadEnv, capture: true, allowExistingRelease: true })
+if (putRelease === null) {
+  const directory = mkdtempSync(join(tmpdir(), 'buddhachat-apk-readback-'))
+  const readback = join(directory, releaseName)
+  try {
+    run('aws', ['s3api', 'get-object', ...s3Args, '--key', releaseKey, readback], { env: uploadEnv, capture: true })
+    if (await hashFile(readback) !== sha256) throw new Error(`Existing R2 release object differs: ${releaseKey}`)
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+}
 run('aws', [
   ...putArgs, '--key', 'apk/BuddhaChat-latest.apk', '--cache-control', 'no-store,no-cache,must-revalidate',
 ], { env: uploadEnv })
 
-const sha256 = createHash('sha256').update(readFileSync(apkPath)).digest('hex')
 console.log(`Published ${basename(apkPath)} as ${releaseName}`)
 console.log(`Package: ${packageName}`)
 console.log(`Version: ${versionName} (${versionCode})`)
