@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'
 
 const EXPECTED_PACKAGE = 'com.chriskevin.buddhachat'
 const EXPECTED_CERT_SHA1 = 'ccb2d8b5ac9961499ade9b4f3013cb718cd7dd0e'
-const BUCKET = 'cos://buddha-tokyo-1300001083'
+const BUCKET = 'buddha-media'
 
 function fail(message) {
   console.error(message)
@@ -16,6 +16,7 @@ function fail(message) {
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, {
     encoding: 'utf8',
+    env: options.env,
     stdio: options.capture ? 'pipe' : 'inherit',
   })
 
@@ -50,23 +51,6 @@ function findBuildTool(name) {
   fail(`${name} not found under ${buildToolsRoot}`)
 }
 
-function findCoscli() {
-  const configured = process.env.COSCLI_BIN
-  if (configured && existsSync(configured)) return configured
-
-  const local = join(homedir(), '.local', 'bin', 'coscli')
-  if (existsSync(local)) return local
-
-  const probe = spawnSync('command', ['-v', 'coscli'], {
-    encoding: 'utf8',
-    shell: true,
-  })
-  const fromPath = probe.stdout?.trim()
-  if (probe.status === 0 && fromPath) return fromPath
-
-  fail('coscli not found; set COSCLI_BIN or install it in ~/.local/bin')
-}
-
 const apkArgument = process.argv[2]
 if (!apkArgument) {
   fail('Usage: npm run publish:android-apk -- /absolute/path/BuddhaChat.apk')
@@ -77,7 +61,7 @@ if (!existsSync(apkPath)) fail(`APK not found: ${apkPath}`)
 
 const aapt = findBuildTool('aapt')
 const apksigner = findBuildTool('apksigner')
-const coscli = findCoscli()
+
 
 const badging = run(aapt, ['dump', 'badging', apkPath], { capture: true })
 const packageLine = badging.split('\n').find((line) => line.startsWith('package:'))
@@ -101,30 +85,35 @@ if (certificateSha1 !== EXPECTED_CERT_SHA1) {
 
 const safeVersionName = versionName.replace(/[^a-zA-Z0-9._-]/g, '-')
 const releaseName = `BuddhaChat-${safeVersionName}-${versionCode}.apk`
-const releaseObject = `${BUCKET}/apk/releases/${releaseName}`
-const latestObject = `${BUCKET}/apk/BuddhaChat-latest.apk`
-
-run(coscli, [
-  'cp',
-  apkPath,
-  releaseObject,
-  '--meta',
-  `Content-Type:application/vnd.android.package-archive#Cache-Control:public,max-age=31536000,immutable#Content-Disposition:attachment; filename="${releaseName}"`,
-  '--disable-log',
-])
-
-run(coscli, [
-  'cp',
-  apkPath,
-  latestObject,
-  '--meta',
-  `Content-Type:application/vnd.android.package-archive#Cache-Control:no-store,no-cache,must-revalidate#Content-Disposition:attachment; filename="${releaseName}"`,
-  '--disable-log',
-])
+const { R2_S3_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = process.env
+if (!/^https:\/\/[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/.test(R2_S3_ENDPOINT ?? '')
+  || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY) fail('Missing buddha-media R2 endpoint or credentials')
+const uploadEnv = {
+  ...process.env,
+  AWS_ACCESS_KEY_ID: R2_ACCESS_KEY_ID,
+  AWS_SECRET_ACCESS_KEY: R2_SECRET_ACCESS_KEY,
+  AWS_REQUEST_CHECKSUM_CALCULATION: 'when_required',
+  AWS_RESPONSE_CHECKSUM_VALIDATION: 'when_required',
+  AWS_EC2_METADATA_DISABLED: 'true',
+}
+delete uploadEnv.AWS_SESSION_TOKEN
+const putArgs = [
+  's3api', 'put-object', '--endpoint-url', R2_S3_ENDPOINT, '--region', 'auto', '--no-cli-pager',
+  '--bucket', BUCKET, '--body', apkPath,
+  '--content-type', 'application/vnd.android.package-archive',
+  '--content-disposition', `attachment; filename="${releaseName}"`,
+]
+run('aws', [
+  ...putArgs, '--key', `apk/releases/${releaseName}`, '--if-none-match', '*',
+  '--cache-control', 'public,max-age=31536000,immutable',
+], { env: uploadEnv })
+run('aws', [
+  ...putArgs, '--key', 'apk/BuddhaChat-latest.apk', '--cache-control', 'no-store,no-cache,must-revalidate',
+], { env: uploadEnv })
 
 const sha256 = createHash('sha256').update(readFileSync(apkPath)).digest('hex')
 console.log(`Published ${basename(apkPath)} as ${releaseName}`)
 console.log(`Package: ${packageName}`)
 console.log(`Version: ${versionName} (${versionCode})`)
 console.log(`SHA-256: ${sha256}`)
-console.log('Stable URL: https://www.buddhachat.online/download/android/latest.apk')
+console.log('Stable URL: https://www.buddhachat.online/downloads/android/latest.apk')
