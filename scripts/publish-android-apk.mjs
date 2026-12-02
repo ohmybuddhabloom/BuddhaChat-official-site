@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { createReadStream, existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -17,6 +17,7 @@ function run(command, args, options = {}) {
   const result = spawnSync(command, args, {
     encoding: 'utf8',
     env: options.env,
+    input: options.input,
     stdio: options.capture ? 'pipe' : 'inherit',
   })
 
@@ -78,7 +79,7 @@ const versionName = packageLine?.match(/versionName='([^']+)'/)?.[1]
 if (packageName !== EXPECTED_PACKAGE) {
   fail(`Refusing upload: expected package ${EXPECTED_PACKAGE}, found ${packageName || 'unknown'}`)
 }
-if (!versionCode || !versionName) fail('Refusing upload: APK version metadata is missing')
+if (!/^\d+$/.test(versionCode ?? '') || !versionName) fail('Refusing upload: APK version metadata is invalid')
 
 const certificates = run(apksigner, ['verify', '--print-certs', apkPath], { capture: true })
 const certificateSha1 = certificates
@@ -94,6 +95,19 @@ const releaseName = `BuddhaChat-${safeVersionName}-${versionCode}.apk`
 const { R2_S3_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = process.env
 if (!/^https:\/\/[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/.test(R2_S3_ENDPOINT ?? '')
   || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY) fail('Missing buddha-media R2 endpoint or credentials')
+
+const {
+  RUICHI_APK_SYNC_SKIP = '0',
+  RUICHI_APK_SYNC_HOST = 'ubuntu@43.165.134.126',
+  RUICHI_APK_SYNC_KEY = '~/buddhachat-ops/secrets/buddharuchi.pem',
+} = process.env
+if (!['0', '1'].includes(RUICHI_APK_SYNC_SKIP)) fail('RUICHI_APK_SYNC_SKIP must be 0 or 1')
+const ruichiKey = RUICHI_APK_SYNC_KEY.startsWith('~/')
+  ? join(homedir(), RUICHI_APK_SYNC_KEY.slice(2))
+  : resolve(RUICHI_APK_SYNC_KEY)
+if (RUICHI_APK_SYNC_SKIP === '0' && (!RUICHI_APK_SYNC_HOST || !RUICHI_APK_SYNC_KEY || !existsSync(ruichiKey))) {
+  fail(`Ruichi SSH target or key unavailable: ${RUICHI_APK_SYNC_HOST} (${ruichiKey})`)
+}
 const uploadEnv = {
   ...process.env,
   AWS_ACCESS_KEY_ID: R2_ACCESS_KEY_ID,
@@ -128,6 +142,22 @@ if (putRelease === null) {
 run('aws', [
   ...putArgs, '--key', 'apk/BuddhaChat-latest.apk', '--cache-control', 'no-store,no-cache,must-revalidate',
 ], { env: uploadEnv })
+
+if (RUICHI_APK_SYNC_SKIP === '1') {
+  console.warn('Ruichi sync explicitly skipped. This does not complete a Production release.')
+} else {
+  const input = readFileSync(new URL('./sync-ruichi-apk.py', import.meta.url))
+  try {
+    const result = run('ssh', [
+      '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes', '-o', 'StrictHostKeyChecking=yes',
+      '-o', 'ConnectTimeout=15', '-i', ruichiKey, '--', RUICHI_APK_SYNC_HOST,
+      'sudo', '-n', 'python3', '-', '/var/www/dl-apk', releaseName, sha256,
+    ], { capture: true, input })
+    process.stdout.write(result)
+  } catch (error) {
+    fail(`R2 uploaded, but Ruichi sync failed: ${error.message}. Retry with the same verified APK.`)
+  }
+}
 
 console.log(`Published ${basename(apkPath)} as ${releaseName}`)
 console.log(`Package: ${packageName}`)
