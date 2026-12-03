@@ -10,10 +10,12 @@ if (process.env.VERCEL_ENV === "production" || ["main", "master", "production"].
 const watchedPaths = [
   "account-deletion.html",
   "child-safety.html",
+  "classics/",
   "privacy.html",
   "share/",
   "support.html",
   "terms.html",
+  "xixin/",
   "scripts/",
   "vercel.json",
 ];

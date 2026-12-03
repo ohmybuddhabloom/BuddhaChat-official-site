@@ -36,6 +36,46 @@
       "source": "/data-deletion",
       "destination": "/account-deletion",
       "permanent": true
+    },
+    {
+      "source": "/xixin/privacy.html",
+      "destination": "/xixin/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/xixin/terms.html",
+      "destination": "/xixin/terms",
+      "permanent": true
+    },
+    {
+      "source": "/xixin/support.html",
+      "destination": "/xixin/support",
+      "permanent": true
+    },
+    {
+      "source": "/xixin/account-deletion.html",
+      "destination": "/xixin/account-deletion",
+      "permanent": true
+    },
+    {
+      "source": "/classics/privacy.html",
+      "destination": "/classics/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/classics/terms.html",
+      "destination": "/classics/terms",
+      "permanent": true
+    },
+    {
+      "source": "/classics/support.html",
+      "destination": "/classics/support",
+      "permanent": true
+    },
+    {
+      "source": "/classics/account-deletion.html",
+      "destination": "/classics/account-deletion",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -58,6 +98,38 @@
     {
       "source": "/child-safety",
       "destination": "/child-safety.html"
+    },
+    {
+      "source": "/xixin/privacy",
+      "destination": "/xixin/privacy.html"
+    },
+    {
+      "source": "/xixin/terms",
+      "destination": "/xixin/terms.html"
+    },
+    {
+      "source": "/xixin/support",
+      "destination": "/xixin/support.html"
+    },
+    {
+      "source": "/xixin/account-deletion",
+      "destination": "/xixin/account-deletion.html"
+    },
+    {
+      "source": "/classics/privacy",
+      "destination": "/classics/privacy.html"
+    },
+    {
+      "source": "/classics/terms",
+      "destination": "/classics/terms.html"
+    },
+    {
+      "source": "/classics/support",
+      "destination": "/classics/support.html"
+    },
+    {
+      "source": "/classics/account-deletion",
+      "destination": "/classics/account-deletion.html"
     }
   ],
   "git": {
