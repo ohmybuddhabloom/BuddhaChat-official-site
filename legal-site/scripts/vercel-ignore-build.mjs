@@ -15,10 +15,12 @@ if (ref === "staging") {
 const watchedPaths = [
   "account-deletion.html",
   "child-safety.html",
+  "classics/",
   "privacy.html",
   "share/",
   "support.html",
   "terms.html",
+  "xixin/",
   "scripts/",
   "vercel.json",
 ];
