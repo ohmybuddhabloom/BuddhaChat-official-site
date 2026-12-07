@@ -4,6 +4,11 @@ function publicRoute(route) {
   return typeof route === 'string' && route.length > 0 && !privateRoutePattern.test(route);
 }
 
+/** @param {ReadonlyArray<{ id: string, hidden?: boolean }>} videos */
+export function videoShareRoutes(videos) {
+  return videos.filter(video => video.hidden !== true).map(video => `video:${video.id}`);
+}
+
 export function contentUrl(base, route) {
   const url = new URL(base);
   url.search = '';
@@ -18,7 +23,7 @@ export function syncContentUrl(history, location, route) {
 export function routeFromUrl(raw, allowedRoutes, canonicalRoutes = {}) {
   try {
     const route = new URL(raw).searchParams.get('content');
-    const resolved = publicRoute(route) ? (canonicalRoutes[route] || route) : null;
+    const resolved = publicRoute(route) ? (Object.hasOwn(canonicalRoutes, route) ? canonicalRoutes[route] : route) : null;
     return resolved && publicRoute(resolved) && allowedRoutes.includes(resolved) ? resolved : 'home';
   } catch { return 'home'; }
 }
