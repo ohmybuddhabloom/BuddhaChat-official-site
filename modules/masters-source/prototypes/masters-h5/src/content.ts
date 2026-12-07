@@ -11,15 +11,19 @@ import {
   collections as sharedCollections,
   getArticleSummary,
   getCollectionArticleSummaries,
+  type MastersArticleSummary,
+} from '../../../shared/masters/catalog';
+import {
   videos,
   getMastersVideoMetadata,
   getMastersVideoGroups,
   getMastersVideoSeries,
-  type MastersArticleSummary,
+  getMastersR2PosterUrl,
   type MastersVideo,
-} from '../../../shared/masters/catalog';
+} from '../../../shared/masters/videoCatalog';
 import { getBibliographicGuide as findBibliographicGuide } from '../../../shared/masters/bibliographicGuides';
-export { videos, getMastersVideoMetadata, getMastersVideoGroups, getMastersVideoSeries };
+// 公共产物直接使用已在生成阶段移除下架元数据的共享目录。
+export { videos, getMastersVideoMetadata, getMastersVideoGroups, getMastersVideoSeries, getMastersR2PosterUrl };
 export type { MastersVideo };
 import nan from './nan-huaijin-candidates.json';
 export const nanItems = nan.first_batch_candidates;
