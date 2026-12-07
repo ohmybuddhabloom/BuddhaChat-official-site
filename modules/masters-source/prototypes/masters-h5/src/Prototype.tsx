@@ -10,9 +10,9 @@ import { mastersTextVersion, type MastersArticle } from '../../../shared/masters
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon, BookmarkIcon, ClockIcon, HeartIcon, MagnifyingGlassIcon, PlayIcon, ReaderIcon, ExternalLinkIcon, TrashIcon, Link2Icon, PersonIcon, Share1Icon } from '@radix-ui/react-icons';
 import { FlowStack, useFlow, MobileScroll, KeyboardInput, BottomSheet, type FlowScreen } from './mobile';
-import { books, chapters, videos, sources, nanItems, itemTitle, itemOwner, clock, readableArticles, legacyArticles, articleSummary, collectionArticles, historical, libraryCollections, genericCollection, genericCollectionsForPerson, collectionReadabilityLabel, collectionRoute, getBibliographicGuide, getMastersVideoMetadata, getMastersVideoGroups, getMastersVideoSeries, type MastersVideo, type LibraryCollection } from './content';
+import { books, chapters, videos, sources, nanItems, itemTitle, itemOwner, clock, readableArticles, legacyArticles, articleSummary, collectionArticles, historical, libraryCollections, genericCollection, genericCollectionsForPerson, collectionReadabilityLabel, collectionRoute, getBibliographicGuide, getMastersVideoMetadata, getMastersVideoGroups, getMastersVideoSeries, getMastersR2PosterUrl, type MastersVideo, type LibraryCollection } from './content';
 import { uiColors, uiRadius } from '../../../src/ui/tokens';
-import { contentUrl, syncContentUrl, routeFromUrl, downloadUrl, appHomeUrl, appUrlForPage } from './share-link.mjs';
+import { contentUrl, syncContentUrl, routeFromUrl, downloadUrl, appHomeUrl, appUrlForPage, videoShareRoutes } from './share-link.mjs';
 import { people, visiblePeople } from './people';
 import { catalogLabel } from './display-text.mjs';
 import shengyenCatalog from '../../../docs/shengyen-chinese-catalog.json';
@@ -25,7 +25,7 @@ const State = createContext<{state:Library; dispatch:(a:Action)=>void; warning:s
 const AppAccess=createContext<(route:string,action:string)=>void>(()=>{});
 const useLibrary=()=>useContext(State);
 const KEY='buddhachat-masters-prototype-v1';
-const publicRoutes=[...people.map(p=>p.route),...historical.collections.map(b=>'book:'+b.id),'home','directory','person','nan','yuanhui','shengyen','sources','yuanhui-book',...shengyenCatalog.entries.map(b=>'shengyen-book:'+b.sourceId),...readableArticles.map(c=>'reader:'+c.id),...libraryCollections.flatMap(b=>['book:'+b.id,'external:'+b.id]),...books.map(b=>'book:'+b.id),...chapters.map(c=>'chapter:'+c.id),...videos.map(v=>'video:'+v.id),...nanItems.map(n=>'external:'+n.id)].filter(isMastersPageLegacyRouteVisible);
+const publicRoutes=[...people.map(p=>p.route),...historical.collections.map(b=>'book:'+b.id),'home','directory','person','nan','yuanhui','shengyen','sources','yuanhui-book',...shengyenCatalog.entries.map(b=>'shengyen-book:'+b.sourceId),...readableArticles.map(c=>'reader:'+c.id),...libraryCollections.flatMap(b=>['book:'+b.id,'external:'+b.id]),...books.map(b=>'book:'+b.id),...chapters.map(c=>'chapter:'+c.id),...videoShareRoutes(videos),...nanItems.map(n=>'external:'+n.id)].filter(isMastersPageLegacyRouteVisible);
 const canonicalRoutes=Object.fromEntries(publicRoutes.map(route=>[canonicalMastersContentRoute(route),h5LegacyRouteForMastersContent(route)]).filter((entry):entry is [string,string]=>Boolean(entry[0]&&entry[1])));
 const routes = (requestedId:string):FlowScreen => { const id=isMastersPageLegacyRouteVisible(requestedId)?requestedId:'home'; return ({id,headerHeight:94,header:()=> <Header id={id}/>,render:()=> <Screen id={id}/>}); };
 const supabaseUrl = (import.meta.env.VITE_MASTERS_SUPABASE_URL || '').replace(/\/+$/, '');
@@ -76,13 +76,16 @@ function Header({id}:{id:string}) {
  return <div className="header-shell"><header className="toolbar">{flow.canGoBack?<button aria-label="返回" onClick={flow.pop}><ArrowLeftIcon/></button>:id!=='home'?<button aria-label="返回栏目首页" onClick={()=>flow.replace(routes('home'))}><ArrowLeftIcon/></button>:<span className="brand">B</span>}<strong>{title}</strong><button aria-label="分享当前页面" onClick={share}><Share1Icon/></button></header><div className="web-app-bar"><span>{shared||'BuddhaChat · 法师与名家'}</span><button onClick={()=>requestApp(id,'继续浏览')}>打开 App</button></div></div>;
 }
 
+const appLinkOptions={contentEnabled:import.meta.env.VITE_MASTERS_APP_CONTENT_ENABLED==='true',historicalContentEnabled:import.meta.env.VITE_MASTERS_HISTORICAL_APP_CONTENT_ENABLED==='true',nanMediaContentEnabled:import.meta.env.VITE_MASTERS_NAN_MEDIA_APP_CONTENT_ENABLED==='true',expandedLibraryContentEnabled:import.meta.env.VITE_MASTERS_EXPANDED_LIBRARY_APP_CONTENT_ENABLED==='true'} as Parameters<typeof buildAvailableMastersAppLink>[1] & {expandedLibraryContentEnabled:boolean};
+const appLinkForRoute = (route: string) => buildAvailableMastersAppLink(route, appLinkOptions);
+
 export default function Prototype(){
  const [state,setState]=useState<Library>(()=>{try{return sanitizeState(JSON.parse(localStorage.getItem(KEY)||'null'));}catch{return emptyState();}});
  const [warning,setWarning]=useState('');
  const [gate,setGate]=useState<{route:string;action:string}|null>(null);
  const [initialRoute]=useState(()=>routeFromUrl(location.href,publicRoutes,canonicalRoutes));
- const appLinkOptions={contentEnabled:import.meta.env.VITE_MASTERS_APP_CONTENT_ENABLED==='true',historicalContentEnabled:import.meta.env.VITE_MASTERS_HISTORICAL_APP_CONTENT_ENABLED==='true',nanMediaContentEnabled:import.meta.env.VITE_MASTERS_NAN_MEDIA_APP_CONTENT_ENABLED==='true',expandedLibraryContentEnabled:import.meta.env.VITE_MASTERS_EXPANDED_LIBRARY_APP_CONTENT_ENABLED==='true'} as Parameters<typeof buildAvailableMastersAppLink>[1] & {expandedLibraryContentEnabled:boolean};
- const appContentUrl=gate?buildAvailableMastersAppLink(gate.route,appLinkOptions):null;
+
+ const appContentUrl=gate?appLinkForRoute(gate.route):null;
  useEffect(()=>{Object.entries(uiColors).forEach(([key,value])=>document.documentElement.style.setProperty('--bc-'+key,value));Object.entries(uiRadius).forEach(([key,value])=>document.documentElement.style.setProperty('--bc-radius-'+key,value+'px'));},[]);
  const dispatch=(a:Action)=>setState(s=>reduceState(s,a));
  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(state));setWarning('');}catch{setWarning('浏览器未允许保存，本次操作仅在当前页面保留。');}},[state]);
@@ -345,9 +348,49 @@ function InlineReading({id}:{id:string}){
  <details className="source-details"><summary>版本与来源</summary><p>{article.attribution}</p><p>{article.source_institution}。{article.person_id==='nan-huaijin'?'此为转载整理版，非官方出版版本。':''}</p><SourceLink url={article.source_url}>资料出处</SourceLink></details>
  </div>;
 }
-function VideoRows({items}:{items:MastersVideo[]}){const flow=useFlow();return <div className="video-list">{items.map(v=>{const meta=getMastersVideoMetadata(v);const person=people.find(p=>p.id===v.person_id);return <button className="video-row" key={v.id} onClick={()=>flow.current.id.startsWith('video:')?flow.replace(routes('video:'+v.id)):flow.push(routes('video:'+v.id))}><img src={'https://i.ytimg.com/vi/'+v.youtube+'/hqdefault.jpg'} alt={v.title+'缩略图'}/><div><span className="eyebrow">{person?.name} · {videoKindLabel(v)}</span><strong>{v.title}</strong><span className="small"><PlayIcon/> {clock(v.duration)} · {meta.seriesTitle}</span></div></button>;})}</div>}
-function Video({id}:{id:string}){const v=videos.find(x=>x.id===id);const {state,dispatch}=useLibrary();const initial=useRef((state.history.find(h=>h.id===id&&h.kind==='video') as {seconds?:number}|undefined)?.seconds||0);const [started,setStarted]=useState(false);const[status,setStatus]=useState('点击载入播放器');const [position,setPosition]=useState(initial.current);
- if(!v)return <p>视频暂不可用</p>;const meta=getMastersVideoMetadata(v);const person=people.find(p=>p.id===v.person_id);return <><span className="eyebrow">{person?.name} · {videoKindLabel(v)}</span><h1 className="video-title">{v.title}</h1><div className="player" data-scroll-drag="ignore">{started?<YouTubePlayer videoId={v.youtube} title={v.title} startSeconds={initial.current} onStatus={setStatus} onProgress={seconds=>{setPosition(seconds);dispatch({type:'visit',id,kind:'video',visitedAt:Date.now(),seconds});}}/>:<button className="load-video" onClick={()=>{setStarted(true);setStatus('正在连接 YouTube');dispatch({type:'visit',id,kind:'video',visitedAt:Date.now()});}}><img src={`https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`} alt={v.title}/><span><PlayIcon/>{initial.current>0?'从 '+clock(initial.current)+' 继续':getMastersVideoMetadata(v).mediaKind==='teaching'?'载入讲座视频':'载入视频'}</span></button>}</div><p className="play-status" aria-live="polite">{status}{position>0?' · 已记录 '+clock(position):''}</p><div className="actions"><Save id={id}/></div><p className="reading-copy">{meta.seriesTitle} · {meta.attribution}</p><details className="source-details"><summary>影音来源</summary><p>{meta.sourceInstitution} · {meta.attribution}</p><SourceLink url={meta.sourceUrl}>查看来源</SourceLink></details><Section title={meta.seriesTitle}><VideoRows items={getMastersVideoSeries(v)}/></Section></>}
+function VideoRows({items}: {items: MastersVideo[]}) {
+ const flow = useFlow();
+ return <div className="video-list">{items.map(video => {
+  const metadata = getMastersVideoMetadata(video);
+  const person = people.find(item => item.id === video.person_id);
+  const thumbnail = getMastersR2PosterUrl(video) ?? (video.youtube ? `https://i.ytimg.com/vi/${video.youtube}/hqdefault.jpg` : undefined);
+  const openVideo = () => {
+   const target = routes(`video:${video.id}`);
+   if (flow.current.id.startsWith("video:")) flow.replace(target);
+   else flow.push(target);
+  };
+  return <button className="video-row" key={video.id} onClick={openVideo}>
+   {thumbnail && <img src={thumbnail} alt={video.title + "缩略图"} />}
+   <div><span className="eyebrow">{person?.name} · {videoKindLabel(video)}</span><strong>{video.title}</strong>
+    <span className="small"><PlayIcon/> {clock(video.duration)} · {metadata.seriesTitle}</span></div>
+  </button>;
+ })}</div>;
+}
+function Video({id}: {id: string}) {
+ const video = videos.find(item => item.id === id);
+ if (!video) return <p>视频暂不可用</p>;
+ if (video.storage_provider === "r2") return <R2VideoLanding video={video} />;
+ return video.youtube ? <YouTubeVideo key={id} v={{...video, youtube: video.youtube}} /> : <p>视频暂不可用</p>;
+}
+
+function R2VideoLanding({video}: {video: MastersVideo}) {
+ const person = people.find(item => item.id === video.person_id);
+ const metadata = getMastersVideoMetadata(video);
+ const cover = getMastersR2PosterUrl(video);
+ const appUrl = appLinkForRoute(`video:${video.id}`);
+ return <>
+  <span className="eyebrow">{person?.name} · {videoKindLabel(video)}</span>
+  <h1 className="video-title">{video.title}</h1>
+  {cover && <div className="player"><img className="clip-poster" src={cover} alt={video.title} /></div>}
+  <p className="reading-copy">{[metadata.seriesTitle, metadata.attribution].filter(Boolean).join(" · ")}</p>
+  {metadata.sourceInstitution && <p className="small">{metadata.sourceInstitution}</p>}
+  {metadata.sourceUrl && <SourceLink url={metadata.sourceUrl}>查看来源</SourceLink>}
+  {appUrl && <a className="primary wide" href={appUrlForPage(appUrl, location.href)}>在 App 中打开</a>}
+ </>;
+}
+
+function YouTubeVideo({v}: {v: MastersVideo & { youtube: string }}){const id=v.id;const {state,dispatch}=useLibrary();const initial=useRef((state.history.find(h=>h.id===id&&h.kind==='video') as {seconds?:number}|undefined)?.seconds||0);const [started,setStarted]=useState(false);const[status,setStatus]=useState('点击载入播放器');const [position,setPosition]=useState(initial.current);
+ const meta=getMastersVideoMetadata(v);const person=people.find(p=>p.id===v.person_id);return <><span className="eyebrow">{person?.name} · {videoKindLabel(v)}</span><h1 className="video-title">{v.title}</h1><div className="player" data-scroll-drag="ignore">{started?<YouTubePlayer videoId={v.youtube} title={v.title} startSeconds={initial.current} onStatus={setStatus} onProgress={seconds=>{setPosition(seconds);dispatch({type:'visit',id,kind:'video',visitedAt:Date.now(),seconds});}}/>:<button className="load-video" onClick={()=>{setStarted(true);setStatus('正在连接 YouTube');dispatch({type:'visit',id,kind:'video',visitedAt:Date.now()});}}><img src={`https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`} alt={v.title}/><span><PlayIcon/>{initial.current>0?'从 '+clock(initial.current)+' 继续':getMastersVideoMetadata(v).mediaKind==='teaching'?'载入讲座视频':'载入视频'}</span></button>}</div><p className="play-status" aria-live="polite">{status}{position>0?' · 已记录 '+clock(position):''}</p><div className="actions"><Save id={id}/></div><p className="reading-copy">{meta.seriesTitle} · {meta.attribution}</p><details className="source-details"><summary>影音来源</summary><p>{meta.sourceInstitution} · {meta.attribution}</p>{meta.sourceUrl && <SourceLink url={meta.sourceUrl}>查看来源</SourceLink>}</details><Section title={meta.seriesTitle}><VideoRows items={getMastersVideoSeries(v)}/></Section></>}
 function LibraryPage({kind}:{kind:string}){const {state,dispatch}=useLibrary();const flow=useFlow();const[confirm,setConfirm]=useState(false);const[filter,setFilter]=useState('全部');const [q,setQ]=useState('');if(kind==='following')return <><label className="search"><MagnifyingGlassIcon/><KeyboardInput value={q} onChange={e=>setQ(e.target.value)} placeholder="搜索关注的人物"/></label>{people.filter(p=>state.following.includes(p.id)&&(!q||p.name.includes(q))).map(p=><div className="follow-row" key={p.id}><button onClick={()=>flow.push(routes(p.route))}><strong>{p.name}</strong><span>著作与影音典藏</span></button><Follow id={p.id}/></div>)}{!state.following.length&&<p className="empty">还没有关注的人物。关注后，可以从这里回到他的主页。</p>}<button className="secondary wide" onClick={()=>flow.push(routes('directory'))}>发现更多人物 <ArrowRightIcon/></button></>;
  const items=kind==='favorites'?state.favorites.map(id=>({id,kind:(videos.some(v=>v.id===id)||nanItems.some(n=>n.id===id&&n.kind==='video_series'))?'video':'chapter',visitedAt:0,seconds:undefined})):state.history;const isVideoItem=(id:string)=>videos.some(v=>v.id===id)||nanItems.some(n=>n.id===id&&n.kind==='video_series');const shown=items.filter(h=>isMastersPageItemVisible(h.id)).filter(h=>filter==='全部'||(filter==='著作'?!isVideoItem(h.id):isVideoItem(h.id)));return <><div className="tabs" role="tablist" aria-label="内容筛选">{['全部','著作','影音'].map(f=><button role="tab" aria-selected={filter===f} onClick={()=>setFilter(f)} key={f}>{f}</button>)}</div>{shown.length?shown.map(h=><div className="history-row" key={h.id}><div><span className="small">{h.kind==='video'?'影音':'文字'}{h.visitedAt?' · '+new Date(h.visitedAt).toLocaleDateString('zh-CN'):''}</span><OpenItem id={h.id}/>{kind==='history'&&<p className="small">{'seconds' in h&&h.seconds?'上次播放至 '+clock(h.seconds):'paragraph' in h&&typeof h.paragraph==='number'?'读到第 '+(h.paragraph+1)+' 段':'最近阅读'}</p>}</div>{kind==='history'?<button aria-label={'删除记录 '+itemTitle(h.id)} onClick={()=>dispatch({type:'remove-history',id:h.id})}><TrashIcon/></button>:<Save id={h.id}/>}</div>):<p className="empty">{kind==='favorites'?'这里还没有收藏，遇见想重读的内容时，点一下收藏。':'还没有浏览记录，读一篇文章或听一段开示吧。'}</p>}{kind==='history'&&state.history.length>0&&<button className="secondary wide" onClick={()=>setConfirm(true)}><TrashIcon/>清空浏览记录</button>}<p className="footnote">清除历史不影响关注与收藏；取消关注不影响内容收藏。</p><BottomSheet open={confirm} onOpenChange={setConfirm} title="清空浏览记录？" description="最近篇目与已保存的播放位置将被清除。关注和收藏会保留。"><button className="primary wide" onClick={()=>{dispatch({type:'clear-history'});setConfirm(false);}}>确认清空</button><button className="secondary wide" onClick={()=>setConfirm(false)}>保留记录</button></BottomSheet></>}
 function ArticleFigure({figure}:{figure:MastersFigure}){
