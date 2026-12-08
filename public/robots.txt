@@ -4,26 +4,65 @@ Disallow: /api/
 Disallow: /login
 Disallow: /auth/
 
-# Explicitly allow global, Chinese, and AI search crawlers
+# Explicitly allow global, Chinese, and AI search crawlers while enforcing RFC 9309 disallow rules per group
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
+
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
+
 User-agent: Baiduspider
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
+
 User-agent: Sogou web spider
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
+
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
+
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
+
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
+
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
+
 User-agent: Bytespider
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
+
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
 
 Sitemap: https://www.buddhachat.online/sitemap.xml

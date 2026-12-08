@@ -27,6 +27,8 @@ describe('page social metadata', () => {
     expect(rendered).toContain('<h1>Children of Scripture')
     expect(rendered).toContain('application/ld+json')
     expect(rendered).toContain('"@type":"Article"')
+    expect(rendered).toContain('"author":{"@type":"Organization","name":"BuddhaChat Editorial"')
+    expect(rendered).toContain('"datePublished":"2026-01-01"')
     expect(rendered).toContain('#root:not(:empty)+#official-ssr-content{display:none}')
   })
 
@@ -106,6 +108,7 @@ describe('page social metadata', () => {
       locale: 'en_US',
     })
     expect(rendered).toContain('property="og:locale" content="en_US"')
+    expect(rendered).toContain('<h1>Download BuddhaChat</h1>')
     expect(rendered).not.toMatch(/[\u4e00-\u9fff]/)
   })
 
