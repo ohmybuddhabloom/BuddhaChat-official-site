@@ -22,6 +22,12 @@ describe('page social metadata', () => {
       'https://www.buddhachat.online/?story=children-of-scripture',
     )
     expect(meta.imageUrl).toMatch(/^https:\/\/www\.buddhachat\.online\/share\//)
+    const rendered = injectPageMeta(html, meta)
+    expect(rendered).toContain('<main id="official-ssr-content"')
+    expect(rendered).toContain('<h1>Children of Scripture')
+    expect(rendered).toContain('application/ld+json')
+    expect(rendered).toContain('"@type":"Article"')
+    expect(rendered).toContain('#root:not(:empty)+#official-ssr-content{display:none}')
   })
 
   it('falls back safely for unknown story values', () => {

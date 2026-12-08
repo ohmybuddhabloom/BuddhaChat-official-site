@@ -78,17 +78,64 @@ const canonicalPathFromUrl = (url) => {
   return `${ORIGIN}${normalizedPath}`
 }
 
+const renderStorySsrHtml = (story) => {
+  const blocksHtml = (story.blocks || [])
+    .map((block) => {
+      if (block.type === 'heading' && block.text) {
+        return `<h2>${escapeHtml(block.text)}</h2>`
+      }
+      if (block.type === 'paragraph' && block.text) {
+        return `<p>${escapeHtml(block.text)}</p>`
+      }
+      return ''
+    })
+    .filter(Boolean)
+    .join('')
+  const metaParts = [story.kicker, story.location].filter(Boolean).map(escapeHtml).join(' · ')
+  return `<main id="official-ssr-content" style="max-width:760px;margin:24px auto;padding:0 16px;line-height:1.8"><article><header>${metaParts ? `<p>${metaParts}</p>` : ''}<h1>${escapeHtml(story.title)}</h1>${story.lead ? `<p>${escapeHtml(story.lead)}</p>` : ''}</header>${blocksHtml}<p><a href="/">Back to BuddhaChat</a></p></article></main>`
+}
+
+const buildStoryJsonLd = (story, canonicalUrl, imageUrl) => {
+  const plainBody = (story.blocks || [])
+    .filter((b) => (b.type === 'heading' || b.type === 'paragraph') && b.text)
+    .map((b) => b.text.trim())
+    .join('\n\n')
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: story.title,
+    name: story.title,
+    description: story.summary,
+    image: imageUrl,
+    inLanguage: 'en',
+    articleSection: story.kicker || 'BuddhaChat Chronicles',
+    wordCount: plainBody ? plainBody.split(/\s+/).length : undefined,
+    articleBody: plainBody ? plainBody.slice(0, 8000) : undefined,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: ORIGIN,
+    },
+    mainEntityOfPage: canonicalUrl,
+  }).replace(/</g, '\\u003c')
+}
+
 export function getPageMeta(url) {
   const storySlug = url.searchParams.get('story')?.trim()
   const story = storySlug ? SACRED_STORIES_BY_SLUG[storySlug] : null
 
   if (story) {
+    const canonicalUrl = `${ORIGIN}/?story=${encodeURIComponent(story.slug)}`
+    const imageUrl = absoluteUrl(STORY_IMAGES[story.slug])
     return {
       title: story.title,
       description: story.summary,
-      canonicalUrl: `${ORIGIN}/?story=${encodeURIComponent(story.slug)}`,
-      imageUrl: absoluteUrl(STORY_IMAGES[story.slug]),
+      canonicalUrl,
+      imageUrl,
       type: 'article',
+      locale: 'en_US',
+      jsonLd: buildStoryJsonLd(story, canonicalUrl, imageUrl),
+      ssrBodyHtml: renderStorySsrHtml(story),
     }
   }
 
@@ -101,6 +148,11 @@ export function getPageMeta(url) {
       imageUrl: absoluteUrl('/share/download-card-v1.jpg'),
       type: 'website',
       locale: 'en_US',
+      hreflangLinks: [
+        { hreflang: 'zh-Hans', href: `${ORIGIN}/download` },
+        { hreflang: 'en', href: `${ORIGIN}/download/en` },
+        { hreflang: 'x-default', href: `${ORIGIN}/download` },
+      ],
     }
   }
 
@@ -112,6 +164,11 @@ export function getPageMeta(url) {
       canonicalUrl: `${ORIGIN}/download`,
       imageUrl: absoluteUrl('/share/download-card-v1.jpg'),
       type: 'website',
+      hreflangLinks: [
+        { hreflang: 'zh-Hans', href: `${ORIGIN}/download` },
+        { hreflang: 'en', href: `${ORIGIN}/download/en` },
+        { hreflang: 'x-default', href: `${ORIGIN}/download` },
+      ],
     }
   }
 
@@ -171,10 +228,24 @@ export function injectPageMeta(html, meta) {
   const description = escapeHtml(meta.description)
   const canonicalUrl = escapeHtml(meta.canonicalUrl)
   const imageUrl = escapeHtml(meta.imageUrl)
+  const hreflangTags = Array.isArray(meta.hreflangLinks)
+    ? meta.hreflangLinks
+        .map(
+          (item) =>
+            `\n    <link rel="alternate" hreflang="${escapeHtml(item.hreflang)}" href="${escapeHtml(item.href)}" />`,
+        )
+        .join('')
+    : ''
+  const jsonLdTag = meta.jsonLd
+    ? `\n    <script type="application/ld+json">${meta.jsonLd}</script>`
+    : ''
+  const ssrStyleTag = meta.ssrBodyHtml
+    ? '\n    <style>#root:not(:empty)+#official-ssr-content{display:none}</style>'
+    : ''
   const tags = `
     <title>${title}</title>
     <meta name="description" content="${description}" />
-    <link rel="canonical" href="${canonicalUrl}" />
+    <link rel="canonical" href="${canonicalUrl}" />${hreflangTags}
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:type" content="${escapeHtml(meta.type)}" />
@@ -192,11 +263,24 @@ export function injectPageMeta(html, meta) {
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${imageUrl}" />
-    <meta name="twitter:image:alt" content="${title}" />`
+    <meta name="twitter:image:alt" content="${title}" />${jsonLdTag}${ssrStyleTag}`
 
-  return html.replace(/<head>([\s\S]*?)<\/head>/i, (_match, head) => {
-    return `<head>${tags}${stripExistingMeta(head)}</head>`
+  let rendered = html.replace(/<head>([\s\S]*?)<\/head>/i, (_match, head) => {
+    const cleanHead = meta.jsonLd
+      ? stripExistingMeta(head).replace(
+          /\s*<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi,
+          '',
+        )
+      : stripExistingMeta(head)
+    return `<head>${tags}${cleanHead}</head>`
   })
+  if (meta.ssrBodyHtml) {
+    rendered = rendered.replace(
+      /<div\s+id="root"><\/div>/i,
+      () => `<div id="root"></div>${meta.ssrBodyHtml}`,
+    )
+  }
+  return rendered
 }
 
 const SHARE_LOCALES = { 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW', en: 'en_US' }
