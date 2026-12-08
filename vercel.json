@@ -119,6 +119,38 @@
       "permanent": true
     },
     {
+      "source": "/videos/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/assets/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/videos/locales/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/locales/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/videos/assets/:path*",
+      "destination": "https://zentube.buddhachat.online/assets/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/videos/locales/:path*",
+      "destination": "https://zentube.buddhachat.online/locales/:path*",
+      "permanent": false
+    },
+    {
       "source": "/master/:slug([a-z0-9-]+)",
       "destination": "https://:slug.buddhachat.online",
       "permanent": true
@@ -160,6 +192,180 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/videos",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/__buddhachat_www/videos/"
+    },
+    {
+      "source": "/videos/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/__buddhachat_www/videos/"
+    },
+    {
+      "source": "/music",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://buddhachat-music-7art93p7l-chenjunyu-1990s-projects.vercel.app/music/"
+    },
+    {
+      "source": "/music/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://buddhachat-music-7art93p7l-chenjunyu-1990s-projects.vercel.app/music/"
+    },
+    {
+      "source": "/videos/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/assets/:path*"
+    },
+    {
+      "source": "/videos/locales/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/locales/:path*"
+    },
+    {
+      "source": "/videos/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/__buddhachat_www/videos/:path*"
+    },
+    {
+      "source": "/music/app137-owner-v2-01dafd9/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://buddhachat-music-env-staging-chenjunyu-1990s-projects.vercel.app/music/app137-owner-v2-01dafd9/assets/:path*"
+    },
+    {
+      "source": "/music/app137-owner-v2-01dafd9/local-audio/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://buddhachat-music-env-staging-chenjunyu-1990s-projects.vercel.app/music/app137-owner-v2-01dafd9/local-audio/:path*"
+    },
+    {
+      "source": "/music/app137-owner-v2-01dafd9",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://buddhachat-music-env-staging-chenjunyu-1990s-projects.vercel.app/music/app137-owner-v2-01dafd9/"
+    },
+    {
+      "source": "/music/app137-owner-v2-01dafd9/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://buddhachat-music-env-staging-chenjunyu-1990s-projects.vercel.app/music/app137-owner-v2-01dafd9/"
+    },
+    {
+      "source": "/music/app137-owner-v2-01dafd9/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://buddhachat-music-env-staging-chenjunyu-1990s-projects.vercel.app/music/app137-owner-v2-01dafd9/:path*"
+    },
+    {
+      "source": "/music/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://buddhachat-music-7art93p7l-chenjunyu-1990s-projects.vercel.app/music/:path*"
+    },
+    {
+      "source": "/api/auth/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/api/auth/:path*"
+    },
+    {
+      "source": "/api/reader-sync",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/api/reader-sync"
+    },
+    {
+      "source": "/api/music/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/api/music/:path*"
+    },
+    {
+      "source": "/api/music/:path*",
+      "destination": "https://zentube.buddhachat.online/api/music/:path*"
+    },
+    {
+      "source": "/api/reader-sync/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://staging-zentube.buddhachat.online/api/reader-sync/:path*"
+    },
     {
       "source": "/",
       "has": [
@@ -232,6 +438,36 @@
     },
     {
       "source": "/sutra",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://koodo-scripture-reader-env-staging-chenjunyu-1990s-projects.vercel.app/sutra/"
+    },
+    {
+      "source": "/sutra/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://koodo-scripture-reader-env-staging-chenjunyu-1990s-projects.vercel.app/sutra/"
+    },
+    {
+      "source": "/sutra/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)"
+        }
+      ],
+      "destination": "https://koodo-scripture-reader-env-staging-chenjunyu-1990s-projects.vercel.app/sutra/:path*"
+    },
+    {
+      "source": "/sutra",
       "destination": "https://sutra.buddhachat.online/sutra/"
     },
     {
@@ -268,7 +504,7 @@
     },
     {
       "source": "/login",
-      "destination": "/api/auth-redirect"
+      "destination": "/spa.html"
     },
     {
       "source": "/auth/login",
@@ -285,10 +521,6 @@
     {
       "source": "/api/reader-sync/:path*",
       "destination": "https://zentube.buddhachat.online/api/reader-sync/:path*"
-    },
-    {
-      "source": "/api/music/:path*",
-      "destination": "https://zentube.buddhachat.online/api/music/:path*"
     },
     {
       "source": "/masters",
@@ -332,6 +564,10 @@
     }
   ],
   "git": {
-    "deploymentEnabled": false
+    "deploymentEnabled": {
+      "staging": true,
+      "*": false,
+      "**": false
+    }
   }
 }

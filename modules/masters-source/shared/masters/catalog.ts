@@ -20,12 +20,13 @@ import xuyunLettersFinal from './xuyun-letters-final-20261010.json';
 import xuyunEssaysShort from './xuyun-essays-short-20261010.json';
 import xuyunEssaysNext from './xuyun-essays-next-20261010.json';
 import supplementLibrary from './supplement-library-20261130.json';
+import dzongsarBooks from './dzongsar-books-20261201.json';
 import additionalArticles from './article-index.json';
 import additionalCollections from './collection-index.json';
 import readingContent from './reading-content.json';
 import { people } from './people';
 import { videos } from './videoCatalog';
-export { videos, mediaKindLabels, getMastersVideoMetadata, getMastersVideoGroups, getMastersVideoSeries } from './videoCatalog';
+export { videos, mediaKindLabels, getMastersVideoMetadata, getMastersVideoGroups, getMastersVideoSeries, getMastersR2PosterUrl, getLinkedMastersFullVideo, isHiddenMastersVideo } from './videoCatalog';
 export type { MastersVideo, MastersMediaKind } from './videoCatalog';
 
 export const authors = people;
@@ -33,6 +34,7 @@ export const articles = readingContent.chapters;
 export type MastersArticleSummary = {
   id: string; book_id: string; person_id: string; title: string; author: string;
   source_sha256: string; text_version?: string; source_order: number; paragraph_count: number;
+  language?: string;
 };
 export const articleSummaries: MastersArticleSummary[] = [
   ...articles.map(({ id, book_id, person_id, title, author, source_sha256, source_order, paragraphs }) =>
@@ -41,6 +43,7 @@ export const articleSummaries: MastersArticleSummary[] = [
   ...louYulieOriginals.articles,
   ...yinshunLibrary.articles,
   ...supplementLibrary.articles,
+  ...dzongsarBooks.articles,
   ...louYulieReading.chapters.map(({ id, book_id, person_id, title, author, source_sha256, text_version, source_order, paragraphs }) =>
     ({ id, book_id, person_id, title, author, source_sha256, text_version, source_order, paragraph_count: paragraphs.length })),
 ];
@@ -99,10 +102,11 @@ export const collections = [
   ...louYulieReading.collections,
   ...louYulieOriginals.collections,
   ...supplementLibrary.collections,
+  ...dzongsarBooks.collections,
   ...bibliographicCollections,
 ];
 
-export type MastersArticle = typeof articles[number];
+export type MastersArticle = typeof articles[number] & { language?: string };
 export type MastersAuthor = typeof authors[number];
 export type MastersCollection = typeof collections[number];
 export type MastersRoute =

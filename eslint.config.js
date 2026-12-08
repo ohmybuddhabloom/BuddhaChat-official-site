@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', '.vercel/**', '.analysis/**', '.omx/**']),
+  globalIgnores(['dist', '**/dist-public/**', '.vercel/**', '.analysis/**', '.omx/**']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -27,7 +27,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['vite.config.js'],
+    files: ['api/**/*.js', 'master-router/**/*.js', 'scripts/**/*.{js,mjs}', 'vite.config.js'],
     languageOptions: {
       globals: globals.node,
     },

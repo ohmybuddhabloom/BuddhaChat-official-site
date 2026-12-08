@@ -134,13 +134,17 @@ export async function renderPoster({ content, qrUrl, size = 'story', locale, cov
       },
     })
   }
+  // 11-30 走查: without a cover the text used to sit at the top and leave the middle empty, so the
+  // text block is centred between the kind line and the QR card and set larger.
+  const bare = !coverBytes
+  if (bare) children.push(node('div', { flexGrow: 1, display: 'flex' }, ''))
   children.push(node('div', {
-    display: 'block', lineClamp: story ? 3 : 2, width: inner, wordBreak: 'break-all', fontSize: story ? 76 : 66, lineHeight: 1.35, color: '#2b2118', marginTop: 48, fontFamily: 'Serif',
+    display: 'block', lineClamp: story ? (bare ? 4 : 3) : 2, width: inner, wordBreak: 'break-all', fontSize: story ? (bare ? 92 : 76) : (bare ? 72 : 66), lineHeight: 1.35, color: '#2b2118', marginTop: 48, fontFamily: 'Serif',
   }, content.title))
   if (content.author) children.push(node('div', { width: inner, fontSize: 34, color: '#6b5a46', marginTop: 20, fontFamily: 'Sans' }, content.author))
   if (excerpt) {
     children.push(node('div', {
-      display: 'block', lineClamp: story ? 6 : 3, width: inner, wordBreak: 'break-all', fontSize: 38, lineHeight: 1.65, color: '#4a3b2c', marginTop: 36, fontFamily: 'Sans',
+      display: 'block', lineClamp: story ? (bare ? 9 : 6) : (bare ? 5 : 3), width: inner, wordBreak: 'break-all', fontSize: bare ? 42 : 38, lineHeight: 1.65, color: '#4a3b2c', marginTop: 36, fontFamily: 'Sans',
       borderLeft: '6px solid #7a3e1d', paddingLeft: 28,
     }, excerpt))
   }

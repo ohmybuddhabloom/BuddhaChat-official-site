@@ -4,3 +4,4 @@ export function routeFromUrl(raw:string, allowedRoutes:string[], canonicalRoutes
 export const downloadUrl: string;
 export const appHomeUrl: string;
 export function appUrlForPage(appUrl:string, pageUrl:string):string;
+export function videoShareRoutes(videos: ReadonlyArray<{ id: string; hidden?: boolean }>): string[];

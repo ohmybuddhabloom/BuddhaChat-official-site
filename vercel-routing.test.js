@@ -11,6 +11,27 @@ const {
 } = routing
 
 describe('website product routing', () => {
+  test('serves Masters PNG figures before the HTML catch-all while preserving reader routes', async () => {
+    const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+    const rewrites = config.rewrites
+    const figureRoute = rewrites.findIndex(route => route.source === '/masters/figures/:path*')
+    expect(figureRoute).toBeGreaterThan(-1)
+    expect(rewrites[figureRoute]).toEqual({
+      source: '/masters/figures/:path*',
+      destination: '/_masters/figures/:path*',
+    })
+    // Both HTML fallbacks must come later, or a valid PNG URL would return a page.
+    for (const source of ['/:path*/', '/:path*']) {
+      expect(figureRoute).toBeLessThan(rewrites.findIndex(route => route.source === source))
+    }
+    expect(rewrites).toEqual(expect.arrayContaining([
+      { source: '/masters', destination: '/_masters/index.html' },
+      { source: '/masters/', destination: '/_masters/index.html' },
+      { source: '/masters/assets/:path*', destination: '/_masters/assets/:path*' },
+      { source: '/:path*', destination: '/api/page-entry?path=:path*' },
+    ]))
+  })
+
   test('首页走构建时生成的 home.html；带 ?story= 的故事页仍由入口函数填分享信息', async () => {
     const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
     const rewrites = config.rewrites
@@ -61,6 +82,22 @@ describe('website product routing', () => {
       {
         source: '/download/yuanhui',
         destination: '/api/page-entry?page=download',
+      },
+    ]))
+  })
+
+  test('routes APK downloads through the environment-controlled API', async () => {
+    const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+
+    expect(config.redirects.some(({ destination }) => /music\.buddhachat\.online/.test(destination))).toBe(false)
+    expect(config.rewrites).toEqual(expect.arrayContaining([
+      {
+        source: '/download/android/latest.apk',
+        destination: '/api/android-apk',
+      },
+      {
+        source: '/downloads/android/latest.apk',
+        destination: '/api/android-apk',
       },
     ]))
   })
@@ -175,9 +212,46 @@ describe('website product routing', () => {
 
   test('keeps music under the website music path', async () => {
     const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+    const stagingHost = '(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)'
+    const legacyPinnedOrigin = 'https://buddhachat-music-7art93p7l-chenjunyu-1990s-projects.vercel.app'
+    const rewriteFor = (host, pathname) => config.rewrites.find((rewrite) => {
+      const hostCondition = rewrite.has?.find(({ type }) => type === 'host')
+      if (hostCondition && !new RegExp(`^(?:${hostCondition.value})$`).test(host)) {
+        return false
+      }
+      if (rewrite.source.endsWith('/:path*')) {
+        const prefix = rewrite.source.slice(0, -'/:path*'.length)
+        return pathname.startsWith(`${prefix}/`)
+      }
+      return rewrite.source === pathname
+    })
+    const destinationFor = (host, pathname) => {
+      const rewrite = rewriteFor(host, pathname)
+      if (!rewrite) return null
+      if (!rewrite.source.endsWith('/:path*')) return rewrite.destination
+
+      const prefix = rewrite.source.slice(0, -'/:path*'.length)
+      const pathRemainder = pathname.slice(prefix.length + 1)
+      return rewrite.destination.replace(':path*', pathRemainder)
+    }
 
     expect(config.redirects.some(({ source }) => source === '/music')).toBe(false)
     expect(config.rewrites).toEqual(expect.arrayContaining([
+      {
+        source: '/music',
+        has: [{ type: 'host', value: stagingHost }],
+        destination: `${legacyPinnedOrigin}/music/`,
+      },
+      {
+        source: '/music/',
+        has: [{ type: 'host', value: stagingHost }],
+        destination: `${legacyPinnedOrigin}/music/`,
+      },
+      {
+        source: '/music/:path*',
+        has: [{ type: 'host', value: stagingHost }],
+        destination: `${legacyPinnedOrigin}/music/:path*`,
+      },
       {
         source: '/music',
         destination: 'https://buddhachat-music.vercel.app/music/',
@@ -191,37 +265,89 @@ describe('website product routing', () => {
         destination: 'https://buddhachat-music.vercel.app/music/:path*',
       },
     ]))
+
+    for (const host of [
+      'staging.buddhachat.online',
+      'buddha-chat-official-site-env-staging-chenjunyu-1990s-projects.vercel.app',
+    ]) {
+      expect(destinationFor(host, '/music')).toBe(`${legacyPinnedOrigin}/music/`)
+      expect(destinationFor(host, '/music/')).toBe(`${legacyPinnedOrigin}/music/`)
+      expect(destinationFor(host, '/music/assets/index.js')).toBe(`${legacyPinnedOrigin}/music/assets/index.js`)
+      expect(destinationFor(host, '/music/scene/daily')).toBe(`${legacyPinnedOrigin}/music/scene/daily`)
+    }
+
+    expect(destinationFor('www.buddhachat.online', '/music')).toBe('https://buddhachat-music.vercel.app/music/')
+    expect(destinationFor('www.buddhachat.online', '/music/assets/index.js')).toBe('https://buddhachat-music.vercel.app/music/assets/index.js')
+    expect(destinationFor('www.buddhachat.online', '/')).toBe('/api/page-entry?page=home')
+    expect(destinationFor('www.buddhachat.online', '/api/music/state')).toBe('https://zentube.buddhachat.online/api/music/state')
   })
 })
 
-describe('account API forwards', () => {
-  test('sends versioned reader sync and music state to the video site before the page fallback', async () => {
+describe('Phase2 versioned music namespace (owner-v2)', () => {
+  const NS = 'app137-owner-v2-01dafd9'
+  const stageHost = '(?:staging\\.buddhachat\\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\\.vercel\\.app)'
+
+  test('versioned namespace routes exist, are host-scoped, and precede the legacy /music/:path* rewrite', async () => {
     const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
-    const index = source => config.rewrites.findIndex(rule => rule.source === source && !rule.has)
-    for (const [source, destination] of [
-      ['/api/reader-sync/:path*', 'https://zentube.buddhachat.online/api/reader-sync/:path*'],
-      ['/api/music/:path*', 'https://zentube.buddhachat.online/api/music/:path*'],
-    ]) {
-      expect(index(source)).toBeGreaterThanOrEqual(0)
-      expect(config.rewrites[index(source)].destination).toBe(destination)
-      expect(index(source)).toBeLessThan(index('/:path*/'))
+    const rw = config.rewrites
+    const legacyIdx = rw.findIndex(r => r.source === '/music/:path*' && r.has)
+    expect(legacyIdx).toBeGreaterThan(-1)
+
+    const wanted = [
+      `/music/${NS}/assets/:path*`,
+      `/music/${NS}/local-audio/:path*`,
+      `/music/${NS}`,
+      `/music/${NS}/`,
+      `/music/${NS}/:path*`,
+    ]
+    for (const source of wanted) {
+      const idx = rw.findIndex(r => r.source === source)
+      expect(idx, `${source} must exist`).toBeGreaterThan(-1)
+      // 必须排在 legacy /music/:path* 之前，否则会被 legacy 先命中
+      expect(idx, `${source} must precede legacy /music/:path*`).toBeLessThan(legacyIdx)
+      // 必须限定 Stage host，不能外溢到 Production
+      expect(rw[idx].has, `${source} must be host-scoped`).toBeTruthy()
+      expect(rw[idx].has[0]).toEqual({ type: 'host', value: stageHost })
     }
+  })
+
+  test('the 1.3.7 App namespace follows the music Staging environment, not a frozen deployment', async () => {
+    // A frozen deployment kept music fixes merged to music staging (e.g. following the App's
+    // 简/繁 language) from ever reaching the App. The legacy v1 pin below stays frozen.
+    const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+    const stagingMusic = `https://buddhachat-music-env-staging-chenjunyu-1990s-projects.vercel.app/music/${NS}`
+    // Only the Staging-host rules follow music Staging; the host-less rules serve Production.
+    const routes = config.rewrites.filter(r => r.source.startsWith(`/music/${NS}`) && r.has)
+    expect(routes.length).toBe(5)
+    for (const route of routes) expect(route.destination.startsWith(stagingMusic), route.source).toBe(true)
+  })
+
+  test('legacy v1 pin and production fallbacks stay unchanged', async () => {
+    const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+    const rw = config.rewrites
+    const legacyHost = rw.find(r => r.source === '/music/:path*' && r.has)
+    expect(legacyHost.destination).toBe('https://buddhachat-music-7art93p7l-chenjunyu-1990s-projects.vercel.app/music/:path*')
+    // 生产回落仍指向稳定 music 域，且不带 host 限定
+    const prod = rw.filter(r => r.source === '/music/:path*' && !r.has)
+    expect(prod.length).toBe(1)
+    expect(prod[0].destination).toBe('https://buddhachat-music.vercel.app/music/:path*')
   })
 })
 
 describe('App 1.3.7 music page', () => {
   test('routes the versioned native music path, including its trailing slash, to the music project before any catch-all', async () => {
     const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
-    const sources = config.rewrites.map((rule) => rule.source)
-    const root = config.rewrites.find((rule) => rule.source === '/music/app137-owner-v2-01dafd9/')
+    const productionIndex = (source) => config.rewrites.findIndex((rule) => rule.source === source && !rule.has)
+    const root = config.rewrites.find((rule) => rule.source === '/music/app137-owner-v2-01dafd9/' && !rule.has)
 
     expect(root).toEqual({
       source: '/music/app137-owner-v2-01dafd9/',
       destination: 'https://buddhachat-music.vercel.app/music/app137-owner-v2-01dafd9/',
     })
     expect(root.has).toBeUndefined()
-    expect(sources.indexOf('/music/app137-owner-v2-01dafd9/')).toBeLessThan(sources.indexOf('/music/:path*'))
-    expect(sources.indexOf('/music/app137-owner-v2-01dafd9/')).toBeLessThan(sources.indexOf('/:path*'))
+    const prodIndex = config.rewrites.indexOf(root)
+    expect(prodIndex).toBeLessThan(config.rewrites.findIndex((rule) => rule.source === '/music/:path*' && !rule.has))
+    expect(prodIndex).toBeLessThan(productionIndex('/:path*'))
   })
 })
 
@@ -251,5 +377,36 @@ describe('go smart link proxy', () => {
     expect(fetchMock.mock.calls[0][0]).toMatch(/\/l\/video\?itemId=topic%3A19$/)
     expect(response.statusCode).toBe(302)
     expect(headers.location).toBe(location)
+  })
+})
+
+describe('account API forwards', () => {
+  test('sends versioned reader sync and music state to the video site before the page fallback', async () => {
+    const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+    const index = source => config.rewrites.findIndex(rule => rule.source === source && !rule.has)
+    for (const [source, destination] of [
+      ['/api/reader-sync/:path*', 'https://zentube.buddhachat.online/api/reader-sync/:path*'],
+      ['/api/music/:path*', 'https://zentube.buddhachat.online/api/music/:path*'],
+    ]) {
+      expect(index(source)).toBeGreaterThanOrEqual(0)
+      expect(config.rewrites[index(source)].destination).toBe(destination)
+      expect(index(source)).toBeLessThan(index('/:path*/'))
+    }
+  })
+})
+
+describe('App 1.3.7 music page', () => {
+  test('routes the versioned native music path, including its trailing slash, to the music project before any catch-all', async () => {
+    const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+    const sources = config.rewrites.map((rule) => rule.source)
+    const root = config.rewrites.find((rule) => rule.source === '/music/app137-owner-v2-01dafd9/' && !rule.has)
+
+    expect(root).toEqual({
+      source: '/music/app137-owner-v2-01dafd9/',
+      destination: 'https://buddhachat-music.vercel.app/music/app137-owner-v2-01dafd9/',
+    })
+    expect(root.has).toBeUndefined()
+    expect(sources.indexOf('/music/app137-owner-v2-01dafd9/')).toBeLessThan(sources.indexOf('/music/:path*'))
+    expect(sources.indexOf('/music/app137-owner-v2-01dafd9/')).toBeLessThan(sources.indexOf('/:path*'))
   })
 })

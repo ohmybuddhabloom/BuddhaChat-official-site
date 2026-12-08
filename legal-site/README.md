@@ -10,5 +10,6 @@ This directory is the production source for `legal.buddhachat.online`.
   (随身典籍 Pocket Sutras), each with `privacy`, `terms`, `support`, `account-deletion`. They are generated
   from the apps' content file by `gen.mjs` (kept with the standalone apps); edit the source, then regenerate.
 
-Production releases are built by Vercel Git Integration from the merged
-GitHub commit. Do not deploy this directory from a local worktree.
+Vercel Git Integration deploys only the `staging` branch automatically.
+Production is created from the exact Owner-approved `main` SHA through the
+shared release console. Do not deploy this directory from a local worktree.

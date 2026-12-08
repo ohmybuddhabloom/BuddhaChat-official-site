@@ -10,7 +10,7 @@ Vercel 把稳定入口和历史入口 `/download/android/latest.apk` 都交给 `
 
 Changing `ANDROID_APK_URL`, either stable download route, the R2 objects or bucket policy, or a
 stable APK pointer is a Production release. It must follow
-[`PRODUCTION_RELEASE_POLICY.md`](https://github.com/ohmybuddhabloom/BuddhaChat-official-site/blob/staging/docs/PRODUCTION_RELEASE_POLICY.md). Agents may validate the Staging
+[`PRODUCTION_RELEASE_POLICY.md`](./PRODUCTION_RELEASE_POLICY.md). Agents may validate the Staging
 target, but must not update the Production variable, create a Production deployment with CLI, move a
 Production alias, or invoke backend approval/promotion actions. The owner must approve the exact
 release batch and candidate in the authenticated backend UI.
