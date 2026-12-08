@@ -1,7 +1,18 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /auth/
 
-# 显式放行主流 AI 搜索爬虫（GPTBot/OAI-SearchBot/ClaudeBot/PerplexityBot/ByteSpider/Google-Extended）
+# Explicitly allow global, Chinese, and AI search crawlers
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Baiduspider
+Allow: /
+User-agent: Sogou web spider
+Allow: /
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot
@@ -10,7 +21,7 @@ User-agent: ClaudeBot
 Allow: /
 User-agent: PerplexityBot
 Allow: /
-User-agent: ByteSpider
+User-agent: Bytespider
 Allow: /
 User-agent: Google-Extended
 Allow: /
