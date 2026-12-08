@@ -5,25 +5,23 @@
 ## Core Web Properties
 - [Official Website](https://www.buddhachat.online/): Brand overview, App downloads (iOS & Android), and Buddhist cultural chronicles.
 - [Download App (中文)](https://www.buddhachat.online/download) | [Download App (English)](https://www.buddhachat.online/download/en)
-- [Master Talk Videos（开示讲堂）](https://www.buddhachat.online/videos/): 1,800+ public Dharma talk videos with multilingual subtitles and transcripts across Chinese Chan, Pure Land, Theravada, and Tibetan lineages.
-- [Online Buddhist Scriptures（在线佛典大全）](https://www.buddhachat.online/sutra/): Full-text Chinese Buddhist sutras with vernacular explanations, audio reading, and Simplified/Traditional switching.
-- [Masters & Scholars Archive（法师与名家）](https://www.buddhachat.online/masters/): Curated biographies and works of modern Buddhist masters and scholars (Venerable Yin Shun, Master Sheng Yen, Master Hsing Yun, Master Hongyi, Nan Huaijin, Lou Yulie, and more).
+- [Dharma & Mindfulness Topic Guides (简体中文)](https://www.buddhachat.online/dharma/) | [繁體中文](https://www.buddhachat.online/dharma/zh-hant/) | [English](https://www.buddhachat.online/dharma/en/): 64 structured trilingual hubs connecting scriptures, Q&A articles, Dharma talks, masters, and FAQs.
+- [Master Talk Videos（开示讲堂）](https://www.buddhachat.online/videos/): 1,800+ public Dharma talk videos with Answer-First summaries, FAQs, transcripts, and `VideoObject` + `FAQPage` structured data.
+- [Online Buddhist Scriptures（在线佛典大全）](https://www.buddhachat.online/sutra/): 100+ Chinese Buddhist sutras with opening scripture SSR, vernacular explanations, and audio reading.
+- [Masters & Scholars Archive（法师与名家）](https://www.buddhachat.online/masters/): 62 curated global Buddhist master and scholar profile pages (`/masters/p/<id>/`) with biographies, bibliographies, and works.
 - [BuddhaChat Music（佛乐数字禅房）](https://www.buddhachat.online/music/): Scene-based Buddhist chants, guqin, and meditation music.
 
 ## Independent Master Hubs
-- [Venerable Yuanhui（源慧法师）](https://yuanhui.buddhachat.online/): 3,600+ Q&A Dharma articles and talks on daily mindfulness and Chan practice.
+- [Venerable Yuanhui（源慧法师）](https://yuanhui.buddhachat.online/): 3,670+ Q&A Dharma articles with Answer-First summaries, structured takeaways, and `Article` + `FAQPage` schemas.
 - [Master Wanxing（万行法师 · 东华禅寺方丈）](https://wanxing.buddhachat.online/): Donghua Chan teachings, curated Q&A talks, and books in Simplified Chinese, Traditional Chinese, and English.
-
-## Featured Chronicles
-- [Children of Scripture: 20 Years of Venerable Jixiang and Ci'en Buddhist Academy in Nepal](https://www.buddhachat.online/?story=children-of-scripture)
-- [Journey of Amethyst](https://www.buddhachat.online/?story=journey-of-amethyst)
-- [A Life in Thangka](https://www.buddhachat.online/?story=a-life-in-thangka)
 
 ## Sitemaps
 - [Master Sitemap Index](https://www.buddhachat.online/sitemap.xml)
 - [Official Site Sitemap](https://www.buddhachat.online/sitemap-official.xml)
+- [Trilingual Dharma Topic Hubs Sitemap](https://www.buddhachat.online/sitemap-dharma.xml)
+- [Masters & Scholars Profiles Sitemap](https://www.buddhachat.online/sitemap-masters.xml)
 - [Videos Sitemap](https://www.buddhachat.online/videos/sitemap.xml)
 - [Sutras Sitemap](https://www.buddhachat.online/sutra/sitemap.xml)
 - [Music Sitemap](https://www.buddhachat.online/music/sitemap.xml)
-- [Yuanhui Articles & Videos Sitemap](https://yuanhui.buddhachat.online/sitemap.xml)
-- [Wanxing Talks Sitemap](https://wanxing.buddhachat.online/sitemap.xml)
+- [Yuanhui Articles Sitemap](https://yuanhui.buddhachat.online/sitemap.xml)
+- [Wanxing Home Sitemap](https://wanxing.buddhachat.online/sitemap.xml)

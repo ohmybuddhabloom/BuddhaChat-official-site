@@ -539,6 +539,62 @@
       "destination": "/_masters/figures/:path*"
     },
     {
+      "source": "/masters/p/:slug",
+      "destination": "/_masters/p/:slug/index.html"
+    },
+    {
+      "source": "/masters/p/:slug/",
+      "destination": "/_masters/p/:slug/index.html"
+    },
+    {
+      "source": "/dharma",
+      "destination": "/dharma/index.html"
+    },
+    {
+      "source": "/dharma/",
+      "destination": "/dharma/index.html"
+    },
+    {
+      "source": "/dharma/zh-hant",
+      "destination": "/dharma/zh-hant/index.html"
+    },
+    {
+      "source": "/dharma/zh-hant/",
+      "destination": "/dharma/zh-hant/index.html"
+    },
+    {
+      "source": "/dharma/en",
+      "destination": "/dharma/en/index.html"
+    },
+    {
+      "source": "/dharma/en/",
+      "destination": "/dharma/en/index.html"
+    },
+    {
+      "source": "/dharma/zh-hant/:slug",
+      "destination": "/dharma/zh-hant/:slug/index.html"
+    },
+    {
+      "source": "/dharma/zh-hant/:slug/",
+      "destination": "/dharma/zh-hant/:slug/index.html"
+    },
+    {
+      "source": "/dharma/en/:slug",
+      "destination": "/dharma/en/:slug/index.html"
+    },
+    {
+      "source": "/dharma/en/:slug/",
+      "destination": "/dharma/en/:slug/index.html"
+    },
+    {
+      "source": "/dharma/:slug",
+      "destination": "/dharma/:slug/index.html"
+    },
+    {
+      "source": "/dharma/:slug/",
+      "destination": "/dharma/:slug/index.html"
+    },
+    {
       "source": "/s/:type/:id/card.jpg",
       "destination": "/api/share-card?type=:type&id=:id"
     },
