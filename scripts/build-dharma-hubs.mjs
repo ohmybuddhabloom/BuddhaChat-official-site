@@ -6,6 +6,13 @@ const ORIGIN = 'https://www.buddhachat.online';
 const TODAY = new Date().toISOString().slice(0, 10);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataPath = path.join(root, 'src/content/dharma-hubs-data.json');
+const entityGraphPath = path.join(root, 'src/content/wikidata-entity-graph.json');
+let ENTITY_GRAPH = { topics: {}, masters: {} };
+try {
+  ENTITY_GRAPH = JSON.parse(await readFile(entityGraphPath, 'utf8'));
+} catch {
+  ENTITY_GRAPH = { topics: {}, masters: {} };
+}
 
 const escapeHtml = (v) =>
   String(v ?? '')
@@ -143,6 +150,7 @@ function renderHubPage(hub, langKey, allHubs) {
   const dirUrl = `${ORIGIN}${cfg.prefix}/`;
   const fullTitle = `${titleText} | ${cfg.brand}`;
 
+  const topicEntity = ENTITY_GRAPH.topics?.[hub.slug];
   const ldGraph = [
     {
       '@context': 'https://schema.org',
@@ -152,6 +160,15 @@ function renderHubPage(hub, langKey, allHubs) {
       url: canonicalUrl,
       inLanguage: cfg.htmlLang,
       numberOfItems: (hub.articles?.length || 0) + (hub.videos?.length || 0) + (hub.sutras?.length || 0),
+      ...(topicEntity?.sameAs?.length
+        ? {
+            about: {
+              '@type': 'Thing',
+              name: titleText,
+              sameAs: topicEntity.sameAs,
+            },
+          }
+        : {}),
       publisher: { '@type': 'Organization', name: 'BuddhaChat', url: ORIGIN },
     },
     {

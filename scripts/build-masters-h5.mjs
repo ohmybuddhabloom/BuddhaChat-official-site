@@ -149,7 +149,7 @@ async function loadMastersDataset(sourceDir) {
   return { people, profileCopy, collectionsByPerson, worksByPerson };
 }
 
-function renderMasterPageHtml(person, copy, collections, worksInfo, relatedMasters) {
+function renderMasterPageHtml(person, copy, collections, worksInfo, relatedMasters, entityGraphEntry) {
   const pageUrl = `${ORIGIN}/masters/p/${encodeURIComponent(person.id)}/`;
   const displayName = person.name_en ? `${person.name}（${person.name_en}）` : person.name;
   const regionLabel = REGION_LABELS[person.region] || '佛学与正念传承';
@@ -161,10 +161,11 @@ function renderMasterPageHtml(person, copy, collections, worksInfo, relatedMaste
   const title = `${person.name}${person.name_en ? ` (${person.name_en})` : ''} — 生平、著作与开示典藏 · BuddhaChat`;
   const sameAs = Array.from(
     new Set([
+      ...(entityGraphEntry?.sameAs || []),
       ...(person.url ? [person.url] : []),
       ...((copy?.sources || []).map((s) => s?.url).filter(Boolean)),
     ]),
-  ).slice(0, 8);
+  ).slice(0, 10);
 
   const personLd = {
     '@context': 'https://schema.org',
@@ -372,6 +373,7 @@ if (!process.argv.includes('--verify-only')) {
   await writeFile(path.join(root, 'dist/_masters/index.html'), enrichedHtml, 'utf8');
 
   // Generate 62 individual crawlable master profile pages under dist/_masters/p/<id>/index.html
+  const entityGraph = await readJsonSafe(path.join(root, 'src/content/wikidata-entity-graph.json'), { masters: {} });
   const sitemapUrls = [`${ORIGIN}/masters/`];
   for (let i = 0; i < people.length; i++) {
     const person = people[i];
@@ -384,6 +386,7 @@ if (!process.argv.includes('--verify-only')) {
       collectionsByPerson.get(person.id) || [],
       worksByPerson.get(person.id) || null,
       related.length ? related : people.filter((other) => other.id !== person.id).slice(0, 8),
+      entityGraph.masters?.[person.id],
     );
     const outDir = path.join(root, 'dist/_masters/p', person.id);
     await mkdir(outDir, { recursive: true });
