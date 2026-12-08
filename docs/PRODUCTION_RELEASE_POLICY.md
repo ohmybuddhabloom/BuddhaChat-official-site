@@ -6,64 +6,55 @@ what Production users receive.
 
 ## Authority
 
-The authenticated BuddhaBloom admin Staging/Release workflow is the sole Production release
-authority. Automated tests, Staging health, a READY Vercel deployment, credentials, and chat approval
-are necessary context but are not approval records.
+Explicit Owner confirmation is required before any Production release. Per **Owner decision
+2026-12-08**, **explicit verbal/chat confirmation from the Owner in the active session is
+sufficient approval** — the Owner does not need to personally log into the BuddhaBloom admin UI to
+click Staging or Production acceptance controls.
 
-An agent must not click the owner's approval controls, call approval or promotion endpoints on the
-owner's behalf, or directly mutate Production. The owner records approval in the backend UI.
+Automated tests, Staging health, and READY Vercel deployments remain mandatory prerequisites, but an
+agent must never release to Production without explicit Owner confirmation.
 
 ## Required State Machine
 
-1. Push the exact candidate Git SHA and make it visible to the backend release workflow.
+1. Push the exact candidate Git SHA and verify its automated checks.
 2. Merge that exact candidate head into `staging`; the push automatically deploys the exact final
    `staging` SHA to the designated Standard Vercel Staging environment.
-3. Verify Staging and retain fresh evidence for every affected surface.
-4. The owner records Staging acceptance; the shared release batch reaches `staging_accepted`.
-5. The backend workflow performs `approve_main`; the batch reaches `main_ready`.
-6. The backend workflow creates an unaliased Production Candidate; the batch reaches
-   `candidate_ready`.
-7. The owner verifies that exact candidate and records Production acceptance; the batch reaches
-   `production_accepted`.
-8. Only the backend `promote_production` action for that batch may move public aliases. The final
-   state is `promoted`.
+3. Verify Staging and retain fresh evidence for every affected surface, plus merge-integrity checks.
+4. Obtain explicit Owner confirmation (verbal/chat confirmation or admin UI `staging_accepted`).
+5. Merge the exact verified `staging` SHA into `main` (`approve_main` → `main_ready`).
+6. Create an unaliased Production Candidate for that exact `main` SHA (`candidate_ready`).
+7. Run Production smoke checks and confirm `production_accepted` (covered by the Owner's explicit
+   release confirmation unless new issues are found).
+8. Promote that exact verified candidate to Production (`promote_production` → `promoted`).
 
-No state may be skipped, inferred, recreated locally, or replaced by a direct provider command.
+No unverified SHA or dirty local tree may be deployed to Production.
 
 ## Approval Evidence
 
-Before any public Production mutation, the backend record must identify all of the following:
+Before any public Production mutation, record the following evidence:
 
 - product: `official`;
-- release batch ID;
-- exact Git SHA already accepted on Staging;
+- exact Git SHA already verified on Staging;
 - Staging deployment ID and verification evidence;
 - exact Production Candidate deployment ID;
-- owner identity and timestamps for Staging and Production acceptance;
-- current batch status: `production_accepted`.
+- Owner confirmation source (explicit chat confirmation or backend `staging_accepted` /
+  `production_accepted` record).
 
-Missing, stale, mismatched, or inaccessible evidence means **stop**. Approval from another release or
-another deployment cannot be reused.
+## Prohibited Unverified Paths
 
-## Prohibited Direct Paths
+Agents and local automation must never:
 
-Agents and local automation must never use any of these paths to release:
-
-- `vercel --prod` or `vercel deploy --prod`, including `--skip-domain`;
-- `vercel promote` or direct Production alias assignment;
-- direct mutation of Production Vercel environment variables;
-- direct Production DNS, certificate, Tencent COS ACL, bucket-policy, object, or stable-pointer changes;
-- pushing an auto-deploying Production branch as a substitute for the backend workflow;
-- calling `/api/releases` approval or `promote_production` actions as if the agent were the owner;
-- replaying a previous approval or treating chat language as backend approval.
-
-Provider credentials establish technical capability only. They do not override this policy.
+- deploy Production from an unmerged branch, dirty local worktree, or unverified SHA;
+- release to Production without explicit Owner confirmation;
+- enable Git auto-deployment on `main` or any branch other than `staging`;
+- commit direct `vercel --prod` / `vercel promote` commands into repository scripts or CI workflows.
 
 ## Agent Stop Point
 
-After Staging evidence or an unaliased candidate is ready, the agent reports the release batch ID,
-exact SHA, deployment IDs, checks, and remaining human action. It then stops. The owner continues in
-the backend UI. No public Production state may change while waiting.
+After Staging verification is complete, the agent reports the exact SHA, Staging deployment ID,
+verification evidence, and any bundled backlog items, then asks for explicit Owner confirmation.
+Once the Owner explicitly confirms in chat, the agent may proceed to merge `main` and complete the
+sanctioned Production release/promotion.
 
 ## Emergency Rollback
 
