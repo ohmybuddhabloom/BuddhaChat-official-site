@@ -109,6 +109,12 @@ const buildStoryJsonLd = (story, canonicalUrl, imageUrl) => {
     image: imageUrl,
     inLanguage: 'en',
     articleSection: story.kicker || 'BuddhaChat Chronicles',
+    datePublished: story.publishedAt || '2026-01-01',
+    author: {
+      '@type': 'Organization',
+      name: 'BuddhaChat Editorial',
+      url: ORIGIN,
+    },
     wordCount: plainBody ? plainBody.split(/\s+/).length : undefined,
     articleBody: plainBody ? plainBody.slice(0, 8000) : undefined,
     publisher: {
@@ -153,6 +159,8 @@ export function getPageMeta(url) {
         { hreflang: 'en', href: `${ORIGIN}/download/en` },
         { hreflang: 'x-default', href: `${ORIGIN}/download` },
       ],
+      ssrBodyHtml:
+        '<main id="official-ssr-content" style="max-width:760px;margin:24px auto;padding:0 16px;line-height:1.8"><article><h1>Download BuddhaChat</h1><p>BuddhaChat brings together Buddhist scriptures, verified Dharma talks from living masters, meditation music, and daily practice in one calm app for iOS and Android.</p><ul><li><a href="/sutra/">Buddhist Scripture Library</a></li><li><a href="/videos/">Master Dharma Talks</a></li><li><a href="/music/">Meditation Music</a></li><li><a href="/masters/">Masters Directory</a></li></ul></article></main>',
     }
   }
 
@@ -169,6 +177,8 @@ export function getPageMeta(url) {
         { hreflang: 'en', href: `${ORIGIN}/download/en` },
         { hreflang: 'x-default', href: `${ORIGIN}/download` },
       ],
+      ssrBodyHtml:
+        '<main id="official-ssr-content" style="max-width:760px;margin:24px auto;padding:0 16px;line-height:1.8"><article><h1>下载 BuddhaChat App</h1><p>BuddhaChat 汇聚在线佛经全文与白话解说、真实法师开示视频、数字禅房佛乐与每日静修工具，支持 iOS 与 Android 官方客户端下载。</p><ul><li><a href="/sutra/">在线佛典大全</a></li><li><a href="/videos/">法师开示视频</a></li><li><a href="/music/">佛乐与冥想</a></li><li><a href="/masters/">法师与名家典藏</a></li></ul></article></main>',
     }
   }
 
@@ -203,6 +213,8 @@ export function getPageMeta(url) {
       canonicalUrl: `${ORIGIN}/guide/yuanhui`,
       imageUrl: absoluteUrl('/share/download-card-v1.jpg'),
       type: 'article',
+      ssrBodyHtml:
+        '<main id="official-ssr-content" style="max-width:760px;margin:24px auto;padding:0 16px;line-height:1.8"><article><h1>BuddhaChat 手机端使用指南：从扫码下载到源慧法师专区</h1><p>本指南介绍如何通过官方渠道下载安装 BuddhaChat App、完成首次引导与日常修行，并直达源慧法师开示视频与问答文章专区。</p><p><a href="/download">前往官方下载页</a> · <a href="https://yuanhui.buddhachat.online/">进入源慧法师主页</a></p></article></main>',
     }
   }
 
