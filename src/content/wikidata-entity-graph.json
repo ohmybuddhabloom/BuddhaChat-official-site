@@ -1,0 +1,616 @@
+{
+  "topics": {
+    "xinjing": {
+      "qid": "Q622868",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q622868",
+        "https://en.wikipedia.org/wiki/Heart_Sutra",
+        "https://zh.wikipedia.org/wiki/%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E5%A4%9A%E5%BF%83%E7%B6%93"
+      ]
+    },
+    "jingangjing": {
+      "qid": "Q494235",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q494235",
+        "https://en.wikipedia.org/wiki/Diamond_Sutra",
+        "https://zh.wikipedia.org/wiki/%E9%87%91%E5%89%9B%E7%B6%93"
+      ]
+    },
+    "liuzutanjing": {
+      "qid": "Q2418783",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2418783",
+        "https://en.wikipedia.org/wiki/Platform_Sutra",
+        "https://zh.wikipedia.org/wiki/%E5%85%AD%E7%A5%96%E5%9D%9B%E7%BB%8F"
+      ]
+    },
+    "lengyanjing": {
+      "qid": "Q2176806",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2176806",
+        "https://en.wikipedia.org/wiki/%C5%9A%C5%ABra%E1%B9%85gama_S%C5%ABtra",
+        "https://zh.wikipedia.org/wiki/%E6%A5%9E%E5%9A%B4%E7%B6%93"
+      ]
+    },
+    "fahua": {
+      "qid": "Q861212",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q861212",
+        "https://en.wikipedia.org/wiki/Lotus_Sutra",
+        "https://zh.wikipedia.org/wiki/%E5%A6%99%E6%B3%95%E8%8E%B2%E5%8D%8E%E7%BB%8F"
+      ]
+    },
+    "huayan": {
+      "qid": "Q790258",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q790258",
+        "https://en.wikipedia.org/wiki/Buddh%C4%81vata%E1%B9%83saka_S%C5%ABtra",
+        "https://zh.wikipedia.org/wiki/%E8%8F%AF%E5%9A%B4%E7%B6%93"
+      ]
+    },
+    "dizangjing": {
+      "qid": "Q3462232",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q3462232",
+        "https://en.wikipedia.org/wiki/K%E1%B9%A3itigarbha_Bodhisattva_P%C5%ABrvapra%E1%B9%87idh%C4%81na_S%C5%ABtra",
+        "https://zh.wikipedia.org/wiki/%E5%9C%B0%E8%97%8F%E8%8F%A9%E8%90%A8%E6%9C%AC%E6%84%BF%E7%BB%8F"
+      ]
+    },
+    "amituojing": {
+      "qid": "Q2661817",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2661817",
+        "https://en.wikipedia.org/wiki/Amit%C4%81bha_S%C5%ABtra",
+        "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%BD%8C%E9%99%80%E7%B6%93"
+      ]
+    },
+    "ahan": {
+      "qid": "Q1153367",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1153367",
+        "https://en.wikipedia.org/wiki/%C4%80gama_%28Buddhism%29",
+        "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%90%AB%E7%B6%93"
+      ]
+    },
+    "weishi": {
+      "qid": "Q847493",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q847493",
+        "https://en.wikipedia.org/wiki/Yogachara",
+        "https://zh.wikipedia.org/wiki/%E6%B3%95%E7%9B%B8%E5%AE%97"
+      ]
+    },
+    "zhongguan": {
+      "qid": "Q844421",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q844421",
+        "https://en.wikipedia.org/wiki/Madhyamaka",
+        "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%A7%80%E5%AD%B8%E6%B4%BE"
+      ]
+    },
+    "chanxiu-rumen": {
+      "qid": "Q1207203",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1207203",
+        "https://en.wikipedia.org/wiki/Buddhist_meditation"
+      ]
+    },
+    "juezhao": {
+      "qid": "Q341045",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q341045",
+        "https://en.wikipedia.org/wiki/Mindfulness",
+        "https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%BF%B5"
+      ]
+    },
+    "huxi-guanxi": {
+      "qid": "Q2123673",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2123673",
+        "https://en.wikipedia.org/wiki/Anapanasati",
+        "https://zh.wikipedia.org/wiki/%E5%AE%89%E9%82%A3%E8%88%AC%E9%82%A3%E5%BF%B5"
+      ]
+    },
+    "wuhou-qixiu": {
+      "qid": "Q1137019",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1137019",
+        "https://en.wikipedia.org/wiki/Enlightenment_in_Buddhism",
+        "https://zh.wikipedia.org/wiki/%E5%BC%80%E6%82%9F"
+      ]
+    },
+    "nianfo": {
+      "qid": "Q1315754",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1315754",
+        "https://en.wikipedia.org/wiki/Nianfo",
+        "https://zh.wikipedia.org/wiki/%E5%BF%B5%E4%BD%9B"
+      ]
+    },
+    "chizhou": {
+      "qid": "Q1207590",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1207590",
+        "https://en.wikipedia.org/wiki/Dharani",
+        "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%82%B2%E5%92%92"
+      ]
+    },
+    "yinguo-yeli": {
+      "qid": "Q2673416",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2673416",
+        "https://en.wikipedia.org/wiki/Karma_in_Buddhism"
+      ]
+    },
+    "shengsi-wuchang": {
+      "qid": "Q129261421",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q129261421",
+        "https://en.wikipedia.org/wiki/Impermanence_%28Buddhism%29",
+        "https://zh.wikipedia.org/wiki/%E6%97%A0%E5%B8%B8"
+      ]
+    },
+    "lunhui-zhongyin": {
+      "qid": "Q10993736",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q10993736",
+        "https://en.wikipedia.org/wiki/Sa%E1%B9%83s%C4%81ra_in_Buddhism",
+        "https://zh.wikipedia.org/wiki/%E8%BD%AE%E5%9B%9E"
+      ]
+    },
+    "huixiang-gongde": {
+      "qid": "Q7137572",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7137572",
+        "https://en.wikipedia.org/wiki/Transfer_of_merit"
+      ]
+    },
+    "kongxing-bore": {
+      "qid": "Q546054",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q546054",
+        "https://en.wikipedia.org/wiki/%C5%9A%C5%ABnyat%C4%81",
+        "https://zh.wikipedia.org/wiki/%E7%A9%BA_%28%E4%BD%9B%E6%95%99%29"
+      ]
+    },
+    "yuanqi-xingkong": {
+      "qid": "Q522046",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q522046",
+        "https://en.wikipedia.org/wiki/Prat%C4%ABtyasamutp%C4%81da",
+        "https://zh.wikipedia.org/wiki/%E7%B7%A3%E8%B5%B7"
+      ]
+    },
+    "foxing-rulaizang": {
+      "qid": "Q640962",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q640962",
+        "https://en.wikipedia.org/wiki/Buddha-nature",
+        "https://zh.wikipedia.org/wiki/%E4%BD%9B%E6%80%A7"
+      ]
+    },
+    "pusadao-liudu": {
+      "qid": "Q178149",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q178149",
+        "https://en.wikipedia.org/wiki/Bodhisattva",
+        "https://zh.wikipedia.org/wiki/%E8%8F%A9%E8%90%A8"
+      ]
+    },
+    "sanyin-sidi": {
+      "qid": "Q169010",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q169010",
+        "https://en.wikipedia.org/wiki/Four_Noble_Truths",
+        "https://zh.wikipedia.org/wiki/%E5%9B%9B%E8%B0%9B"
+      ]
+    },
+    "tan-chen-chi": {
+      "qid": "Q683151",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q683151",
+        "https://en.wikipedia.org/wiki/Three_poisons",
+        "https://zh.wikipedia.org/wiki/%E4%B8%89%E6%AF%92"
+      ]
+    },
+    "chanzong": {
+      "qid": "Q7953",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7953",
+        "https://en.wikipedia.org/wiki/Zen",
+        "https://zh.wikipedia.org/wiki/%E7%A6%85%E5%AE%97"
+      ]
+    },
+    "jielv-guiyi": {
+      "qid": "Q1074929",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1074929",
+        "https://en.wikipedia.org/wiki/Five_precepts",
+        "https://zh.wikipedia.org/wiki/%E4%BA%94%E6%88%92"
+      ]
+    },
+    "cibei-xishe": {
+      "qid": "Q897336",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q897336",
+        "https://en.wikipedia.org/wiki/Brahmavihara"
+      ]
+    },
+    "xuefo-rumen": {
+      "qid": "Q748",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q748",
+        "https://en.wikipedia.org/wiki/Buddhism",
+        "https://zh.wikipedia.org/wiki/%E4%BD%9B%E6%95%99"
+      ]
+    },
+    "zaijia-xiuxing": {
+      "qid": "Q1068293",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1068293",
+        "https://en.wikipedia.org/wiki/Up%C4%81saka",
+        "https://zh.wikipedia.org/wiki/%E5%B1%85%E5%A3%AB"
+      ]
+    },
+    "sushi-husheng": {
+      "qid": "Q2509923",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2509923",
+        "https://en.wikipedia.org/wiki/Buddhist_vegetarianism"
+      ]
+    },
+    "buddhism-science": {
+      "qid": "Q4984208",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q4984208",
+        "https://en.wikipedia.org/wiki/Buddhism_and_science"
+      ]
+    }
+  },
+  "masters": {
+    "sheng-yen": {
+      "qid": "Q712896",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q712896",
+        "https://en.wikipedia.org/wiki/Sheng-yen",
+        "https://zh.wikipedia.org/wiki/%E9%87%8B%E8%81%96%E5%9A%B4"
+      ]
+    },
+    "hsing-yun": {
+      "qid": "Q712634",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q712634",
+        "https://en.wikipedia.org/wiki/Hsing_Yun",
+        "https://zh.wikipedia.org/wiki/%E9%87%8B%E6%98%9F%E9%9B%B2"
+      ]
+    },
+    "nan-huaijin": {
+      "qid": "Q6962219",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q6962219",
+        "https://en.wikipedia.org/wiki/Nan_Huai-Chin",
+        "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%80%80%E7%91%BE"
+      ]
+    },
+    "xu-yun": {
+      "qid": "Q855508",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q855508",
+        "https://en.wikipedia.org/wiki/Xuyun",
+        "https://zh.wikipedia.org/wiki/%E9%87%8A%E8%99%9A%E4%BA%91"
+      ]
+    },
+    "hong-yi": {
+      "qid": "Q5895726",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q5895726",
+        "https://en.wikipedia.org/wiki/Hong_Yi",
+        "https://zh.wikipedia.org/wiki/%E6%9D%8E%E5%8F%94%E5%90%8C"
+      ]
+    },
+    "lou-yulie": {
+      "qid": "Q28065924",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q28065924",
+        "https://en.wikipedia.org/wiki/Lou_Yulie",
+        "https://zh.wikipedia.org/wiki/%E6%A5%BC%E5%AE%87%E7%83%88"
+      ]
+    },
+    "yin-shun": {
+      "qid": "Q323312",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q323312",
+        "https://en.wikipedia.org/wiki/Yin_Shun",
+        "https://zh.wikipedia.org/wiki/%E9%87%8A%E5%8D%B0%E9%A1%BA"
+      ]
+    },
+    "cheng-yen": {
+      "qid": "Q468308",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q468308",
+        "https://en.wikipedia.org/wiki/Cheng_Yen"
+      ]
+    },
+    "hsuan-hua": {
+      "qid": "Q711861",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q711861",
+        "https://en.wikipedia.org/wiki/Hsuan_Hua",
+        "https://zh.wikipedia.org/wiki/%E9%87%8B%E5%AE%A3%E5%8C%96"
+      ]
+    },
+    "thich-nhat-hanh": {
+      "qid": "Q310913",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q310913",
+        "https://en.wikipedia.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh"
+      ]
+    },
+    "ajahn-chah": {
+      "qid": "Q411930",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q411930",
+        "https://en.wikipedia.org/wiki/Ajahn_Chah",
+        "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%A7%9C%E6%9F%A5"
+      ]
+    },
+    "buddhadasa": {
+      "qid": "Q714446",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q714446",
+        "https://en.wikipedia.org/wiki/Ajahn_Buddhadasa",
+        "https://zh.wikipedia.org/wiki/%E4%BD%9B%E4%BD%BF%E6%AF%94%E4%B8%98"
+      ]
+    },
+    "mahasi-sayadaw": {
+      "qid": "Q1395380",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1395380",
+        "https://en.wikipedia.org/wiki/Mahasi_Sayadaw"
+      ]
+    },
+    "pa-auk-sayadaw": {
+      "qid": "Q17687193",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q17687193",
+        "https://en.wikipedia.org/wiki/Bhaddanta_%C4%80ci%E1%B9%87%E1%B9%87a"
+      ]
+    },
+    "sn-goenka": {
+      "qid": "Q539048",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q539048",
+        "https://en.wikipedia.org/wiki/S._N._Goenka",
+        "https://zh.wikipedia.org/wiki/%E8%91%9B%E5%8D%B0%E5%8D%A1"
+      ]
+    },
+    "bhikkhu-bodhi": {
+      "qid": "Q854944",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q854944",
+        "https://en.wikipedia.org/wiki/Bhikkhu_Bodhi"
+      ]
+    },
+    "ajahn-brahm": {
+      "qid": "Q411903",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q411903",
+        "https://en.wikipedia.org/wiki/Ajahn_Brahm",
+        "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%A7%9C%E5%B8%83%E6%8B%89%E5%A7%86"
+      ]
+    },
+    "ajahn-sumedho": {
+      "qid": "Q2005455",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q2005455",
+        "https://en.wikipedia.org/wiki/Ajahn_Sumedho"
+      ]
+    },
+    "k-sri-dhammananda": {
+      "qid": "Q3610658",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q3610658",
+        "https://en.wikipedia.org/wiki/K._Sri_Dhammananda"
+      ]
+    },
+    "walpola-rahula": {
+      "qid": "Q3565594",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q3565594",
+        "https://en.wikipedia.org/wiki/Walpola_Rahula_Thera"
+      ]
+    },
+    "shunryu-suzuki": {
+      "qid": "Q572599",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q572599",
+        "https://en.wikipedia.org/wiki/Shunry%C5%AB_Suzuki"
+      ]
+    },
+    "seung-sahn": {
+      "qid": "Q486681",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q486681",
+        "https://en.wikipedia.org/wiki/Seungsahn"
+      ]
+    },
+    "beopjeong": {
+      "qid": "Q12598060",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q12598060",
+        "https://en.wikipedia.org/wiki/Beopjeong"
+      ]
+    },
+    "daisaku-ikeda": {
+      "qid": "Q467395",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q467395",
+        "https://en.wikipedia.org/wiki/Daisaku_Ikeda",
+        "https://zh.wikipedia.org/wiki/%E6%B1%A0%E7%94%B0%E5%A4%A7%E4%BD%9C"
+      ]
+    },
+    "ajahn-jayasaro": {
+      "qid": "Q20045576",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q20045576",
+        "https://en.wikipedia.org/wiki/Ajahn_Jayas%C4%81ro"
+      ]
+    },
+    "thanissaro-bhikkhu": {
+      "qid": "Q7710407",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7710407",
+        "https://en.wikipedia.org/wiki/%E1%B9%ACh%C4%81nissaro_Bhikkhu"
+      ]
+    },
+    "bhikkhu-sujato": {
+      "qid": "Q67187678",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q67187678",
+        "https://en.wikipedia.org/wiki/Bhante_Sujato"
+      ]
+    },
+    "webu-sayadaw": {
+      "qid": "Q3180959",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q3180959",
+        "https://en.wikipedia.org/wiki/Webu_Sayadaw"
+      ]
+    },
+    "u-pandita": {
+      "qid": "Q3474715",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q3474715",
+        "https://en.wikipedia.org/wiki/U_Pandita"
+      ]
+    },
+    "u-ba-khin": {
+      "qid": "Q352360",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q352360",
+        "https://en.wikipedia.org/wiki/Sayagyi_U_Ba_Khin"
+      ]
+    },
+    "ajaan-lee": {
+      "qid": "Q5661470",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q5661470",
+        "https://en.wikipedia.org/wiki/Ajahn_Lee_Dhammadharo"
+      ]
+    },
+    "ananda-maitreya": {
+      "qid": "Q3188954",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q3188954",
+        "https://en.wikipedia.org/wiki/Balangoda_Ananda_Maitreya_Thero"
+      ]
+    },
+    "ayya-khema": {
+      "qid": "Q89274",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q89274",
+        "https://en.wikipedia.org/wiki/Ayya_Khema"
+      ]
+    },
+    "bhante-gunaratana": {
+      "qid": "Q724405",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q724405",
+        "https://en.wikipedia.org/wiki/Henepola_Gunaratana"
+      ]
+    },
+    "bhikkhu-analayo": {
+      "qid": "Q4901708",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q4901708",
+        "https://en.wikipedia.org/wiki/Bhikkhu_Analayo"
+      ]
+    },
+    "taizan-maezumi": {
+      "qid": "Q1952144",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1952144",
+        "https://en.wikipedia.org/wiki/Taizan_Maezumi"
+      ]
+    },
+    "jack-kornfield": {
+      "qid": "Q713049",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q713049",
+        "https://en.wikipedia.org/wiki/Jack_Kornfield"
+      ]
+    },
+    "joseph-goldstein": {
+      "qid": "Q1707114",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1707114",
+        "https://en.wikipedia.org/wiki/Joseph_Goldstein_%28writer%29"
+      ]
+    },
+    "sharon-salzberg": {
+      "qid": "Q1775790",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1775790",
+        "https://en.wikipedia.org/wiki/Sharon_Salzberg"
+      ]
+    },
+    "hajime-nakamura": {
+      "qid": "Q1135303",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1135303",
+        "https://en.wikipedia.org/wiki/Hajime_Nakamura",
+        "https://zh.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E5%85%83"
+      ]
+    },
+    "seongcheol": {
+      "qid": "Q626065",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q626065",
+        "https://en.wikipedia.org/wiki/Seongcheol"
+      ]
+    },
+    "br-ambedkar": {
+      "qid": "Q231690",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q231690",
+        "https://en.wikipedia.org/wiki/B._R._Ambedkar",
+        "https://zh.wikipedia.org/wiki/%E6%AF%94%E5%A7%86%E6%8B%89%E5%A5%A5%C2%B7%E6%8B%89%E5%A7%86%E5%90%89%C2%B7%E5%AE%89%E8%B4%9D%E5%BE%B7%E5%8D%A1"
+      ]
+    },
+    "maha-ghosananda": {
+      "qid": "Q201790",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q201790",
+        "https://en.wikipedia.org/wiki/Preah_Maha_Ghosananda"
+      ]
+    },
+    "dzongsar-khyentse": {
+      "qid": "Q730984",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q730984",
+        "https://en.wikipedia.org/wiki/Khyentse_Norbu"
+      ]
+    },
+    "ajahn-amaro": {
+      "qid": "Q4699496",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q4699496",
+        "https://en.wikipedia.org/wiki/Ajahn_Amaro"
+      ]
+    },
+    "ajahn-pasanno": {
+      "qid": "Q16137180",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q16137180",
+        "https://en.wikipedia.org/wiki/Ajahn_Pasanno"
+      ]
+    },
+    "ajahn-sucitto": {
+      "qid": "Q4699498",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q4699498",
+        "https://en.wikipedia.org/wiki/Ajahn_Sucitto"
+      ]
+    }
+  }
+}
