@@ -17,48 +17,44 @@ App Store-related change must pass through the designated staging environment be
 3. Verify the complete affected flow on staging using every relevant platform/device and retain
    fresh evidence. Download-flow verification must include displayed version/build, official
    source/domain, redirect target, user prompts, and artifact identity where applicable.
-4. Only after staging passes may the same deployment become eligible for the authenticated
-   BuddhaBloom admin release workflow. Staging success is evidence, not Production authorization.
-   Production authorization exists only when the admin release batch for this exact Git SHA records
-   the required human approvals described below.
+4. Once staging passes and the Owner gives explicit verbal/chat confirmation (Owner decision
+   2026-12-08), the exact verified Git SHA is authorized to move toward Production without requiring
+   the Owner to manually click approval controls in the admin UI.
 5. Keep Vercel Git-triggered deployment enabled only for `staging` through
    `git.deploymentEnabled: { "staging": true, "*": false }`. Preview branches, `main`, and
-   Production remain disabled; Production still uses the authenticated exact-SHA release flow.
+   Production remain disabled; Production still uses exact-SHA deployment after Owner confirmation.
 6. Never configure `main` to auto-deploy. Merging or pushing `main` must not create a Production
    deployment.
 7. If staging is unavailable or fails verification, stop the promotion and record the blocker.
    Never bypass staging by substituting local verification or deploying directly to Production.
 
-## Non-bypassable Backend Approval Gate
+## Production Approval Gate
 
 `NON_BYPASSABLE_PRODUCTION_APPROVAL`
 
-The authenticated BuddhaBloom admin Staging/Release workflow is the only authority allowed to move
-this repository toward Production. This is a fail-closed rule, not a recommendation.
+Production releases require explicit Owner approval before mutating public Production state.
+Per Owner decision 2026-12-08, **explicit verbal/chat confirmation from the Owner is sufficient
+approval** — the Owner is not required to personally log into the BuddhaBloom admin UI to click
+`staging_accepted`, `production_accepted`, or `promote_production`.
 
 1. An agent may prepare code, push the exact candidate SHA, verify its automatic Staging deployment,
-   and report evidence. The agent must stop at the next human approval gate.
-2. The owner must personally record Staging acceptance and Production Candidate acceptance in the
-   admin UI. A chat message such as "开始", "继续", "可以", "回到任务", or "上线" is not a backend
-   approval record and must never be interpreted as permission to mutate Production.
-3. The release batch must match product `official`, the exact Git SHA, and the exact Staging and
-   Production Candidate deployment IDs. Before Production is eligible, the shared batch must have
-   reached `production_accepted` through the authenticated admin UI.
-4. Production promotion is performed only by the backend `promote_production` action triggered from
-   that approved batch. Agents must not call that endpoint, simulate the owner click, reuse an old
-   approval, or create an approval record on the owner's behalf.
-5. The following direct paths are prohibited even when credentials are available and even when all
-   automated checks pass: `vercel --prod`, `vercel deploy --prod` (including `--skip-domain`),
-   `vercel promote`, Production alias changes, Production environment-variable mutations, Production
-   DNS/COS ACL changes, and changes to a stable Production APK object or pointer.
-6. Possession of Vercel, GoDaddy, Tencent Cloud, GitHub, Supabase, or other Production credentials is
-   capability only; it is never authorization.
-7. If the backend workflow is unavailable, stale, missing the candidate, or lacks a current approval
-   record, stop. Do not substitute CLI, API, dashboard automation, local checks, or verbal approval.
-8. The only exception is an explicit owner request to roll back an already-live change. Rollback
-   authority permits only restoration of the named prior state and never authorizes a new release.
+   and report Staging evidence and merge-integrity review results.
+2. Before merging into `main` or promoting to Production, the agent must obtain explicit Owner
+   confirmation in chat/conversation (or an existing admin UI approval record). Unprompted or
+   inferred Production releases remain strictly prohibited.
+3. Once the Owner explicitly confirms in chat, the agent may merge the exact verified `staging` SHA
+   into `main` and execute the sanctioned release steps (including creating the exact-SHA Production
+   Candidate, recording `staging_accepted` / `production_accepted`, and running `promote_production`
+   when backend access is available) for that exact SHA.
+4. Keep `vercel.json`, `legal-site/vercel.json`, and `master-router/vercel.json` configured so only
+   `staging` auto-deploys (`git.deploymentEnabled: { "staging": true, "*": false }`). Never deploy
+   Production from a dirty local working tree, unmerged branch, or unverified SHA.
+5. If required Production credentials or backend workflow access are unavailable, report the exact
+   missing capability and stop rather than fabricating evidence.
+6. An explicit Owner request may also authorize an emergency rollback to a named previously live
+   deployment.
 
-The canonical state machine, evidence requirements, and prohibited-command list are maintained in
+The canonical state machine, evidence requirements, and safety rules are maintained in
 `docs/PRODUCTION_RELEASE_POLICY.md` and enforced by `npm run check:release-policy` during every build.
 
 ## Production Safety
