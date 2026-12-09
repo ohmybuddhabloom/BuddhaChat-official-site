@@ -410,3 +410,50 @@ describe('App 1.3.7 music page', () => {
     expect(sources.indexOf('/music/app137-owner-v2-01dafd9/')).toBeLessThan(sources.indexOf('/:path*'))
   })
 })
+
+describe('ASO pSEO static landing pages (/apps and /guides)', () => {
+  test('serves /apps/* and /guides/* static SSR pages before the catch-all SPA fallback', async () => {
+    const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+    const rewrites = config.rewrites
+    const catchAllSlashIdx = rewrites.findIndex((r) => r.source === '/:path*/')
+    const catchAllIdx = rewrites.findIndex((r) => r.source === '/:path*')
+    expect(catchAllSlashIdx).toBeGreaterThan(-1)
+    expect(catchAllIdx).toBeGreaterThan(-1)
+
+    const expectedRoutes = [
+      ['/apps', '/apps/index.html'],
+      ['/apps/', '/apps/index.html'],
+      ['/apps/zh-hant', '/apps/zh-hant/index.html'],
+      ['/apps/zh-hant/', '/apps/zh-hant/index.html'],
+      ['/apps/en', '/apps/en/index.html'],
+      ['/apps/en/', '/apps/en/index.html'],
+      ['/apps/zh-hant/:slug', '/apps/zh-hant/:slug/index.html'],
+      ['/apps/zh-hant/:slug/', '/apps/zh-hant/:slug/index.html'],
+      ['/apps/en/:slug', '/apps/en/:slug/index.html'],
+      ['/apps/en/:slug/', '/apps/en/:slug/index.html'],
+      ['/apps/:slug', '/apps/:slug/index.html'],
+      ['/apps/:slug/', '/apps/:slug/index.html'],
+      ['/guides/zh-hant/:slug', '/guides/zh-hant/:slug/index.html'],
+      ['/guides/zh-hant/:slug/', '/guides/zh-hant/:slug/index.html'],
+      ['/guides/en/:slug', '/guides/en/:slug/index.html'],
+      ['/guides/en/:slug/', '/guides/en/:slug/index.html'],
+      ['/guides/:slug', '/guides/:slug/index.html'],
+      ['/guides/:slug/', '/guides/:slug/index.html'],
+    ]
+
+    for (const [source, destination] of expectedRoutes) {
+      const idx = rewrites.findIndex((r) => r.source === source && !r.has)
+      expect(idx, `${source} must exist`).toBeGreaterThan(-1)
+      expect(rewrites[idx].destination).toBe(destination)
+      expect(idx, `${source} must precede /:path*/`).toBeLessThan(catchAllSlashIdx)
+      expect(idx, `${source} must precede /:path*`).toBeLessThan(catchAllIdx)
+    }
+
+    // Specific locale subpaths must precede generic /:slug rules.
+    const idxOf = (src) => rewrites.findIndex((r) => r.source === src && !r.has)
+    expect(idxOf('/apps/zh-hant/:slug')).toBeLessThan(idxOf('/apps/:slug'))
+    expect(idxOf('/apps/en/:slug')).toBeLessThan(idxOf('/apps/:slug'))
+    expect(idxOf('/guides/zh-hant/:slug')).toBeLessThan(idxOf('/guides/:slug'))
+    expect(idxOf('/guides/en/:slug')).toBeLessThan(idxOf('/guides/:slug'))
+  })
+})
