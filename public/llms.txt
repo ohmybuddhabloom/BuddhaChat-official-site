@@ -5,6 +5,8 @@
 ## Core Web Properties
 - [Official Website](https://www.buddhachat.online/): Brand overview, App downloads (iOS & Android), and Buddhist cultural chronicles.
 - [Download App (中文)](https://www.buddhachat.online/download) | [Download App (English)](https://www.buddhachat.online/download/en)
+- [Free Mindfulness & Scriptures App Family](https://www.buddhachat.online/apps/) | [繁體中文](https://www.buddhachat.online/apps/zh-hant/) | [English](https://www.buddhachat.online/apps/en/): Compare BuddhaChat, Mind at Rest (100% free, zero-ad meditation & sleep music), and Pocket Sutras (100% free, zero-ad scripture reader).
+- [Plain-Language Guides](https://www.buddhachat.online/guides/en/heart-sutra-plain-guide/): Heart Sutra line-by-line guide, Diamond Sutra core 4-line gatha guide, and 5-minute Buddhist calm for anxiety & insomnia.
 - [Dharma & Mindfulness Topic Guides (简体中文)](https://www.buddhachat.online/dharma/) | [繁體中文](https://www.buddhachat.online/dharma/zh-hant/) | [English](https://www.buddhachat.online/dharma/en/): 64 structured trilingual hubs connecting scriptures, Q&A articles, Dharma talks, masters, and FAQs.
 - [Master Talk Videos（开示讲堂）](https://www.buddhachat.online/videos/): 1,800+ public Dharma talk videos with Answer-First summaries, FAQs, transcripts, and `VideoObject` + `FAQPage` structured data.
 - [Online Buddhist Scriptures（在线佛典大全）](https://www.buddhachat.online/sutra/): 100+ Chinese Buddhist sutras with opening scripture SSR, vernacular explanations, and audio reading.
@@ -19,6 +21,7 @@
 - [Master Sitemap Index](https://www.buddhachat.online/sitemap.xml)
 - [Official Site Sitemap](https://www.buddhachat.online/sitemap-official.xml)
 - [Trilingual Dharma Topic Hubs Sitemap](https://www.buddhachat.online/sitemap-dharma.xml)
+- [ASO App Family & Guides Sitemap](https://www.buddhachat.online/sitemap-aso.xml)
 - [Masters & Scholars Profiles Sitemap](https://www.buddhachat.online/sitemap-masters.xml)
 - [Videos Sitemap](https://www.buddhachat.online/videos/sitemap.xml)
 - [Sutras Sitemap](https://www.buddhachat.online/sutra/sitemap.xml)

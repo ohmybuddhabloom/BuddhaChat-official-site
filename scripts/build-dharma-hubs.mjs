@@ -1,8 +1,13 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  ORIGIN,
+  localizedAppPath,
+  localizedGuidePath,
+  resolveDharmaHubAsoProfile,
+} from './aso-store-config.mjs';
 
-const ORIGIN = 'https://www.buddhachat.online';
 const TODAY = new Date().toISOString().slice(0, 10);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataPath = path.join(root, 'src/content/dharma-hubs-data.json');
@@ -126,6 +131,14 @@ h2{margin:0 0 12px;font-size:19px}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-size:14px}
 .btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.aso-card{background:linear-gradient(135deg,#faf5ec 0%,#f3eadb 100%);border:1px solid #dccbb2;border-radius:16px;padding:22px 24px;margin-bottom:18px}
+.aso-eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:#fff;border:1px solid #e3d4be;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.aso-card h2{margin:0 0 8px;font-size:19px}
+.aso-card p{margin:0 0 12px;color:#413c35;font-size:14.5px}
+.aso-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.aso-companion{margin-top:14px;padding-top:12px;border-top:1px dashed #d8c6ab;font-size:13.5px;color:#4a433b}
+.aso-companion a{color:var(--accent);font-weight:600;text-decoration:none}
+.aso-companion a:hover{text-decoration:underline}
 footer{margin-top:28px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px}
 footer a{color:var(--muted);text-decoration:none}
 `;
@@ -137,6 +150,174 @@ function hreflangBlock(zhUrl, zhTwUrl, enUrl) {
     `<link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtml(zhUrl)}" />`,
   ].join('\n  ');
+}
+
+const ASO_CARD_COPY = {
+  zh: {
+    eyebrow: 'App 配套 · 移动端延伸修学',
+    iosBtn: 'App Store 下载',
+    playBtn: 'Google Play 下载',
+    categories: {
+      sutras: {
+        title: '在 BuddhaChat App 中逐句读经、听白话讲解',
+        body: '收录四千余部佛典与经典，支持舒适排版、简繁切换、段落朗读、AI 白话解析与多设备阅读同步，随时随地静心研读。',
+        iosLabel: 'App Store（读经专页）',
+      },
+      dailyPractice: {
+        title: '用 BuddhaChat App 陪伴日常禅修、安眠与静心功课',
+        body: '内置正念冥想音乐、睡眠定时、日常功课提醒与观呼吸引导，帮你把本专题方法落到每天 5 分钟的真实修习中。',
+        iosLabel: 'App Store（日常修行专页）',
+      },
+      masterTalks: {
+        title: '在 BuddhaChat App 聆听真实法师开示与传承讲记',
+        body: '汇集 1800+ 场真实法师开示视频、问答文章与大师典藏，按主题系统听讲，随时收藏回看。',
+        iosLabel: 'App Store（法师开示专页）',
+      },
+      askAi: {
+        title: '遇到具体困惑？在 BuddhaChat App 随时发起 AI 佛法问答',
+        body: '结合经典原文与真实法师问答语料，针对工作压力、情绪关系与修行疑惑提供温和、有出处的直答与延伸阅读。',
+        iosLabel: 'App Store（AI 问答专页）',
+      },
+    },
+    companion: {
+      'pocket-sutras': {
+        prefix: '只想纯粹阅读典籍？了解免费独立 App：',
+        linkText: '随身典籍（Pocket Sutras）— 100% 免费、零广告、无内购',
+      },
+      'mind-at-rest': {
+        prefix: '只想纯粹听冥想与助眠音乐？了解免费独立 App：',
+        linkText: '息心冥想（Mind at Rest）— 100% 免费、零广告、无内购',
+      },
+      family: {
+        prefix: '探索全部免费修心工具：',
+        linkText: '查看 BuddhaChat 正念与典籍免费 App 家族 →',
+      },
+    },
+    guides: {
+      'heart-sutra-plain-guide': '阅读《心经》逐句白话与念诵指南 →',
+      'diamond-sutra-plain-guide': '阅读《金刚经》核心四句偈白话指南 →',
+      'buddhist-calm-for-anxiety-sleep': '查看 5 分钟焦虑与失眠静心方案 →',
+    },
+  },
+  zhTw: {
+    eyebrow: 'App 配套 · 行動端延伸修學',
+    iosBtn: 'App Store 下載',
+    playBtn: 'Google Play 下載',
+    categories: {
+      sutras: {
+        title: '在 BuddhaChat App 中逐句讀經、聽白話講解',
+        body: '收錄四千餘部佛典與經典，支援舒適排版、簡繁切換、段落朗讀、AI 白話解析與多裝置閱讀同步，隨時隨地靜心研讀。',
+        iosLabel: 'App Store（讀經專頁）',
+      },
+      dailyPractice: {
+        title: '用 BuddhaChat App 陪伴日常禪修、安眠與靜心功課',
+        body: '內建正念冥想音樂、睡眠定時、日常功課提醒與觀呼吸引導，幫你把本專題方法落到每天 5 分鐘的真實修習中。',
+        iosLabel: 'App Store（日常修行專頁）',
+      },
+      masterTalks: {
+        title: '在 BuddhaChat App 聆聽真實法師開示與傳承講記',
+        body: '匯集 1800+ 場真實法師開示影片、問答文章與大師典藏，按主題系統聽講，隨時收藏回看。',
+        iosLabel: 'App Store（法師開示專頁）',
+      },
+      askAi: {
+        title: '遇到具體困惑？在 BuddhaChat App 隨時發起 AI 佛法問答',
+        body: '結合經典原文與真實法師問答語料，針對工作壓力、情緒關係與修行疑惑提供溫和、有出處的直答與延伸閱讀。',
+        iosLabel: 'App Store（AI 問答專頁）',
+      },
+    },
+    companion: {
+      'pocket-sutras': {
+        prefix: '只想純粹閱讀典籍？了解免費獨立 App：',
+        linkText: '隨身典籍（Pocket Sutras）— 100% 免費、零廣告、無內購',
+      },
+      'mind-at-rest': {
+        prefix: '只想純粹聽冥想與助眠音樂？了解免費獨立 App：',
+        linkText: '息心冥想（Mind at Rest）— 100% 免費、零廣告、無內購',
+      },
+      family: {
+        prefix: '探索全部免費修心工具：',
+        linkText: '查看 BuddhaChat 正念與典籍免費 App 家族 →',
+      },
+    },
+    guides: {
+      'heart-sutra-plain-guide': '閱讀《心經》逐句白話與念誦指南 →',
+      'diamond-sutra-plain-guide': '閱讀《金剛經》核心四句偈白話指南 →',
+      'buddhist-calm-for-anxiety-sleep': '查看 5 分鐘焦慮與失眠靜心方案 →',
+    },
+  },
+  en: {
+    eyebrow: 'Companion App · Continue on Mobile',
+    iosBtn: 'Get on App Store',
+    playBtn: 'Get on Google Play',
+    categories: {
+      sutras: {
+        title: 'Read & Listen to Buddhist Sutras in the BuddhaChat App',
+        body: 'Access 4,000+ scriptures and classics with clean typography, audio read-aloud, AI plain-language explanations, and cross-device bookmark sync.',
+        iosLabel: 'App Store (Sutras Edition)',
+      },
+      dailyPractice: {
+        title: 'Build a Calm Daily Meditation & Sleep Routine in BuddhaChat',
+        body: 'Turn this guide into a gentle 5-minute daily habit with curated Zen soundscapes, sleep timers, chanting reminders, and mindful breathing tools.',
+        iosLabel: 'App Store (Daily Practice)',
+      },
+      masterTalks: {
+        title: 'Watch 1,800+ Authentic Master Talks in the BuddhaChat App',
+        body: 'Explore curated Dharma talks, lineage teachings, and structured Q&A archives from respected Buddhist masters anytime on iOS and Android.',
+        iosLabel: 'App Store (Master Talks)',
+      },
+      askAi: {
+        title: 'Have a Specific Question? Ask BuddhaChat AI Anytime',
+        body: 'Receive grounded, compassionate Dharma perspectives informed by classical scriptures and authentic monastic Q&A teachings—right on your phone.',
+        iosLabel: 'App Store (Ask AI Dharma)',
+      },
+    },
+    companion: {
+      'pocket-sutras': {
+        prefix: 'Prefer a dedicated, distraction-free reader? Explore our free companion app: ',
+        linkText: 'Pocket Sutras — 100% Free, Zero Ads, Zero IAP',
+      },
+      'mind-at-rest': {
+        prefix: 'Prefer a pure meditation & sleep soundscape player? Explore our free companion app: ',
+        linkText: 'Mind at Rest — 100% Free, Zero Ads, Zero IAP',
+      },
+      family: {
+        prefix: 'Explore all free mindfulness & scripture tools: ',
+        linkText: 'View the BuddhaChat Free App Family →',
+      },
+    },
+    guides: {
+      'heart-sutra-plain-guide': 'Read the Heart Sutra Plain-Language Line-by-Line Guide →',
+      'diamond-sutra-plain-guide': 'Read the Diamond Sutra Core 4-Line Gatha Guide →',
+      'buddhist-calm-for-anxiety-sleep': 'Try the 5-Minute Buddhist Calm for Anxiety & Sleep →',
+    },
+  },
+};
+
+function renderAsoConversionCard(hub, langKey) {
+  const profile = resolveDharmaHubAsoProfile(hub.slug);
+  const copy = ASO_CARD_COPY[langKey];
+  const cat = copy.categories[profile.category];
+  const companionHref = profile.companionApp
+    ? localizedAppPath(langKey, profile.companionApp)
+    : localizedAppPath(langKey);
+  const companionCopy = profile.companionApp
+    ? copy.companion[profile.companionApp]
+    : copy.companion.family;
+  const guideBtnHtml = profile.guideSlug
+    ? `<a class="btn sec" href="${localizedGuidePath(langKey, profile.guideSlug)}">${escapeHtml(copy.guides[profile.guideSlug])}</a>`
+    : '';
+
+  return `<aside class="aso-card" data-aso-category="${escapeHtml(profile.category)}">
+      <span class="aso-eyebrow">${escapeHtml(copy.eyebrow)}</span>
+      <h2>${escapeHtml(cat.title)}</h2>
+      <p>${escapeHtml(cat.body)}</p>
+      <div class="aso-actions">
+        <a class="btn" href="${escapeHtml(profile.cppUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cat.iosLabel)}</a>
+        <a class="btn sec" href="${escapeHtml(profile.googlePlayUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.playBtn)}</a>
+        ${guideBtnHtml}
+      </div>
+      <div class="aso-companion">${escapeHtml(companionCopy.prefix)}<a href="${escapeHtml(companionHref)}">${escapeHtml(companionCopy.linkText)}</a></div>
+    </aside>`;
 }
 
 function renderHubPage(hub, langKey, allHubs) {
@@ -285,6 +466,7 @@ function renderHubPage(hub, langKey, allHubs) {
       <h2>${cfg.faqHeading}</h2>
       <dl>${(ed.faqs || []).map((f) => `<dt>${escapeHtml(f.q)}</dt><dd>${escapeHtml(f.a)}</dd>`).join('')}</dl>
     </section>
+    ${renderAsoConversionCard(hub, langKey)}
     ${sutrasHtml}
     ${articlesHtml}
     ${videosHtml}
@@ -293,6 +475,7 @@ function renderHubPage(hub, langKey, allHubs) {
     <footer>
       <a href="/">${cfg.homeLabel}</a>
       <a href="${cfg.prefix}/">${cfg.dirLabel}</a>
+      <a href="${localizedAppPath(langKey)}">${langKey === 'en' ? 'Free App Family' : langKey === 'zhTw' ? '免費正念與典籍 App' : '免费正念与典籍 App'}</a>
       <a href="/sutra/">${langKey === 'en' ? 'Scriptures' : '在线佛典大全'}</a>
       <a href="/videos/">${langKey === 'en' ? 'Dharma Talks' : '法师开示视频'}</a>
       <a href="/masters/">${langKey === 'en' ? 'Masters Archive' : '法师与名家典藏'}</a>
@@ -376,6 +559,7 @@ function renderDirectoryPage(hubs, langKey) {
     ${sectionsHtml}
     <footer>
       <a href="/">${cfg.homeLabel}</a>
+      <a href="${localizedAppPath(langKey)}">${langKey === 'en' ? 'Free App Family' : langKey === 'zhTw' ? '免費正念與典籍 App' : '免费正念与典籍 App'}</a>
       <a href="/sutra/">${langKey === 'en' ? 'Scriptures' : '在线佛典大全'}</a>
       <a href="/videos/">${langKey === 'en' ? 'Dharma Talks' : '法师开示视频'}</a>
       <a href="/masters/">${langKey === 'en' ? 'Masters Archive' : '法师与名家典藏'}</a>
