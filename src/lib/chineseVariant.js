@@ -3,7 +3,11 @@
 // the original text nodes/attributes, so no lossy round-trip conversion is
 // ever needed.
 
-const STORAGE_KEY = 'buddhachat:chinese-variant'
+// Written only when the visitor taps 简/繁.
+const CHOICE_KEY = 'buddhachat:chinese-variant-choice'
+// Older builds wrote their Traditional default here on every first visit, so a stored "hant" says
+// nothing about what the visitor wants; "hans" could only come from a tap.
+const LEGACY_KEY = 'buddhachat:chinese-variant'
 const CJK_RE = /[\u4e00-\u9fff]/
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'IFRAME'])
 const TEXT_ATTRIBUTES = ['placeholder', 'title', 'alt', 'aria-label']
@@ -31,8 +35,9 @@ function deviceVariant() {
 
 export function getChineseVariant() {
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (isValidVariant(stored)) return stored
+    const choice = window.localStorage.getItem(CHOICE_KEY)
+    if (isValidVariant(choice)) return choice
+    if (window.localStorage.getItem(LEGACY_KEY) === 'hans') return 'hans'
   } catch {
     // localStorage may be unavailable (private mode); fall through to default.
   }
@@ -170,15 +175,20 @@ function setDocumentLanguage(variant) {
   document.documentElement.setAttribute('lang', variant === 'hant' ? 'zh-Hant' : 'zh-Hans')
 }
 
+// Remembers a variant the visitor picked by hand.
+export function rememberChineseVariant(variant) {
+  if (!isValidVariant(variant)) return
+  try {
+    window.localStorage.setItem(CHOICE_KEY, variant)
+  } catch {
+    // Non-persistent environments still get the in-memory switch.
+  }
+}
+
 // Applies the variant to the whole document and keeps it applied to future
 // DOM changes while traditional mode is active.
 export async function setChineseVariant(variant) {
   if (!isValidVariant(variant)) return getChineseVariant()
-  try {
-    window.localStorage.setItem(STORAGE_KEY, variant)
-  } catch {
-    // Non-persistent environments still get the in-memory switch.
-  }
   setDocumentLanguage(variant)
 
   if (variant === 'hant') {

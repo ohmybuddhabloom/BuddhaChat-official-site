@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { getChineseVariant, setChineseVariant } from '../lib/chineseVariant.js'
+import {
+  getChineseVariant,
+  rememberChineseVariant,
+  setChineseVariant,
+} from '../lib/chineseVariant.js'
 
 // Compact 简/繁 switch pinned to the top-right corner of every page.
 // The labels stay untouched by the site-wide converter via data-no-convert.
@@ -37,13 +41,18 @@ export default function LanguageToggle() {
     }
   }, [variant])
 
+  const choose = (next) => {
+    rememberChineseVariant(next)
+    setVariant(next)
+  }
+
   return (
     <nav className="language-toggle" data-no-convert aria-label="简体繁体切换">
       <button
         type="button"
         className={variant === 'hans' ? 'is-active' : ''}
         aria-pressed={variant === 'hans'}
-        onClick={() => setVariant('hans')}
+        onClick={() => choose('hans')}
       >
         简
       </button>
@@ -51,7 +60,7 @@ export default function LanguageToggle() {
         type="button"
         className={variant === 'hant' ? 'is-active' : ''}
         aria-pressed={variant === 'hant'}
-        onClick={() => setVariant('hant')}
+        onClick={() => choose('hant')}
       >
         繁
       </button>
