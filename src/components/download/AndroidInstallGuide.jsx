@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { trackCtaClick } from '../../lib/analytics.js'
 import { copyText } from '../../lib/copyText.js'
 
 const GOOGLE_PLAY_URL =
@@ -130,6 +129,7 @@ export function AndroidDownloadNote({ release, onOpen, locale = 'zh' }) {
 
 export function AndroidDownloadConfirmation({
   release,
+  apkLine,
   onClose,
   onViewGuide,
   locale = 'zh',
@@ -210,15 +210,22 @@ export function AndroidDownloadConfirmation({
         </div>
         <footer>
           <a
-            href={release.apkUrl}
+            href={apkLine.url}
             rel="noreferrer"
-            onClick={() => trackCtaClick('app_download_apk_confirmed', 'app')}
+            onClick={apkLine.onDownload}
           >
-            {isEnglish ? 'Continue to Download the APK' : '继续下载官方 APK'}
+            {apkLine.waiting
+              ? isEnglish ? 'Finding the fastest line…' : '正在选择较快的线路…'
+              : isEnglish ? 'Continue to Download the APK' : '继续下载官方 APK'}
           </a>
           <a href={GOOGLE_PLAY_URL} rel="noreferrer">
             {isEnglish ? 'Use Google Play Instead' : '改用 Google Play'}
           </a>
+          {apkLine.canSwitch ? (
+            <button type="button" onClick={apkLine.switchLine}>
+              {isEnglish ? 'Slow download? Try another line' : '下载慢？换条线路重新下载'}
+            </button>
+          ) : null}
           <button type="button" onClick={onViewGuide}>
             {isEnglish ? 'View Full Installation Information' : '查看完整安装说明'}
           </button>
@@ -228,7 +235,7 @@ export function AndroidDownloadConfirmation({
   )
 }
 
-export default function AndroidInstallGuide({ release, onClose, locale = 'zh' }) {
+export default function AndroidInstallGuide({ release, apkLine, onClose, locale = 'zh' }) {
   const isEnglish = locale === 'en'
   const closeButtonRef = useRef(null)
   const [copyStatus, setCopyStatus] = useState('idle')
@@ -505,15 +512,22 @@ export default function AndroidInstallGuide({ release, onClose, locale = 'zh' })
         </div>
         <footer className="android-install-primary-actions">
           <a
-            href={release.apkUrl}
+            href={apkLine.url}
             rel="noreferrer"
-            onClick={() => trackCtaClick('app_download_apk_confirmed', 'app')}
+            onClick={apkLine.onDownload}
           >
-            {localize('开始下载官方 APK', 'Download the Official APK')}
+            {apkLine.waiting
+              ? localize('正在选择较快的线路…', 'Finding the fastest line…')
+              : localize('开始下载官方 APK', 'Download the Official APK')}
           </a>
           <a href={GOOGLE_PLAY_URL} rel="noreferrer">
             {localize('改用 Google Play', 'Use Google Play Instead')}
           </a>
+          {apkLine.canSwitch ? (
+            <button type="button" onClick={apkLine.switchLine}>
+              {localize('下载慢？换条线路重新下载', 'Slow download? Try another line')}
+            </button>
+          ) : null}
         </footer>
       </article>
     </div>

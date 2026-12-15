@@ -8,6 +8,7 @@ import { trackCtaClick } from '../lib/analytics.js'
 import { copyText } from '../lib/copyText.js'
 import { detectDownloadPlatform, isWeChatBrowser } from '../lib/downloadPlatform.js'
 import { fetchAndroidRelease } from '../lib/androidRelease.js'
+import { useApkLine } from '../lib/useApkLine.js'
 
 /**
  * Campaign targets that map a `/download?target=...` URL to an in-app deep link.
@@ -91,7 +92,6 @@ const PREVIEW_IMAGES = [
   'app-practice-mobile',
   'app-music-mobile',
   'app-scriptures-mobile',
-  'app-community-mobile',
 ]
 
 const PAGE_COPY = {
@@ -111,10 +111,11 @@ const PAGE_COPY = {
     ],
     secondaryValues: [
       ['每日修行，日日精进', '禅修、持咒、诵经、每日功课与修行记录'],
-      ['与法师及师兄零距离沟通', '直接向法师请教，在社区与师兄交流共修'],
+      ['走近真实法师', '法师主页与开示讲堂，关注后不错过新内容'],
       ['经书、视频、佛乐，一站汇聚', '4000+部免费经书、法师开示视频与冥想佛乐'],
     ],
     downloadAria: '下载 BuddhaChat',
+    iosRegionNote: '中国大陆区 App Store 暂未上架，请使用其他国家或地区的 Apple 账户登录 App Store 后下载。',
     galleryTitle: '探索 BuddhaChat',
     galleryControlsAria: '切换应用预览',
     previous: '上一张',
@@ -139,7 +140,6 @@ const PAGE_COPY = {
       ['BuddhaChat 每日修行真实页面', '持续修行', '禅修、木鱼、诵经与连续天数记录，把修行变成每天的习惯。'],
       ['BuddhaChat 佛乐场景真实页面', '佛乐相伴', '按静心、睡眠、专注等场景聆听佛乐，让声音陪伴禅修与日常安住。'],
       ['BuddhaChat 读经导航真实页面', 'AI 解读与读经', '海量经文可检索阅读，支持 AI 白话解读与 AI 读经，让经典更易懂、更易坚持。'],
-      ['BuddhaChat 道场与共修社区真实页面', '道场共修', '找到精选道场与推荐法师，和同修一起交流精进。'],
     ],
   },
   en: {
@@ -158,10 +158,11 @@ const PAGE_COPY = {
     ],
     secondaryValues: [
       ['Practice Daily, Progress Every Day', 'Meditation, mantras, sutra recitation, daily practice, and progress tracking'],
-      ['Connect Directly with Masters and Fellow Practitioners', 'Ask Buddhist masters directly and practice with the community'],
+      ['Get Close to Living Masters', 'Master pages and Dharma talks, with new teachings from those you follow'],
       ['Scriptures, Videos, and Buddhist Music in One Place', '4,000+ free scriptures, Dharma talks, and meditation music'],
     ],
     downloadAria: 'Download BuddhaChat',
+    iosRegionNote: 'Not available in the mainland China App Store. Sign in to the App Store with an Apple Account from another region.',
     galleryTitle: 'Explore BuddhaChat',
     galleryControlsAria: 'Switch app previews',
     previous: 'Previous',
@@ -186,7 +187,6 @@ const PAGE_COPY = {
       ['BuddhaChat daily practice screen', 'Consistent Practice', 'Build a daily habit with meditation, wooden fish, sutra recitation, and practice streaks.'],
       ['BuddhaChat Buddhist music screen', 'Buddhist Music by Your Side', 'Listen by mood—calm, sleep, focus, and more—and let sound accompany meditation and daily life.'],
       ['BuddhaChat scripture reading screen', 'AI Explanations and Sutra Reading', 'Search and read a vast scripture library with plain-language AI explanations and AI narration.'],
-      ['BuddhaChat practice community screen', 'Practice Community', 'Find selected practice centers and recommended masters, then learn and grow with fellow practitioners.'],
     ],
   },
 }
@@ -416,6 +416,7 @@ export default function AppDownloadPage({ locale = 'zh' }) {
   const [androidGuideOpen, setAndroidGuideOpen] = useState(false)
   const [androidDownloadConfirmOpen, setAndroidDownloadConfirmOpen] = useState(false)
   const [blockedDownload, setBlockedDownload] = useState(null)
+  const apkLine = useApkLine(androidRelease.apkUrl)
   useCampaignDeepLink()
   useEffect(() => {
     void fetchAndroidRelease().then(setAndroidRelease).catch(() => {})
@@ -489,7 +490,10 @@ export default function AppDownloadPage({ locale = 'zh' }) {
             copy={copy}
             platform={platform}
             release={androidRelease}
-            onApkDownload={() => setAndroidDownloadConfirmOpen(true)}
+            onApkDownload={() => {
+              apkLine.start()
+              setAndroidDownloadConfirmOpen(true)
+            }}
             onWeChatDownload={inWeChat ? setBlockedDownload : null}
           />
           {platform !== 'ios' ? (
@@ -504,10 +508,13 @@ export default function AppDownloadPage({ locale = 'zh' }) {
                   })
                   return
                 }
+                apkLine.start()
                 setAndroidGuideOpen(true)
               }}
             />
-          ) : null}
+          ) : (
+            <p className="campaign-download-region-note">{copy.iosRegionNote}</p>
+          )}
         </div>
       </section>
 
@@ -565,6 +572,7 @@ export default function AppDownloadPage({ locale = 'zh' }) {
         <AndroidDownloadConfirmation
           locale={locale}
           release={androidRelease}
+          apkLine={apkLine}
           onClose={() => setAndroidDownloadConfirmOpen(false)}
           onViewGuide={() => {
             setAndroidDownloadConfirmOpen(false)
@@ -576,6 +584,7 @@ export default function AppDownloadPage({ locale = 'zh' }) {
         <AndroidInstallGuide
           locale={locale}
           release={androidRelease}
+          apkLine={apkLine}
           onClose={() => setAndroidGuideOpen(false)}
         />
       ) : null}

@@ -4,7 +4,6 @@
 // ever needed.
 
 const STORAGE_KEY = 'buddhachat:chinese-variant'
-const DEFAULT_VARIANT = 'hant'
 const CJK_RE = /[\u4e00-\u9fff]/
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'IFRAME'])
 const TEXT_ATTRIBUTES = ['placeholder', 'title', 'alt', 'aria-label']
@@ -24,6 +23,12 @@ function isValidVariant(variant) {
   return variant === 'hant' || variant === 'hans'
 }
 
+// Phones set to Simplified Chinese start in Simplified; everyone else keeps Traditional.
+function deviceVariant() {
+  const language = globalThis.navigator?.language ?? ''
+  return /^zh(?:-(?:hans|cn|sg|my))/i.test(language) ? 'hans' : 'hant'
+}
+
 export function getChineseVariant() {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
@@ -31,7 +36,7 @@ export function getChineseVariant() {
   } catch {
     // localStorage may be unavailable (private mode); fall through to default.
   }
-  return DEFAULT_VARIANT
+  return deviceVariant()
 }
 
 function loadConverter() {
@@ -189,7 +194,7 @@ export async function setChineseVariant(variant) {
   return variant
 }
 
-// Called once on app startup; applies the stored preference (default 繁体).
+// Called once on app startup; applies the stored preference (default: the device's own).
 export function initChineseVariant() {
   return setChineseVariant(getChineseVariant())
 }
