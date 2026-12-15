@@ -155,7 +155,7 @@ describe('AppDownloadPage', () => {
     expect(screen.getByText('1.3.1（11）')).toBeInTheDocument()
     expect(screen.getByText('BuddhaChat-1.3.1-11.apk')).toBeInTheDocument()
     expect(
-      screen.getByText('BuddhaChat 官方服务器（buddhachat.online）'),
+      screen.getByText('BuddhaChat 官方服务器（buddhachat.online、buddhachat.cc）'),
     ).toBeInTheDocument()
     expect(screen.queryByText(/music\.buddhachat\.online/)).not.toBeInTheDocument()
     expect(screen.getByText('com.chriskevin.buddhachat')).toBeInTheDocument()

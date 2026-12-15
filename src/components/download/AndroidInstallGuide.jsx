@@ -23,8 +23,8 @@ const INSTALL_STEPS = [
   {
     titleZh: '浏览器提示“文件可能有害”',
     titleEn: 'Your browser says the file may be harmful',
-    actionZh: '确认来源属于 buddhachat.online 后，点击“仍然下载”。',
-    actionEn: 'Confirm that the source is buddhachat.online, then tap “Download anyway.”',
+    actionZh: '确认来源属于 buddhachat.online 或 buddhachat.cc 后，点击“仍然下载”。',
+    actionEn: 'Confirm that the source is buddhachat.online or buddhachat.cc, then tap “Download anyway.”',
     image: '/download-guides/android-download-warning.jpg',
     altZh: '一加手机浏览器显示文件可能有害提示，右下角是仍然下载按钮',
     altEn: 'OnePlus browser warning that the file may be harmful, with the Download anyway button at lower right',
@@ -194,13 +194,13 @@ export function AndroidDownloadConfirmation({
         <div className="android-download-confirmation-body">
           <p>
             {isEnglish
-              ? 'Your browser may later warn that the file might be harmful. This is Android’s standard warning for APKs outside an app store. Confirm the buddhachat.online source, then choose “Download anyway.”'
-              : '浏览器可能稍后提示“文件可能有害”。这是 Android 对非应用商店 APK 的通用提醒。确认来源为 buddhachat.online 后，请选择“仍然下载”。'}
+              ? 'Your browser may later warn that the file might be harmful. This is Android’s standard warning for APKs outside an app store. Confirm the buddhachat.online or buddhachat.cc source, then choose “Download anyway.”'
+              : '浏览器可能稍后提示“文件可能有害”。这是 Android 对非应用商店 APK 的通用提醒。确认来源为 buddhachat.online 或 buddhachat.cc 后，请选择“仍然下载”。'}
           </p>
           <dl>
             <div>
               <dt>{isEnglish ? 'Official source' : '官方来源'}</dt>
-              <dd>buddhachat.online</dd>
+              <dd>buddhachat.online / buddhachat.cc</dd>
             </div>
             <div>
               <dt>{isEnglish ? 'App package' : '应用包名'}</dt>
@@ -374,8 +374,8 @@ export default function AndroidInstallGuide({ release, apkLine, onClose, locale 
               <dt>{localize('官方来源', 'Official Source')}</dt>
               <dd>
                 {localize(
-                  'BuddhaChat 官方服务器（buddhachat.online）',
-                  'Official BuddhaChat server (buddhachat.online)',
+                  'BuddhaChat 官方服务器（buddhachat.online、buddhachat.cc）',
+                  'Official BuddhaChat servers (buddhachat.online, buddhachat.cc)',
                 )}
               </dd>
             </div>
