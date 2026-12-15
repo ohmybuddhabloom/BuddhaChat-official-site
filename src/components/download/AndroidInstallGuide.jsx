@@ -197,6 +197,11 @@ export function AndroidDownloadConfirmation({
               ? 'Your browser may later warn that the file might be harmful. This is Android’s standard warning for APKs outside an app store. Confirm the buddhachat.online or buddhachat.cc source, then choose “Download anyway.”'
               : '浏览器可能稍后提示“文件可能有害”。这是 Android 对非应用商店 APK 的通用提醒。确认来源为 buddhachat.online 或 buddhachat.cc 后，请选择“仍然下载”。'}
           </p>
+          <p>
+            {isEnglish
+              ? 'Some phone browsers first show their own download window and recommend other apps there. Tap “Download” on the row whose file name starts with BuddhaChat.'
+              : '有些手机的自带浏览器会先弹出自己的下载窗口，并推荐别的应用。请点文件名以 BuddhaChat 开头那一行的“下载”。'}
+          </p>
           <dl>
             <div>
               <dt>{isEnglish ? 'Official source' : '官方来源'}</dt>
