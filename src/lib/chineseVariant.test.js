@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getChineseVariant, setChineseVariant } from './chineseVariant.js'
+import { getChineseVariant, rememberChineseVariant, setChineseVariant } from './chineseVariant.js'
 
 const flushMutations = () => new Promise((resolve) => setTimeout(resolve, 0))
 
@@ -77,10 +77,25 @@ describe('chineseVariant', () => {
     expect(document.querySelector('p').textContent).toBe('經書視頻')
   })
 
-  it('persists the selected variant', async () => {
-    await setChineseVariant('hans')
-    expect(getChineseVariant()).toBe('hans')
+  it('remembers only a variant the visitor picked', async () => {
+    vi.stubGlobal('navigator', { language: 'zh-CN' })
     await setChineseVariant('hant')
+    expect(getChineseVariant()).toBe('hans')
+    rememberChineseVariant('hant')
     expect(getChineseVariant()).toBe('hant')
+    rememberChineseVariant('hans')
+    expect(getChineseVariant()).toBe('hans')
+    vi.unstubAllGlobals()
+  })
+
+  it.each([
+    ['hant', 'zh-CN', 'hans'],
+    ['hans', 'zh-TW', 'hans'],
+    ['hant', 'zh-TW', 'hant'],
+  ])('a stored %s from an older build on a %s phone opens in %s', (stored, language, variant) => {
+    vi.stubGlobal('navigator', { language })
+    window.localStorage.setItem('buddhachat:chinese-variant', stored)
+    expect(getChineseVariant()).toBe(variant)
+    vi.unstubAllGlobals()
   })
 })
