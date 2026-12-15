@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getChineseVariant, setChineseVariant } from './chineseVariant.js'
 
@@ -11,8 +11,17 @@ describe('chineseVariant', () => {
     document.documentElement.removeAttribute('lang')
   })
 
-  it('defaults to traditional Chinese when no preference is stored', () => {
-    expect(getChineseVariant()).toBe('hant')
+  it.each([
+    ['zh-CN', 'hans'],
+    ['zh-Hans-CN', 'hans'],
+    ['zh-SG', 'hans'],
+    ['zh-TW', 'hant'],
+    ['zh-Hant-HK', 'hant'],
+    ['en-US', 'hant'],
+  ])('without a stored preference a %s device starts in %s', (language, variant) => {
+    vi.stubGlobal('navigator', { language })
+    expect(getChineseVariant()).toBe(variant)
+    vi.unstubAllGlobals()
   })
 
   it('converts page text and attributes to traditional and restores them', async () => {

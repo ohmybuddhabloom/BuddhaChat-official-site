@@ -37,6 +37,7 @@ describe('AppDownloadPage', () => {
     expect(screen.queryByText('Google Play 下载')).not.toBeInTheDocument()
     expect(screen.queryByText('安卓安装包下载')).not.toBeInTheDocument()
     expect(screen.queryByText('安装前说明')).not.toBeInTheDocument()
+    expect(screen.getByText(/请使用其他国家或地区的 Apple 账户/)).toBeInTheDocument()
   })
 
   it('guides iPhone WeChat users to open the download in a system browser', () => {
@@ -220,13 +221,45 @@ describe('AppDownloadPage', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('downloads from the line that answers fastest and lets the visitor switch', async () => {
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Linux; Android 15)', platform: 'Linux armv8l' })
+    const assign = vi.fn()
+    vi.stubGlobal('location', { ...window.location, href: 'https://www.buddhachat.online/download', search: '', assign })
+    let releaseHk
+    const hkGate = new Promise((resolve) => { releaseHk = resolve })
+    const body = (bytes) => new ReadableStream({
+      start(controller) { controller.enqueue(new Uint8Array(bytes)) },
+    })
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      const line = /line=(\w+)/.exec(String(url))?.[1]
+      if (!line) return { ok: true, json: async () => androidRelease }
+      if (line === 'tokyo') throw new TypeError('Failed to fetch')
+      if (line === 'direct') return { ok: true, body: body(1024) }
+      await hkGate
+      return { ok: true, body: body(512 * 1024) }
+    }))
+    render(<AppDownloadPage />)
+    await screen.findByText('版本 1.3.1 · 官网直供 · 安装步骤可查看')
+    fireEvent.click(screen.getByRole('button', { name: /安卓安装包下载/ }))
+
+    // Tapped before the test finished: wait for it, do not start on an unmeasured line.
+    fireEvent.click(screen.getByRole('link', { name: '继续下载官方 APK' }))
+    expect(screen.getByRole('link', { name: '正在选择较快的线路…' })).toBeInTheDocument()
+    expect(assign).not.toHaveBeenCalled()
+
+    releaseHk()
+    await waitFor(() => expect(assign).toHaveBeenCalledWith(`${androidRelease.apkUrl}?line=hk`))
+    fireEvent.click(await screen.findByRole('button', { name: '下载慢？换条线路重新下载' }))
+    expect(assign).toHaveBeenLastCalledWith(`${androidRelease.apkUrl}?line=direct`)
+  })
+
   it('shows the five product advantages', () => {
     render(<AppDownloadPage />)
 
     expect(screen.getByText('诸位法师的专属内容')).toBeInTheDocument()
     expect(screen.getByText('与佛祖进行心与心的沟通')).toBeInTheDocument()
     expect(screen.getByText('每日修行，日日精进')).toBeInTheDocument()
-    expect(screen.getByText('与法师及师兄零距离沟通')).toBeInTheDocument()
+    expect(screen.getByText('走近真实法师')).toBeInTheDocument()
     expect(screen.getByText('经书、视频、佛乐，一站汇聚')).toBeInTheDocument()
   })
 
@@ -284,7 +317,7 @@ describe('AppDownloadPage', () => {
     )
   })
 
-  it('shows the seven selected app experiences', () => {
+  it('shows the six selected app experiences', () => {
     const { container } = render(<AppDownloadPage />)
 
     expect(screen.getByText('每日法师推荐')).toBeInTheDocument()
@@ -292,7 +325,6 @@ describe('AppDownloadPage', () => {
     expect(screen.getByText('佛乐相伴')).toBeInTheDocument()
     expect(screen.getByText('AI 解读与读经')).toBeInTheDocument()
     expect(screen.getByText('法师开示')).toBeInTheDocument()
-    expect(screen.getByText('道场共修')).toBeInTheDocument()
     expect(screen.getByText('AI 佛祖对话')).toBeInTheDocument()
     const expectedPreviews = [
       ['BuddhaChat 首页真实页面', 'app-home-mobile'],
@@ -300,7 +332,6 @@ describe('AppDownloadPage', () => {
       ['BuddhaChat 佛乐场景真实页面', 'app-music-mobile'],
       ['BuddhaChat 读经导航真实页面', 'app-scriptures-mobile'],
       ['BuddhaChat 法师开示真实页面', 'app-master-talks-mobile'],
-      ['BuddhaChat 道场与共修社区真实页面', 'app-community-mobile'],
       ['BuddhaChat AI 佛祖对话真实页面', 'app-ai-buddha-mobile'],
     ]
 
@@ -315,7 +346,9 @@ describe('AppDownloadPage', () => {
         `/app-previews/${asset}.avif`,
       )
     }
-    expect(container.querySelectorAll('.campaign-download-phone-screen picture')).toHaveLength(7)
+    expect(container.querySelectorAll('.campaign-download-phone-screen picture')).toHaveLength(6)
+    // The community is hidden in the app, so the page must not advertise it.
+    expect(screen.queryByText(/共修/)).not.toBeInTheDocument()
   })
 
   it('moves the app preview carousel with its controls', () => {

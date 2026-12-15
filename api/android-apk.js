@@ -1,5 +1,11 @@
 const mainlandBase = 'https://dl.buddhachat.online/r2'
 const overseasBase = 'https://media.buddhachat.cc'
+// The download page measures these from the visitor's phone (src/lib/apkLine.js) and asks for one.
+const lineBases = {
+  direct: overseasBase,
+  hk: 'https://dlhk.buddhachat.online/r2',
+  tokyo: mainlandBase,
+}
 const releasePath = /^\/(?:cos\/(?:tokyo|staging)\/|r2\/)?((?:staging\/)?apk\/releases\/BuddhaChat-[A-Za-z0-9._-]+\.apk)$/
 
 export default function handler(req, res) {
@@ -20,7 +26,9 @@ export default function handler(req, res) {
 
   const header = req.headers?.['x-vercel-ip-country']
   const country = typeof header === 'string' ? header.trim().toUpperCase() : ''
-  const base = !country || country === 'CN' ? mainlandBase : overseasBase
+  const line = req.query?.line
+  const base = (typeof line === 'string' && Object.hasOwn(lineBases, line) && lineBases[line])
+    || (!country || country === 'CN' ? mainlandBase : overseasBase)
   res.setHeader('Cache-Control', 'no-store, max-age=0')
   return res.redirect(302, `${base}/${key}`)
 }

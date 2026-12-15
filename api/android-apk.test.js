@@ -40,6 +40,20 @@ describe('android APK endpoint', () => {
     expect(res.headers['Cache-Control']).toBe('no-store, max-age=0')
   })
 
+  it.each([
+    ['direct', 'https://media.buddhachat.cc'],
+    ['hk', 'https://dlhk.buddhachat.online/r2'],
+    ['tokyo', 'https://dl.buddhachat.online/r2'],
+    ['constructor', 'https://dl.buddhachat.online/r2'],
+    [['direct'], 'https://dl.buddhachat.online/r2'],
+  ])('下载页指定线路 %s 时按线路跳转，不认识的仍按国家', (line, origin) => {
+    const key = 'apk/releases/BuddhaChat-1.4.5-109.apk'
+    process.env.ANDROID_APK_URL = `https://media.buddhachat.cc/${key}`
+    const res = response()
+    handler({ headers: { 'x-vercel-ip-country': 'CN' }, query: { line } }, res)
+    expect(res.location).toBe(`${origin}/${key}`)
+  })
+
   it('rejects missing, non-HTTPS, and same-host APK targets', () => {
     for (const apkUrl of [
       undefined,
