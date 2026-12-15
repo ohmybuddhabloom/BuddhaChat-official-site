@@ -107,6 +107,7 @@ describe('AppDownloadPage', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('BuddhaChat 1.3.1（11）官方 APK')).toBeInTheDocument()
     expect(screen.getByText(/浏览器可能稍后提示“文件可能有害”/)).toBeInTheDocument()
+    expect(screen.getByText(/请点文件名以 BuddhaChat 开头那一行的“下载”/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: '继续下载官方 APK' })).toHaveAttribute(
       'href',
       androidRelease.apkUrl,
