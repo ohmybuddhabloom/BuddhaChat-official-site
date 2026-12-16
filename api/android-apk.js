@@ -30,5 +30,7 @@ export default function handler(req, res) {
   const base = (typeof line === 'string' && Object.hasOwn(lineBases, line) && lineBases[line])
     || (!country || country === 'CN' ? mainlandBase : overseasBase)
   res.setHeader('Cache-Control', 'no-store, max-age=0')
-  return res.redirect(302, `${base}/${key}`)
+  // The Tokyo node forwards packages to Hong Kong while Guangzhou measures it slow. A phone that just
+  // measured Tokyo itself says so, and the node may then serve it directly.
+  return res.redirect(302, `${base}/${key}${line === 'tokyo' ? '?line=tokyo' : ''}`)
 }

@@ -51,7 +51,7 @@ describe('android APK endpoint', () => {
     process.env.ANDROID_APK_URL = `https://media.buddhachat.cc/${key}`
     const res = response()
     handler({ headers: { 'x-vercel-ip-country': 'CN' }, query: { line } }, res)
-    expect(res.location).toBe(`${origin}/${key}`)
+    expect(res.location).toBe(`${origin}/${key}${line === 'tokyo' ? '?line=tokyo' : ''}`)
   })
 
   it('rejects missing, non-HTTPS, and same-host APK targets', () => {
