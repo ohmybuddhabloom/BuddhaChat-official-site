@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { trackCtaClick } from '../../lib/analytics.js'
 import { copyText } from '../../lib/copyText.js'
 
 const GOOGLE_PLAY_URL =
@@ -24,8 +23,8 @@ const INSTALL_STEPS = [
   {
     titleZh: '浏览器提示“文件可能有害”',
     titleEn: 'Your browser says the file may be harmful',
-    actionZh: '确认来源属于 buddhachat.online 后，点击“仍然下载”。',
-    actionEn: 'Confirm that the source is buddhachat.online, then tap “Download anyway.”',
+    actionZh: '确认来源属于 buddhachat.online 或 buddhachat.cc 后，点击“仍然下载”。',
+    actionEn: 'Confirm that the source is buddhachat.online or buddhachat.cc, then tap “Download anyway.”',
     image: '/download-guides/android-download-warning.jpg',
     altZh: '一加手机浏览器显示文件可能有害提示，右下角是仍然下载按钮',
     altEn: 'OnePlus browser warning that the file may be harmful, with the Download anyway button at lower right',
@@ -130,6 +129,7 @@ export function AndroidDownloadNote({ release, onOpen, locale = 'zh' }) {
 
 export function AndroidDownloadConfirmation({
   release,
+  apkLine,
   onClose,
   onViewGuide,
   locale = 'zh',
@@ -194,13 +194,18 @@ export function AndroidDownloadConfirmation({
         <div className="android-download-confirmation-body">
           <p>
             {isEnglish
-              ? 'Your browser may later warn that the file might be harmful. This is Android’s standard warning for APKs outside an app store. Confirm the buddhachat.online source, then choose “Download anyway.”'
-              : '浏览器可能稍后提示“文件可能有害”。这是 Android 对非应用商店 APK 的通用提醒。确认来源为 buddhachat.online 后，请选择“仍然下载”。'}
+              ? 'Your browser may later warn that the file might be harmful. This is Android’s standard warning for APKs outside an app store. Confirm the buddhachat.online or buddhachat.cc source, then choose “Download anyway.”'
+              : '浏览器可能稍后提示“文件可能有害”。这是 Android 对非应用商店 APK 的通用提醒。确认来源为 buddhachat.online 或 buddhachat.cc 后，请选择“仍然下载”。'}
+          </p>
+          <p>
+            {isEnglish
+              ? 'Some phone browsers first show their own download window and recommend other apps there. Tap “Download” on the row whose file name starts with BuddhaChat.'
+              : '有些手机的自带浏览器会先弹出自己的下载窗口，并推荐别的应用。请点文件名以 BuddhaChat 开头那一行的“下载”。'}
           </p>
           <dl>
             <div>
               <dt>{isEnglish ? 'Official source' : '官方来源'}</dt>
-              <dd>buddhachat.online</dd>
+              <dd>buddhachat.online / buddhachat.cc</dd>
             </div>
             <div>
               <dt>{isEnglish ? 'App package' : '应用包名'}</dt>
@@ -210,15 +215,22 @@ export function AndroidDownloadConfirmation({
         </div>
         <footer>
           <a
-            href={release.apkUrl}
+            href={apkLine.url}
             rel="noreferrer"
-            onClick={() => trackCtaClick('app_download_apk_confirmed', 'app')}
+            onClick={apkLine.onDownload}
           >
-            {isEnglish ? 'Continue to Download the APK' : '继续下载官方 APK'}
+            {apkLine.waiting
+              ? isEnglish ? 'Finding the fastest line…' : '正在选择较快的线路…'
+              : isEnglish ? 'Continue to Download the APK' : '继续下载官方 APK'}
           </a>
           <a href={GOOGLE_PLAY_URL} rel="noreferrer">
             {isEnglish ? 'Use Google Play Instead' : '改用 Google Play'}
           </a>
+          {apkLine.canSwitch ? (
+            <button type="button" onClick={apkLine.switchLine}>
+              {isEnglish ? 'Slow download? Try another line' : '下载慢？换条线路重新下载'}
+            </button>
+          ) : null}
           <button type="button" onClick={onViewGuide}>
             {isEnglish ? 'View Full Installation Information' : '查看完整安装说明'}
           </button>
@@ -228,7 +240,7 @@ export function AndroidDownloadConfirmation({
   )
 }
 
-export default function AndroidInstallGuide({ release, onClose, locale = 'zh' }) {
+export default function AndroidInstallGuide({ release, apkLine, onClose, locale = 'zh' }) {
   const isEnglish = locale === 'en'
   const closeButtonRef = useRef(null)
   const [copyStatus, setCopyStatus] = useState('idle')
@@ -367,8 +379,8 @@ export default function AndroidInstallGuide({ release, onClose, locale = 'zh' })
               <dt>{localize('官方来源', 'Official Source')}</dt>
               <dd>
                 {localize(
-                  'BuddhaChat 官方服务器（buddhachat.online）',
-                  'Official BuddhaChat server (buddhachat.online)',
+                  'BuddhaChat 官方服务器（buddhachat.online、buddhachat.cc）',
+                  'Official BuddhaChat servers (buddhachat.online, buddhachat.cc)',
                 )}
               </dd>
             </div>
@@ -505,15 +517,22 @@ export default function AndroidInstallGuide({ release, onClose, locale = 'zh' })
         </div>
         <footer className="android-install-primary-actions">
           <a
-            href={release.apkUrl}
+            href={apkLine.url}
             rel="noreferrer"
-            onClick={() => trackCtaClick('app_download_apk_confirmed', 'app')}
+            onClick={apkLine.onDownload}
           >
-            {localize('开始下载官方 APK', 'Download the Official APK')}
+            {apkLine.waiting
+              ? localize('正在选择较快的线路…', 'Finding the fastest line…')
+              : localize('开始下载官方 APK', 'Download the Official APK')}
           </a>
           <a href={GOOGLE_PLAY_URL} rel="noreferrer">
             {localize('改用 Google Play', 'Use Google Play Instead')}
           </a>
+          {apkLine.canSwitch ? (
+            <button type="button" onClick={apkLine.switchLine}>
+              {localize('下载慢？换条线路重新下载', 'Slow download? Try another line')}
+            </button>
+          ) : null}
         </footer>
       </article>
     </div>
