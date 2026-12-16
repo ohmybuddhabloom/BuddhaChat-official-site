@@ -9,8 +9,11 @@ export const APK_LINES = ['direct', 'hk', 'tokyo']
 const PROBE_BYTES = 512 * 1024
 const PROBE_DEADLINE_MS = 5000
 
+// Not the stable latest.apk link: the Tokyo entry that serves mainland visitors rewrites that link's
+// redirect from R2 to the Tokyo node, so "direct" and "tokyo" became the same line and, while Tokyo
+// forwards to Hong Kong, only Hong Kong was left to choose.
 export function apkLineUrl(apkUrl, line) {
-  return line ? `${apkUrl}${apkUrl.includes('?') ? '&' : '?'}line=${line}` : apkUrl
+  return line ? `/api/android-apk?line=${line}` : apkUrl
 }
 
 /**
@@ -19,7 +22,7 @@ export function apkLineUrl(apkUrl, line) {
  * that were merely slower stay, so the visitor can still switch to them.
  * No Range header: it would need a preflight, which the nodes refuse. The download is cut short.
  */
-export async function rankApkLines(apkUrl, {
+export async function rankApkLines({
   fetchImpl = globalThis.fetch,
   deadlineMs = PROBE_DEADLINE_MS,
 } = {}) {
@@ -28,7 +31,7 @@ export async function rankApkLines(apkUrl, {
   const failed = new Set()
 
   const probe = async (line) => {
-    const response = await fetchImpl(apkLineUrl(apkUrl, line), {
+    const response = await fetchImpl(apkLineUrl(null, line), {
       cache: 'no-store',
       credentials: 'omit',
       signal: controller.signal,

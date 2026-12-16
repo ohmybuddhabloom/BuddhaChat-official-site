@@ -29,7 +29,7 @@ export function useApkLine(apkUrl) {
     start() {
       if (status !== 'idle') return
       setStatus('testing')
-      void rankApkLines(apkUrl).catch(() => []).then((ranked) => {
+      void rankApkLines().catch(() => []).then((ranked) => {
         // With nothing measured the stable link decides; the other lines stay one tap away.
         const next = ranked.length ? ranked : [null, ...APK_LINES]
         setOrder(next)
