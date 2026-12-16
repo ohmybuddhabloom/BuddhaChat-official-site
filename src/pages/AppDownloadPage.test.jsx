@@ -249,9 +249,9 @@ describe('AppDownloadPage', () => {
     expect(assign).not.toHaveBeenCalled()
 
     releaseHk()
-    await waitFor(() => expect(assign).toHaveBeenCalledWith(`${androidRelease.apkUrl}?line=hk`))
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/api/android-apk?line=hk'))
     fireEvent.click(await screen.findByRole('button', { name: '下载慢？换条线路重新下载' }))
-    expect(assign).toHaveBeenLastCalledWith(`${androidRelease.apkUrl}?line=direct`)
+    expect(assign).toHaveBeenLastCalledWith('/api/android-apk?line=direct')
   })
 
   it('shows the five product advantages', () => {
