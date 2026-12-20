@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as fc from 'fast-check'
 
+// FC_SEED=<n> replays a run (fast-check prints the seed of a failing run).
+if (process.env.FC_SEED) fc.configureGlobal({ seed: Number(process.env.FC_SEED) })
+
 import { getSharePage, injectShareData } from './page-entry.js'
 import { fetchCoverJpeg } from './share-card.js'
 import { fromSharePage, shareEventRecord, shareOpenAward } from './share-event.js'
@@ -70,19 +73,28 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
       expect(parsed.pathname.includes('..')).toBe(false)
       const h = parsed.hostname
       const byHost = /^customer-[a-z0-9]+\.cloudflarestream\.com$|^videodelivery\.net$|^imagedelivery\.net$|^(?:staging-)?yuanhui\.buddhachat\.online$|^buddha-tokyo-1300001083\.cos\.ap-tokyo\.myqcloud\.com$/.test(h)
-      const byPath = (h === 'www.buddhachat.online' && /^\/music\/assets\/[^/]+$/.test(parsed.pathname))
+      const byPath = (h === 'www.buddhachat.online' && /^\/music\/assets\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(parsed.pathname))
         || (/^(?:www|staging)\.buddhachat\.online$/.test(h) && /^\/share\/deed\/[a-z0-9-]+\.jpg$/.test(parsed.pathname))
         || (/^(?:xqibxlpzghveyqemprjr|bjswjgadnariutxibsfh)\.supabase\.co$/.test(h) && parsed.pathname.startsWith('/storage/v1/object/public/cangjing/'))
       expect(byHost || byPath).toBe(true)
       expect(safeImageUrl(safe)).toBe(safe)
+      // Cloudflare covers are always cropped to the 1200×630 card.
+      if (/\.cloudflarestream\.com$/.test(h)) expect([parsed.searchParams.get('width'), parsed.searchParams.get('height'), parsed.searchParams.get('fit')]).toEqual(['1200', '630', 'crop'])
     }), { numRuns: 1500 })
+    // Control: every allowed kind of cover is accepted, so "reject everything" fails here.
+    await fc.assert(fc.property(fc.stringMatching(/^[a-z0-9]{1,12}$/), (name) => {
+      for (const ok of [`https://customer-abc.cloudflarestream.com/${name}/thumbnails/thumbnail.jpg`, `https://videodelivery.net/${name}/t.jpg`,
+        `https://www.buddhachat.online/music/assets/${name}.jpg`, `https://staging.buddhachat.online/share/deed/${name}.jpg`,
+        `https://xqibxlpzghveyqemprjr.supabase.co/storage/v1/object/public/cangjing/${name}.jpg`]) expect(safeImageUrl(ok)).not.toBeNull()
+      expect(safeImageUrl(`https://www.buddhachat.online/music/assets/${name}.svg`)).toBeNull()
+    }), { numRuns: 100 })
   })
 
   it('#124：取封面从不跟随跳转，只收 JPEG，读到超过 2 MB 立即放弃（不论声明的长度真假）', async () => {
     const MAX = 2 * 1024 * 1024
     await fc.assert(fc.asyncProperty(
       fc.constantFrom('image/jpeg', 'image/jpeg; charset=binary', 'IMAGE/JPEG', 'image/png', 'text/html', ''),
-      fc.integer({ min: 0, max: MAX + 4096 }),
+      fc.oneof(fc.integer({ min: 0, max: MAX + 4096 }), fc.integer({ min: 4 * MAX, max: 8 * MAX })),
       fc.option(fc.integer({ min: 0, max: MAX + 4096 }), { nil: null }),
       fc.boolean(),
       async (type, size, declared, ok) => {
@@ -103,11 +115,13 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
           return new Response(ok ? body : null, { status: ok ? 200 : 502, headers })
         })
         expect(options.redirect).toBe('error')
+        // A huge body is abandoned as soon as it passes the cap, never read to the end (the stream may have
+        // pulled one chunk ahead).
+        expect(read).toBeLessThanOrEqual(MAX + 2 * 256 * 1024)
         if (Buffer.isBuffer(result)) {
           expect(type.split(';')[0].trim().toLowerCase()).toBe('image/jpeg')
           expect(result.length).toBeLessThanOrEqual(MAX)
           expect(result.length).toBe(size)
-          expect(read).toBeLessThanOrEqual(MAX + 256 * 1024)
         } else {
           expect(!ok || type.split(';')[0].trim().toLowerCase() !== 'image/jpeg' || size > MAX || size === 0 || (declared ?? 0) > MAX).toBe(true)
         }
@@ -141,6 +155,7 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
       const match = /<script>window\.__BC_SHARE__=([\s\S]*?)<\/script><\/head>/.exec(html)
       expect(match).not.toBeNull()
       expect(match[1].includes('</')).toBe(false)
+      expect(/[\u2028\u2029]/.test(match[1])).toBe(false)
       expect(JSON.parse(match[1])).toEqual(JSON.parse(JSON.stringify(data)))
       expect(html.split('</script>').length).toBe(2)
     }), { numRuns: 400 })
@@ -174,6 +189,28 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
     }), { numRuns: 300 })
   })
 
+  it('#125（函数本身）：任意标题与长达 4000 字符的链接，消息不超过 4096、链接完整；只要不带标题能放下，就带上尽量长的标题而不是只发链接', async () => {
+    await fc.assert(fc.property(fc.integer({ min: 40, max: 4000 }), fc.string({ unit: 'binary-ascii', minLength: 0, maxLength: 400 }), (length, title) => {
+      const base = 'https://www.buddhachat.online/s/qa/'
+      const url = `${base}${'1'.repeat(length - base.length)}`
+      const message = appShareMessage(title, url)
+      expect(message.length).toBeLessThanOrEqual(4096)
+      const { payload } = JSON.parse(message)
+      expect(payload.url).toBe(url)
+      const urlOnlyFits = JSON.stringify({ version: 1, action: 'share', payload: { url, text: url } }).length <= 4096
+      if (urlOnlyFits) {
+        expect(payload.text.endsWith(url)).toBe(true)
+        const caption = payload.text.slice(0, payload.text.length - url.length).replace(/\n$/, '')
+        expect(title.startsWith(caption)).toBe(true)
+        // Ten more characters of the title would not have fitted (it gives way ten at a time).
+        const longer = title.slice(0, Math.min(200, caption.length + 10))
+        if (longer.length > caption.length && caption.length < Math.min(200, title.length)) {
+          expect(JSON.stringify({ version: 1, action: 'share', payload: { url, text: `${longer}\n${url}` } }).length).toBeGreaterThan(4096)
+        }
+      }
+    }), { numRuns: 400 })
+  })
+
   it('#125：任何标题（含控制字符、超长、表情），交给 App 的分享消息都不超过 4096 字符，链接完整、在最后', async () => {
     await fc.assert(fc.property(envName, fc.constantFrom('primary', 'backup'), typedId, shareParams, fc.oneof(fc.string({ unit: 'binary', maxLength: 5000 }), fc.string({ unit: fc.constantFrom('\u0001', '"', '\\', '\u2028', '😀'), maxLength: 5000 }), fc.constant(null)), (name, mode, { type, id }, params, title) => {
       const env = shareEnvironmentFor(name, mode === 'backup' ? BACKUP[name][0] : null)
@@ -193,8 +230,10 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
       if (ch === quote) return quote === '"' ? '&quot;' : '&#39;'
       return ch
     }).join('')
-    await fc.assert(fc.property(title, fc.constantFrom('"', "'"), fc.boolean(), fc.boolean(), fc.boolean(), fc.boolean(), (t, quote, contentFirst, decoy, otherMeta, hexEscape) => {
-      let value = escape(t, quote)
+    await fc.assert(fc.property(title, fc.constantFrom('"', "'", ''), fc.boolean(), fc.boolean(), fc.boolean(), fc.boolean(), (t0, quote, contentFirst, decoy, otherMeta, hexEscape) => {
+      // An unquoted value cannot hold spaces, quotes or '>'.
+      const t = quote ? t0 : t0.replace(/[\s"'=>`]+/g, '').trim() || 'x'
+      let value = quote ? escape(t, quote) : t.replace(/&/g, '&amp;')
       if (hexEscape) value = value.replace(/[^&#;a-z0-9]/i, (ch) => `&#x${ch.codePointAt(0).toString(16)};`)
       const property = `property=${quote}og:title${quote}`
       const content = `content=${quote}${value}${quote}`
@@ -246,8 +285,10 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
         const res = { setHeader() {}, status() { return this }, json(value) { body = value; return this } }
         androidRelease({ headers: { host, 'x-buddhachat-share-host': shareHost } }, res)
         const staging = String(host ?? '').toLowerCase() === 'staging.buddhachat.online'
-        const allowed = staging ? [MAIN.staging, ...BACKUP.staging] : [MAIN.production, ...BACKUP.production]
-        expect(allowed).toContain(hostOf(body.apkUrl))
+        const name = staging ? 'staging' : 'production'
+        const backup = String(shareHost ?? '').trim().toLowerCase()
+        // Exactly this environment's backup host when the relay names it, else this environment's own site.
+        expect(hostOf(body.apkUrl)).toBe(BACKUP[name].includes(backup) ? backup : MAIN[name])
         expect(new URL(body.apkUrl).pathname).toBe('/downloads/android/latest.apk')
       }), { numRuns: 400 })
     } finally {
