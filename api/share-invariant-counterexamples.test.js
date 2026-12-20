@@ -34,14 +34,15 @@ describe('分享页隐含不变量：已知反例', () => {
   })
 
   it.fails('安卓安装包接口的环境只看部署目标（#124 的约定），正式部署收到 Host: staging… 也不给出测试包地址', () => {
-    const saved = { ...process.env }
+    const keys = ['VERCEL_TARGET_ENV', 'ANDROID_APK_VERSION_CODE', 'ANDROID_APK_VERSION_NAME', 'ANDROID_APK_SHA256']
+    const saved = Object.fromEntries(keys.map((key) => [key, process.env[key]]))
     Object.assign(process.env, { VERCEL_TARGET_ENV: 'production', ANDROID_APK_VERSION_CODE: '116', ANDROID_APK_VERSION_NAME: '1.4.8', ANDROID_APK_SHA256: 'a'.repeat(64) })
     let body
     try {
       androidRelease({ headers: { host: 'staging.buddhachat.online', 'x-buddhachat-share-host': 'staging.buddhachat.net' } },
         { setHeader() {}, status() { return this }, json(value) { body = value; return this } })
     } finally {
-      process.env = saved
+      for (const key of keys) { if (saved[key] === undefined) delete process.env[key]; else process.env[key] = saved[key] }
     }
     expect(new URL(body.apkUrl).hostname).toBe('www.buddhachat.online')
   })

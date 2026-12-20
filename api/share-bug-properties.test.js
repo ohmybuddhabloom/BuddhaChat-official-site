@@ -190,7 +190,11 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
   })
 
   it('#125（函数本身）：任意标题与长达 4000 字符的链接，消息不超过 4096、链接完整；只要不带标题能放下，就带上尽量长的标题而不是只发链接', async () => {
-    await fc.assert(fc.property(fc.integer({ min: 40, max: 4000 }), fc.string({ unit: 'binary-ascii', minLength: 0, maxLength: 400 }), (length, title) => {
+    // Mostly the band where a 200-character title must give way for the link to fit (about 1900–2017 characters),
+    // with a long title; the rest anywhere up to 4000.
+    const band = fc.tuple(fc.integer({ min: 1880, max: 2030 }), fc.string({ unit: 'binary-ascii', minLength: 200, maxLength: 400 }))
+    const anywhere = fc.tuple(fc.integer({ min: 40, max: 4000 }), fc.string({ unit: 'binary-ascii', minLength: 0, maxLength: 400 }))
+    await fc.assert(fc.property(fc.oneof({ weight: 3, arbitrary: band }, { weight: 1, arbitrary: anywhere }), ([length, title]) => {
       const base = 'https://www.buddhachat.online/s/qa/'
       const url = `${base}${'1'.repeat(length - base.length)}`
       const message = appShareMessage(title, url)
@@ -277,7 +281,8 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
   })
 
   it('#132：安卓安装包地址只会落在本环境主站或本环境的备用域名，伪造的请求头带不走', async () => {
-    const saved = { ...process.env }
+    const keys = ['ANDROID_APK_VERSION_CODE', 'ANDROID_APK_VERSION_NAME', 'ANDROID_APK_SHA256']
+    const saved = Object.fromEntries(keys.map((key) => [key, process.env[key]]))
     Object.assign(process.env, { ANDROID_APK_VERSION_CODE: '116', ANDROID_APK_VERSION_NAME: '1.4.8', ANDROID_APK_SHA256: 'a'.repeat(64) })
     try {
       await fc.assert(fc.property(fc.oneof(hostHeader, fc.constant('staging.buddhachat.online')), hostHeader, (host, shareHost) => {
@@ -292,7 +297,7 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
         expect(new URL(body.apkUrl).pathname).toBe('/downloads/android/latest.apk')
       }), { numRuns: 400 })
     } finally {
-      process.env = saved
+      for (const key of keys) { if (saved[key] === undefined) delete process.env[key]; else process.env[key] = saved[key] }
     }
   })
 
