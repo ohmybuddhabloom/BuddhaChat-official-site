@@ -20,6 +20,7 @@ const watchedPaths = [
   "share/",
   "support.html",
   "terms.html",
+  "wanxing/",
   "xixin/",
   "scripts/",
   "vercel.json",
