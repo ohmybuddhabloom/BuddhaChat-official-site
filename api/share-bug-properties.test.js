@@ -87,6 +87,8 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
         `https://www.buddhachat.online/music/assets/${name}.jpg`, `https://staging.buddhachat.online/share/deed/${name}.jpg`,
         `https://xqibxlpzghveyqemprjr.supabase.co/storage/v1/object/public/cangjing/${name}.jpg`]) expect(safeImageUrl(ok)).not.toBeNull()
       expect(safeImageUrl(`https://www.buddhachat.online/music/assets/${name}.svg`)).toBeNull()
+      // A '..' anywhere in an allowed path is refused, even inside a file name.
+      expect(safeImageUrl(`https://xqibxlpzghveyqemprjr.supabase.co/storage/v1/object/public/cangjing/${name}..${name}.jpg`)).toBeNull()
     }), { numRuns: 100 })
   })
 
@@ -307,7 +309,13 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
         'https://buddhachat.net.evil.com', 'http://www.buddhachat.online', 'https://evil.com/https://www.buddhachat.online', ''),
       fc.webUrl(),
     )
-    const body = fc.record({
+    // Opens that would be paid apart from one detail (in the App, or not an open), so every rule is exercised.
+    const validOpen = fc.record({
+      event: fc.constantFrom('open', 'open', 'reshare'),
+      type: fc.constant('qa'), id: fc.constant('23'),
+      r: fc.stringMatching(/^[0-9a-z]{12}$/), i: fc.stringMatching(/^[A-HJ-NP-Z2-9]{8}$/), inApp: fc.boolean(),
+    })
+    const anyBody = fc.record({
       event: fc.constantFrom('open', 'download', 'reshare', 'poster', 'junk'),
       type: fc.constantFrom('video', 'qa', 'deed', 'nope'),
       id: fc.constantFrom('UwWNDUfyxL9', '23', 'cien-academy', 'x'),
@@ -315,6 +323,7 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
       i: fc.oneof(fc.stringMatching(/^[A-HJ-NP-Z2-9]{8}$/), fc.string({ maxLength: 10 }), fc.constant(undefined)),
       inApp: fc.boolean(),
     }, { requiredKeys: ['event', 'type', 'id'] })
+    const body = fc.oneof(validOpen, anyBody)
     await fc.assert(fc.property(origin, fc.constantFrom('', 'Mozilla/5.0 (iPhone)', 'facebookexternalhit/1.1', 'WhatsApp/2.0'), body, (o, ua, b) => {
       const ours = /^https:\/\/(?:www\.buddhachat\.online|staging\.buddhachat\.online|buddhachat\.net|www\.buddhachat\.net|staging\.buddhachat\.net)(?:\/|$)/.test(o)
       expect(fromSharePage({ origin: o, 'user-agent': ua })).toBe(ours && Boolean(ua.trim()))
