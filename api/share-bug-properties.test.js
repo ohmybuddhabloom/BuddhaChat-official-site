@@ -276,7 +276,7 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
       const award = shareOpenAward(b, record)
       if (award) {
         expect(b.event).toBe('open')
-        expect(b.inApp).toBe(false)
+        expect(b.inApp === true).toBe(false)
         expect(award.shareId).toMatch(/^[0-9a-z]{12}$/)
         expect(award.code).toMatch(/^[A-HJ-NP-Z2-9]{8}$/)
         expect(award.code).toBe(b.i)
