@@ -76,6 +76,26 @@
       "source": "/classics/account-deletion.html",
       "destination": "/classics/account-deletion",
       "permanent": true
+    },
+    {
+      "source": "/wanxing/privacy.html",
+      "destination": "/wanxing/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/wanxing/terms.html",
+      "destination": "/wanxing/terms",
+      "permanent": true
+    },
+    {
+      "source": "/wanxing/support.html",
+      "destination": "/wanxing/support",
+      "permanent": true
+    },
+    {
+      "source": "/wanxing/account-deletion.html",
+      "destination": "/wanxing/account-deletion",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -130,6 +150,22 @@
     {
       "source": "/classics/account-deletion",
       "destination": "/classics/account-deletion.html"
+    },
+    {
+      "source": "/wanxing/privacy",
+      "destination": "/wanxing/privacy.html"
+    },
+    {
+      "source": "/wanxing/terms",
+      "destination": "/wanxing/terms.html"
+    },
+    {
+      "source": "/wanxing/support",
+      "destination": "/wanxing/support.html"
+    },
+    {
+      "source": "/wanxing/account-deletion",
+      "destination": "/wanxing/account-deletion.html"
     }
   ],
   "git": {
