@@ -90,6 +90,21 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-.*\\.vercel\\.app)"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -192,6 +207,16 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:staging\\.buddhachat\\.online|buddha-chat-official-site-.*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/robots-staging.txt"
+    },
     {
       "source": "/videos",
       "has": [

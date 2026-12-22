@@ -456,4 +456,30 @@ describe('ASO pSEO static landing pages (/apps and /guides)', () => {
     expect(idxOf('/guides/zh-hant/:slug')).toBeLessThan(idxOf('/guides/:slug'))
     expect(idxOf('/guides/en/:slug')).toBeLessThan(idxOf('/guides/:slug'))
   })
+
+  test('blocks indexing on staging hosts and disallows /videos/auth/ crawl waste in production robots.txt', async () => {
+    const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+    const stagingNoindex = config.headers.find(
+      (h) => h.source === '/(.*)' && h.has?.some((c) => c.type === 'host' && c.value.includes('staging\\.buddhachat\\.online')),
+    )
+    expect(stagingNoindex).toBeTruthy()
+    expect(stagingNoindex.headers).toEqual(expect.arrayContaining([
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+    ]))
+
+    const stagingRobotsRewrite = config.rewrites.find(
+      (r) => r.source === '/robots.txt' && r.destination === '/robots-staging.txt',
+    )
+    expect(stagingRobotsRewrite).toBeTruthy()
+    expect(stagingRobotsRewrite.has).toEqual(expect.arrayContaining([
+      expect.objectContaining({ type: 'host' }),
+    ]))
+
+    const stagingRobots = await readFile(path.join(process.cwd(), 'public', 'robots-staging.txt'), 'utf8')
+    expect(stagingRobots).toContain('Disallow: /')
+
+    const prodRobots = await readFile(path.join(process.cwd(), 'public', 'robots.txt'), 'utf8')
+    expect(prodRobots).toContain('Disallow: /videos/auth/')
+    expect(prodRobots).toContain('Disallow: /videos/api/')
+  })
 })
