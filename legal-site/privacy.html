@@ -33,7 +33,7 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="date">Effective Date: November 10, 2026</p>
+  <p class="date">Effective Date: December 22, 2026</p>
 
   <p>BuddhaChat ("we", "us", or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use the BuddhaChat mobile application ("App").</p>
 
@@ -43,7 +43,7 @@
   <p><strong>Practice Data:</strong> Meditation session records, practice statistics, and merit points generated through your use of the App.</p>
   <p><strong>Chat Content:</strong> Messages and media you choose to send in community group chats (Dojos), questions you post in the Q&amp;A feed, and prompts you send to Ask. Ask conversations may be retained in app or service history so that you can continue a conversation. Optional long-term Ask memory is used only when you enable it.</p>
   <p><strong>Device Information:</strong> Push notification tokens for delivering notifications to your device.</p>
-  <p><strong>Usage and Analytics Data:</strong> We collect information about how the App is used to understand engagement and improve BuddhaChat. This includes a randomly generated visitor identifier, your account identifier when you are signed in, basic device details such as operating system, device type, brand, and model, screens viewed, app-open events, sign-in and sign-up events, and referral or campaign attribution included in links you open. This information is stored in our Supabase backend for internal reporting and is not sold or shared for third-party advertising.</p>
+  <p><strong>Usage and Analytics Data:</strong> We collect information about how the App is used to understand engagement and improve BuddhaChat. This includes a randomly generated visitor identifier, your account identifier when you are signed in, basic device details such as operating system, device type, brand, and model, screens viewed, app-open events, sign-in and sign-up events, and referral or campaign attribution included in links you open. This information is stored in our Supabase backend for internal reporting. On iOS, when permitted by Apple's AdServices framework and your device settings, we may also collect Apple's Search Ads attribution token and send it to RevenueCat solely to measure which App Store Search Ads campaigns lead to app installs and subscriptions. We never sell your personal data, never use your spiritual preferences, prayers, readings, or Ask conversations for ad targeting, and do not share your personal information for cross-app third-party advertising.</p>
   <p><strong>Diagnostics Data:</strong> To keep the App reliable, we record technical information about how it runs: crash and error reports, whether requests succeed or fail and how long they take, load times, the App version and platform, a coarse region, and a one-way hash of a random identifier created on your device. These records do not include your name, account identifier, messages, or the contents of your requests. Crash reports go to a crash reporting service we run ourselves, and the other diagnostics are stored in our Supabase backend.</p>
   <p><strong>Security Data:</strong> To protect the App and limit abuse, we may check that requests come from a genuine copy of the App using Apple App Attest or Google Play Integrity, and we store the device key Apple issues for this check with your account identifier. When an Ask question counts toward a usage limit, or when you start an article translation, we store a keyed one-way hash of your IP address to enforce those limits. We do not store the IP address itself for these limits.</p>
   <p><strong>Continuing a Shared Page After Installing:</strong> If you open a BuddhaChat web page, choose to open it in the App, and then install the App, the App tries to take you back to that page the first time it opens. On iPhone, when you choose to download the App from that page, we store the page address together with a salted one-way hash of your network address (never the address itself). When the App first opens on the same network, it asks for that page once; the record is deleted as soon as it is handed out, or after two hours if it never is. On Android, the web page copies its own link to your clipboard, and the App reads the clipboard once on its first launch after installation, uses the link only if it is a BuddhaChat page link, and then clears it. The App does not read the clipboard at any other time. Only public BuddhaChat pages can be continued this way.</p>
@@ -86,7 +86,7 @@
     <li><strong>MiniMax</strong> — Translating Community messages into each reader's language. The text of a message may be translated when it is sent or when it is opened, and the translation is stored so it can be shown again. Only the message text is sent, not your name or account details.</li>
     <li><strong>MiniMax</strong> — Translating Masters articles when a reader asks for a translation. Only the article text is sent, and the translation is stored so other readers can see it.</li>
     <li><strong>Apple App Attest and Google Play Integrity</strong> — Checking that requests come from a genuine copy of the App.</li>
-    <li><strong>RevenueCat</strong> — Subscription management and purchase validation</li>
+    <li><strong>RevenueCat</strong> — Subscription management, purchase validation, and Apple Search Ads install/subscription attribution (via Apple's AdServices token on iOS, without sharing chat, prayer, or spiritual content)</li>
     <li><strong>Apple App Store and Google Play</strong> — Payment processing for digital purchases</li>
     <li><strong>PayPal</strong> — Payment processing for physical product purchases</li>
   </ul>
@@ -109,6 +109,7 @@
     <li>Opt out of push notifications through your device settings</li>
     <li>Revoke microphone access through your device settings</li>
     <li>Manage or cancel subscriptions through your Apple App Store or Google Play account settings</li>
+    <li>Limit Apple personalized advertising in your iOS device settings (Settings &gt; Privacy &amp; Security &gt; Apple Advertising)</li>
   </ul>
 
   <h2>9. Changes to This Policy</h2>
