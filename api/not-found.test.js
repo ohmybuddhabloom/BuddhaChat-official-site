@@ -1,0 +1,126 @@
+import { describe, expect, it, vi } from 'vitest'
+
+vi.mock('node:fs/promises', () => ({
+  readFile: async () => '<!doctype html><html><head><title>Old</title></head><body><div id="root"></div></body></html>',
+}))
+
+const { default: handler } = await import('./page-entry.js')
+
+async function open(url) {
+  const headers = {}
+  const res = {
+    statusCode: 0,
+    setHeader(name, value) { headers[name.toLowerCase()] = value },
+    end(body = '') { this.body = body },
+  }
+  await handler({ url, headers: { host: 'www.buddhachat.online' } }, res)
+  return { status: res.statusCode, headers, body: res.body }
+}
+
+// What the last two rewrites in vercel.json hand over for a public address.
+const viaCatchAll = (pathname, query = '') =>
+  open(`/api/page-entry?path=${encodeURIComponent(pathname.replace(/^\/+|\/+$/g, ''))}${query}`)
+
+describe('missing pages answer 404', () => {
+  it.each([
+    '/nope',
+    '/nope/deeper',
+    '/en',
+    '/zh-hant',
+    '/Download',
+    '/download/nope',
+    '/guide',
+    '/guides',
+    '/guide/nope',
+    '/app',
+    '/app/onboarding/v2',
+    '/joined',
+    '/lamps/ABCD2345',
+    '/me/settings',
+    '/api/nope',
+    '/assets/index-gone.js',
+    '/share/gone.jpg',
+    '/masters/nope',
+    '/佛',
+    // Vercel tries the static file first, so the missing file name is what reaches the catch-all.
+    '/_masters/p/nope/index.html',
+    '/dharma/nope/index.html',
+    '/apps/en/nope/index.html',
+    '/guides/nope/index.html',
+  ])('%s', async (pathname) => {
+    const page = await viaCatchAll(pathname)
+    expect(page.status).toBe(404)
+    expect(page.headers['cache-control']).toBe('public, s-maxage=60')
+    expect(page.headers['content-type']).toContain('text/html')
+    expect(page.body).toContain('找不到页面')
+    expect(page.body).toContain('Page not found')
+    expect(page.body).toContain('<div id="root"></div>')
+  })
+
+  it('stays 404 with tracking or story parameters', async () => {
+    expect((await viaCatchAll('/nope', '&ch=poster&utm_source=x')).status).toBe(404)
+    expect((await viaCatchAll('/nope', '&story=children-of-scripture')).status).toBe(404)
+    expect((await open('/nope')).status).toBe(404)
+  })
+})
+
+describe('real pages keep answering 200', () => {
+  it.each([
+    '/index.html',
+    '/me',
+    '/login',
+    '/auth/login',
+    '/zentube',
+    '/download',
+    '/download/en',
+    '/download/yuanhui',
+    '/guide/yuanhui',
+    '/guide/app-faq',
+    '/app/onboarding/v1',
+    '/join',
+    '/join/ABCD12',
+    '/lamp',
+    '/lamp/ABCD2345',
+  ])('%s, with and without a trailing slash', async (pathname) => {
+    for (const shown of [pathname, `${pathname}/`]) {
+      const page = await viaCatchAll(shown, '&ch=poster')
+      expect(page.status, shown).toBe(200)
+      expect(page.headers['cache-control']).toBe('public, s-maxage=300, stale-while-revalidate=86400')
+      expect(page.body).not.toContain('找不到页面')
+      expect((await open(shown)).status, `${shown} opened directly`).toBe(200)
+    }
+  })
+
+  it.each(['home', 'download', 'download-en', 'guide-yuanhui'])('the dedicated entry page=%s', async (page) => {
+    expect((await open(`/api/page-entry?page=${page}`)).status).toBe(200)
+    expect((await open(`/api/page-entry?page=${page}&path=anything`)).status).toBe(200)
+  })
+
+  it('home with a known or unknown story', async () => {
+    expect((await open('/api/page-entry?page=home&story=children-of-scripture')).status).toBe(200)
+    expect((await open('/api/page-entry?page=home&story=gone')).status).toBe(200)
+  })
+
+  it('a share page keeps its own answers', async () => {
+    expect((await viaCatchAll('/s/deed/cien-academy')).status).toBe(200)
+    expect((await viaCatchAll('/s/nope/1')).status).toBe(404)
+    expect((await viaCatchAll('/s/nope/1')).body).toContain('__BC_SHARE__')
+  })
+})
+
+describe('addresses that only redirect survive a trailing slash', () => {
+  // vercel.json matches these without the slash only; with it they reach the catch-all.
+  it.each(['/privacy', '/terms', '/support', '/account-deletion', '/child-safety', '/search', '/yuanhui', '/master/yuanhui'])('%s/', async (pathname) => {
+    const page = await viaCatchAll(`${pathname}/`, '&ch=a%26b')
+    expect(page.status).toBe(308)
+    expect(page.headers.location).toBe(`${pathname}?ch=a%26b`)
+  })
+
+  it('never redirects off the site', async () => {
+    for (const pathname of ['//evil.example', '/master/..%2f..', '/master/a/b']) {
+      const page = await open(`/api/page-entry?path=${encodeURIComponent(pathname)}`)
+      expect(page.status, pathname).toBe(404)
+      expect(page.headers.location).toBeUndefined()
+    }
+  })
+})
