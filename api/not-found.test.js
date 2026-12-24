@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { vercelRuleFor } from '../src/test/vercelRoute.js'
 
 // The built entry page does not exist while tests run.
 vi.mock('node:fs/promises', async (importOriginal) => {
@@ -116,6 +117,18 @@ describe('addresses that only redirect survive a trailing slash', () => {
     const page = await viaCatchAll(`${pathname}/`, '&ch=a%26b')
     expect(page.status).toBe(308)
     expect(page.headers.location).toBe(`${pathname}?ch=a%26b`)
+  })
+
+  // The rules for these sections do not match a trailing slash either; ids keep their case.
+  it.each([
+    '/videos/search', '/videos/video/K80t_0eozaK', '/sutra/read/heart', '/music/scene/daily',
+    '/video/K80t_0eozaK', '/user/Ab1', '/topics/yuanhui', '/embed/K80t_0eozaK',
+  ])('%s/', async (pathname) => {
+    const page = await viaCatchAll(`${pathname}/`, '&t=754')
+    expect(page.status).toBe(308)
+    expect(page.headers.location).toBe(`${pathname}?t=754`)
+    // Without the slash another rule answers, so the redirect cannot come back here.
+    expect(vercelRuleFor(pathname).rewrite).not.toBe('/api/page-entry?path=:path*')
   })
 
   it('never redirects off the site', async () => {
