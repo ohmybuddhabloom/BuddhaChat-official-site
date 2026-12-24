@@ -32,6 +32,8 @@ const STATIC_PAGES = /^\/(?:masters(?:\/p\/[^/]+)?|(?:dharma|apps)(?:\/.+)?|guid
 
 // Only the first part is ours to lower: what follows is a code, or belongs to another site.
 const KEEP_THE_REST = /^\/(join|lamp|videos|sutra|music|video|user|topics|embed)(\/.*)?$/i
+// Other rules answer these without a trailing slash, so here they always need a redirect.
+const OTHER_SITE = /^\/(?:videos|sutra|music|video|user|topics|embed)(?:\/|$)/
 const SHARE = /^\/s\/([a-z]+)(\/.+)$/i
 
 const ENTRY_PAGES = new Set(['home', 'download', 'download-en', 'guide-yuanhui'])
@@ -63,8 +65,8 @@ export function resolveSiteRoute(url) {
   // A static page that is missing arrives under its file name.
   const shown = paths[0].replace(/^\/_masters(?=\/)/, '/masters').replace(/\/index\.html$/, '')
   const target = registeredForm(shown)
-  // Redirecting only when the address changes is what rules out a loop.
-  if (target && (target !== shown || EXACT_ONLY.test(target))) {
+  // No loop: the address changes, or it is one that only reaches this page with a trailing slash.
+  if (target && (target !== shown || EXACT_ONLY.test(target) || OTHER_SITE.test(target))) {
     return { found: false, redirect: target.split('/').map(encodeURIComponent).join('/') }
   }
   return { found: false }
