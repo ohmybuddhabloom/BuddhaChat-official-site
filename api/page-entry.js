@@ -12,6 +12,12 @@ const DEFAULT_TITLE = 'BuddhaChat｜一念连接，万法相伴'
 const DEFAULT_DESCRIPTION =
   '佛经全文、白话解释、大师朗读、法师开示视频与冥想佛乐，在 BuddhaChat 一站连接。'
 
+// The home page text is English, so search engines get an English title and description; the share
+// card keeps the site-wide Chinese slogan above.
+const HOME_TITLE = 'BuddhaChat: Dharma Talks, Sutras & Daily Practice'
+const HOME_DESCRIPTION =
+  'BuddhaChat brings Dharma talks, sutra reading, Buddhist music, daily practice and an AI companion together in one app for iOS and Android.'
+
 const STORY_IMAGES = {
   'children-of-scripture': '/share/children-of-scripture-card-v1.jpg',
   'journey-of-amethyst': '/share/journey-of-amethyst-card-v1.jpg',
@@ -27,6 +33,40 @@ const escapeHtml = (value) =>
     .replaceAll("'", '&#39;')
 
 const absoluteUrl = (pathname) => new URL(pathname, ORIGIN).toString()
+
+const PUBLISHER = { '@type': 'Organization', name: SITE_NAME, url: ORIGIN }
+
+const buildAppsJsonLd = (isEnglish) =>
+  JSON.stringify([
+    {
+      name: SITE_NAME,
+      applicationCategory: 'LifestyleApplication',
+      url: `${ORIGIN}${isEnglish ? '/download/en' : '/download'}`,
+      appStore: 'https://apps.apple.com/app/id6762049050',
+      googlePlay: 'https://play.google.com/store/apps/details?id=com.chriskevin.buddhachat',
+    },
+    {
+      name: isEnglish ? 'Mind at Rest: Zen Meditation' : '息心冥想',
+      applicationCategory: 'HealthApplication',
+      appStore: 'https://apps.apple.com/app/id6843915535',
+      googlePlay: 'https://play.google.com/store/apps/details?id=online.buddhachat.xixin',
+    },
+    {
+      name: isEnglish ? 'Pocket Sutras: Buddhist Texts' : '随身典籍',
+      applicationCategory: 'ReferenceApplication',
+      appStore: 'https://apps.apple.com/app/id6843914861',
+      googlePlay: 'https://play.google.com/store/apps/details?id=online.buddhachat.classics',
+    },
+  ].map(({ appStore, googlePlay, url = appStore, ...app }) => ({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    ...app,
+    url,
+    operatingSystem: 'iOS, Android',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    installUrl: [appStore, googlePlay],
+    publisher: PUBLISHER,
+  }))).replace(/</g, '\\u003c')
 
 const isDownloadPage = (url) =>
   url.searchParams.get('page') === 'download' ||
@@ -50,6 +90,12 @@ const isLampInvitePage = (url) => {
   const sourcePath = rewrittenPath ? `/${rewrittenPath.replace(/^\/+/, '')}` : url.pathname
   return sourcePath === '/lamp' || sourcePath.startsWith('/lamp/')
 }
+
+const isHomePage = (url) =>
+  url.pathname === '/api/page-entry' ? url.searchParams.get('page') === 'home' : url.pathname === '/'
+
+const isAppFaqGuidePage = (url) =>
+  /^\/?guide\/app-faq\/?$/.test(url.searchParams.get('path')?.trim() || url.pathname)
 
 const isYuanhuiGuidePage = (url) =>
   url.searchParams.get('page') === 'guide-yuanhui' ||
@@ -154,6 +200,7 @@ export function getPageMeta(url) {
       imageUrl: absoluteUrl('/share/download-card-v1.jpg'),
       type: 'website',
       locale: 'en_US',
+      appsJsonLd: buildAppsJsonLd(true),
       hreflangLinks: [
         { hreflang: 'zh-Hans', href: `${ORIGIN}/download` },
         { hreflang: 'en', href: `${ORIGIN}/download/en` },
@@ -172,6 +219,8 @@ export function getPageMeta(url) {
       canonicalUrl: `${ORIGIN}/download`,
       imageUrl: absoluteUrl('/share/download-card-v1.jpg'),
       type: 'website',
+      htmlLang: 'zh-Hans',
+      appsJsonLd: buildAppsJsonLd(false),
       hreflangLinks: [
         { hreflang: 'zh-Hans', href: `${ORIGIN}/download` },
         { hreflang: 'en', href: `${ORIGIN}/download/en` },
@@ -213,18 +262,34 @@ export function getPageMeta(url) {
       canonicalUrl: `${ORIGIN}/guide/yuanhui`,
       imageUrl: absoluteUrl('/share/download-card-v1.jpg'),
       type: 'article',
+      htmlLang: 'zh-Hans',
       ssrBodyHtml:
         '<main id="official-ssr-content" style="max-width:760px;margin:24px auto;padding:0 16px;line-height:1.8"><article><h1>BuddhaChat 手机端使用指南：从扫码下载到源慧法师专区</h1><p>本指南介绍如何通过官方渠道下载安装 BuddhaChat App、完成首次引导与日常修行，并直达源慧法师开示视频与问答文章专区。</p><p><a href="/download">前往官方下载页</a> · <a href="https://yuanhui.buddhachat.online/">进入源慧法师主页</a></p></article></main>',
     }
   }
 
-  return {
+  const siteMeta = {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     canonicalUrl: canonicalPathFromUrl(url),
     imageUrl: absoluteUrl('/share/official-card-v1.jpg'),
     type: 'website',
   }
+
+  if (isHomePage(url)) {
+    return {
+      ...siteMeta,
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      shareTitle: DEFAULT_TITLE,
+      shareDescription: DEFAULT_DESCRIPTION,
+      appsJsonLd: buildAppsJsonLd(true),
+    }
+  }
+
+  if (isAppFaqGuidePage(url)) return { ...siteMeta, htmlLang: 'zh-Hans' }
+
+  return siteMeta
 }
 
 const stripExistingMeta = (head) =>
@@ -238,6 +303,8 @@ const stripExistingMeta = (head) =>
 export function injectPageMeta(html, meta) {
   const title = escapeHtml(meta.title)
   const description = escapeHtml(meta.description)
+  const shareTitle = escapeHtml(meta.shareTitle ?? meta.title)
+  const shareDescription = escapeHtml(meta.shareDescription ?? meta.description)
   const canonicalUrl = escapeHtml(meta.canonicalUrl)
   const imageUrl = escapeHtml(meta.imageUrl)
   const hreflangTags = Array.isArray(meta.hreflangLinks)
@@ -251,6 +318,9 @@ export function injectPageMeta(html, meta) {
   const jsonLdTag = meta.jsonLd
     ? `\n    <script type="application/ld+json">${meta.jsonLd}</script>`
     : ''
+  const appsJsonLdTag = meta.appsJsonLd
+    ? `\n    <script type="application/ld+json">${meta.appsJsonLd}</script>`
+    : ''
   const ssrStyleTag = meta.ssrBodyHtml
     ? '\n    <style>#root:not(:empty)+#official-ssr-content{display:none}</style>'
     : ''
@@ -258,8 +328,8 @@ export function injectPageMeta(html, meta) {
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${canonicalUrl}" />${hreflangTags}
-    <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${description}" />
+    <meta property="og:title" content="${shareTitle}" />
+    <meta property="og:description" content="${shareDescription}" />
     <meta property="og:type" content="${escapeHtml(meta.type)}" />
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:site_name" content="${SITE_NAME}" />
@@ -270,12 +340,12 @@ export function injectPageMeta(html, meta) {
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${title}" />
+    <meta property="og:image:alt" content="${shareTitle}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${title}" />
-    <meta name="twitter:description" content="${description}" />
+    <meta name="twitter:title" content="${shareTitle}" />
+    <meta name="twitter:description" content="${shareDescription}" />
     <meta name="twitter:image" content="${imageUrl}" />
-    <meta name="twitter:image:alt" content="${title}" />${jsonLdTag}${ssrStyleTag}`
+    <meta name="twitter:image:alt" content="${shareTitle}" />${jsonLdTag}${appsJsonLdTag}${ssrStyleTag}`
 
   let rendered = html.replace(/<head>([\s\S]*?)<\/head>/i, (_match, head) => {
     const cleanHead = meta.jsonLd
@@ -286,6 +356,9 @@ export function injectPageMeta(html, meta) {
       : stripExistingMeta(head)
     return `<head>${tags}${cleanHead}</head>`
   })
+  if (meta.htmlLang) {
+    rendered = rendered.replace(/(<html\b[^>]*\blang=")[^"]*"/i, `$1${meta.htmlLang}"`)
+  }
   if (meta.ssrBodyHtml) {
     rendered = rendered.replace(
       /<div\s+id="root"><\/div>/i,
