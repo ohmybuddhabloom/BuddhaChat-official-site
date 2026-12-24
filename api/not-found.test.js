@@ -30,7 +30,6 @@ describe('missing pages answer 404', () => {
     '/nope/deeper',
     '/en',
     '/zh-hant',
-    '/Download',
     '/download/nope',
     '/guide',
     '/guides',
@@ -125,5 +124,49 @@ describe('addresses that only redirect survive a trailing slash', () => {
       expect(page.status, pathname).toBe(404)
       expect(page.headers.location).toBeUndefined()
     }
+  })
+})
+
+describe('a known address in the wrong case moves to its real one', () => {
+  it.each([
+    ['/Download', '/download'],
+    ['/DOWNLOAD/EN/', '/download/en'],
+    ['/Me', '/me'],
+    ['/Guide/App-FAQ', '/guide/app-faq'],
+    ['/Privacy', '/privacy'],
+    ['/Master/YuanHui', '/master/yuanhui'],
+    ['/Downloads/Android/Latest.APK', '/downloads/android/latest.apk'],
+    ['/Masters', '/masters'],
+    ['/_masters/p/Yin-Shun/index.html', '/masters/p/yin-shun'],
+    ['/Dharma/EN/XinJing', '/dharma/en/xinjing'],
+    ['/dharma/XinJing/index.html', '/dharma/xinjing'],
+    ['/Apps/Pocket-Sutras', '/apps/pocket-sutras'],
+    ['/Guides/en/Heart-Sutra-Plain-Guide', '/guides/en/heart-sutra-plain-guide'],
+    // Codes, ids and everything another site owns keep their case.
+    ['/Join/AbCd12', '/join/AbCd12'],
+    ['/LAMP/ABCD2345', '/lamp/ABCD2345'],
+    ['/S/Video/UwWNDUfyxL9', '/s/video/UwWNDUfyxL9'],
+    ['/s/Video/UwWNDUfyxL9', '/s/video/UwWNDUfyxL9'],
+    ['/Videos/video/K80t_0eozaK', '/videos/video/K80t_0eozaK'],
+    ['/Sutra', '/sutra'],
+    ['/Video/K80t', '/video/K80t'],
+    ['/Join/佛 1', '/join/%E4%BD%9B%201'],
+  ])('%s', async (from, to) => {
+    const page = await viaCatchAll(from, '&ch=A%26b')
+    expect(page.status).toBe(308)
+    expect(page.headers.location).toBe(`${to}?ch=A%26b`)
+  })
+
+  it('never answers a redirect to the address it was asked for', async () => {
+    const seen = ['/Download', '/Join/AbC', '/LAMP/X', '/S/Video/UwWNDUfyxL9', '/Dharma/Nope', '/Masters/P/Nope', '/Apps/Nope', '/Me/']
+    for (const first of seen) {
+      const next = (await viaCatchAll(first)).headers.location
+      expect(next, first).not.toBe(first)
+      expect((await viaCatchAll(next)).headers.location, `${first} -> ${next}`).toBeUndefined()
+    }
+  })
+
+  it.each(['/Nope', '/EN', '/Guides', '/Me/Settings', '/S/Nope/1', '/Joined/X'])('%s is still missing', async (pathname) => {
+    expect((await viaCatchAll(pathname)).status).toBe(404)
   })
 })
