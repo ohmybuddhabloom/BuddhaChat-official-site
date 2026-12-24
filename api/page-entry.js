@@ -473,6 +473,16 @@ export default async function handler(req, res) {
   )
 
   res.setHeader('content-type', 'text/html; charset=utf-8')
+  const route = resolveSiteRoute(url)
+  if (route.redirect) {
+    // Only the raw query is passed on: re-encoding it could change a campaign or return value.
+    const query = url.search.slice(1).split('&').filter((pair) => pair && !pair.startsWith('path=')).join('&')
+    res.statusCode = 308
+    res.setHeader('location', `${route.redirect}${query ? `?${query}` : ''}`)
+    res.setHeader('cache-control', 'public, s-maxage=300')
+    res.end()
+    return
+  }
   const share = await getSharePage(
     url,
     getPublicOrigin(req) === PUBLIC_ORIGINS.staging ? 'staging' : 'production',
@@ -495,16 +505,6 @@ export default async function handler(req, res) {
     return
   }
 
-  const route = resolveSiteRoute(url)
-  if (route.redirect) {
-    // Only the raw query is passed on: re-encoding it could change a campaign or return value.
-    const query = url.search.slice(1).split('&').filter((pair) => pair && !pair.startsWith('path=')).join('&')
-    res.statusCode = 308
-    res.setHeader('location', `${route.redirect}${query ? `?${query}` : ''}`)
-    res.setHeader('cache-control', 'public, s-maxage=300')
-    res.end()
-    return
-  }
   if (!route.found) {
     res.statusCode = 404
     res.setHeader('cache-control', 'public, s-maxage=60')
