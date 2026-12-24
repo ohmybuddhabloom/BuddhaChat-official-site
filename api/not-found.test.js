@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('node:fs/promises', () => ({
-  readFile: async () => '<!doctype html><html><head><title>Old</title></head><body><div id="root"></div></body></html>',
-}))
+// The built entry page does not exist while tests run.
+vi.mock('node:fs/promises', async (importOriginal) => {
+  const readFile = async () => '<!doctype html><html><head><title>Old</title></head><body><div id="root"></div></body></html>'
+  const actual = await importOriginal()
+  return { ...actual, readFile, default: { ...actual.default, readFile } }
+})
 
 const { default: handler } = await import('./page-entry.js')
 
