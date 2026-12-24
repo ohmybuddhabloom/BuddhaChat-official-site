@@ -3,6 +3,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { SACRED_STORIES_BY_SLUG } from '../src/content/sacredStories.js'
 import { readSharePath, readShareParams, SHARE_HOST_HEADER, shareEnvironmentFor, shareLinks } from '../src/lib/sharePage.js'
+import { resolveSiteRoute } from '../src/lib/siteRoutes.js'
 import { getPublicOrigin, PUBLIC_ORIGINS } from './_lib/public-origin.js'
 import { loadShareContent, shareCardUrl, sharePosterUrl } from './_lib/shareContent.js'
 
@@ -381,6 +382,16 @@ export function injectShareData(html, data) {
   return html.replace(/<\/head>/i, () => `<script>window.__BC_SHARE__=${json}</script></head>`)
 }
 
+const NOT_FOUND_META = {
+  title: '找不到页面｜BuddhaChat',
+  description: '这个网址不存在，或者页面已经移走了。',
+  canonicalUrl: `${ORIGIN}/`,
+  imageUrl: absoluteUrl('/share/official-card-v1.jpg'),
+  type: 'website',
+  ssrBodyHtml:
+    '<main id="official-ssr-content" style="max-width:680px;margin:0 auto;padding:72px 20px;line-height:1.8"><h1>找不到页面</h1><p>这个网址不存在，或者页面已经移走了。</p><p lang="en">Page not found. This address does not exist, or the page has moved.</p><p><a href="/">回到首页 · Home</a></p></main>',
+}
+
 export default async function handler(req, res) {
   const url = new URL(req.url, ORIGIN)
   const indexHtml = await readFile(
@@ -408,6 +419,23 @@ export default async function handler(req, res) {
     res.statusCode = share.status
     res.setHeader('cache-control', share.cache)
     res.end(injectShareData(injectPageMeta(indexHtml, share.meta), share.data))
+    return
+  }
+
+  const route = resolveSiteRoute(url)
+  if (route.redirect) {
+    // Only the raw query is passed on: re-encoding it could change a campaign or return value.
+    const query = url.search.slice(1).split('&').filter((pair) => pair && !pair.startsWith('path=')).join('&')
+    res.statusCode = 308
+    res.setHeader('location', `${route.redirect}${query ? `?${query}` : ''}`)
+    res.setHeader('cache-control', 'public, s-maxage=300')
+    res.end()
+    return
+  }
+  if (!route.found) {
+    res.statusCode = 404
+    res.setHeader('cache-control', 'public, s-maxage=60')
+    res.end(injectPageMeta(indexHtml, NOT_FOUND_META))
     return
   }
 
