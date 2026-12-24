@@ -147,4 +147,27 @@ describe('App routing', () => {
 
     expect(await screen.findByTestId('app-onboarding-welcome-page')).toBeInTheDocument()
   })
+
+  it.each(['/nope', '/en', '/Download', '/download/nope', '/dharma/nope', '/nope?story=missing-story'])('shows the not-found page for %s', async (url) => {
+    window.history.pushState({}, '', url)
+
+    render(<App />)
+
+    expect(await screen.findByTestId('not-found-page')).toBeInTheDocument()
+    expect(screen.queryByTestId('landing-page')).toBeNull()
+  })
+
+  it.each([
+    '/', '/index.html', '/me', '/login', '/auth/login', '/zentube', '/download', '/download/en',
+    '/download/yuanhui', '/guide/yuanhui', '/guide/app-faq', '/app/onboarding/v1', '/join',
+    '/join/ABCD12', '/lamp', '/lamp/ABCD2345', '/s/video/x',
+  ])('never shows the not-found page for %s', async (url) => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('blocked')))
+    window.history.pushState({}, '', url)
+
+    const { container } = render(<App />)
+
+    await vi.waitFor(() => expect(container.querySelector('main, [data-testid]')).not.toBeNull())
+    expect(screen.queryByTestId('not-found-page')).toBeNull()
+  })
 })
