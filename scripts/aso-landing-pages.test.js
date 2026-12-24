@@ -3,7 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 import { describe, expect, test } from 'vitest';
-import { buildAsoLandingPages } from './build-aso-landing-pages.mjs';
+import { ASO_PAGES } from './aso-landing-data.mjs';
+import { buildAsoLandingPages, renderAsoPage } from './build-aso-landing-pages.mjs';
 import { STORE_LINKS, resolveDharmaHubAsoProfile } from './aso-store-config.mjs';
 
 describe('ASO pSEO landing pages and Dharma hub CPP routing', () => {
@@ -16,6 +17,9 @@ describe('ASO pSEO landing pages and Dharma hub CPP routing', () => {
 
       const sitemapXml = await readFile(result.sitemapPath, 'utf8');
       expect(sitemapXml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+
+      const officialSitemap = await readFile(path.join(process.cwd(), 'public/sitemap-official.xml'), 'utf8');
+      const llmsTxt = await readFile(path.join(process.cwd(), 'public/llms.txt'), 'utf8');
 
       const expectedPaths = [
         '/apps/',
@@ -41,6 +45,8 @@ describe('ASO pSEO landing pages and Dharma hub CPP routing', () => {
       for (const routePath of expectedPaths) {
         const canonical = `https://www.buddhachat.online${routePath}`;
         expect(sitemapXml).toContain(`<loc>${canonical}</loc>`);
+        expect(officialSitemap).toContain(`<loc>${canonical}</loc>`);
+        expect(llmsTxt).toContain(`(${canonical})`);
 
         const filePath = path.join(tmpRoot, 'dist', routePath.replace(/^\/|\/$/g, ''), 'index.html');
         const html = await readFile(filePath, 'utf8');
@@ -144,6 +150,21 @@ describe('ASO pSEO landing pages and Dharma hub CPP routing', () => {
       const profile = resolveDharmaHubAsoProfile(hub.slug);
       expect(profile.cppUrl).toMatch(/^https:\/\/apps\.apple\.com\/app\/id6762049050\?ppid=/);
       expect(profile.googlePlayUrl).toBe(STORE_LINKS.buddhachat.googlePlay);
+    }
+  });
+
+  test('keeps app and guide claims within what the store pages and scriptures support', async () => {
+    const cards = await readFile(path.join(process.cwd(), 'scripts/build-dharma-hubs.mjs'), 'utf8');
+    const pages = ASO_PAGES.flatMap((page) => ['zh', 'zhTw', 'en'].map((lang) => renderAsoPage(page, lang)));
+    for (const text of [...pages, cards]) {
+      expect(text).not.toMatch(/审核中|審核中|in review|under (apple|app store) review/i);
+      expect(text).not.toMatch(/副交感|parasympathetic|cortisol|疗愈|療癒/i);
+      expect(text).not.toMatch(/1,?800\+/);
+    }
+    const byId = Object.fromEntries(ASO_PAGES.map((page) => [page.id, page]));
+    expect(renderAsoPage(byId['pocket-sutras'], 'en')).toContain('The texts themselves are in Chinese');
+    for (const lang of ['zh', 'zhTw', 'en']) {
+      expect(renderAsoPage(byId['mind-at-rest'], lang)).toContain('1,300');
     }
   });
 
