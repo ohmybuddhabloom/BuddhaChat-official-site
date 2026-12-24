@@ -5,6 +5,12 @@
 ## Core Web Properties
 - [Official Website](https://www.buddhachat.online/): Brand overview, App downloads (iOS & Android), and Buddhist cultural chronicles.
 - [Download App (中文)](https://www.buddhachat.online/download) | [Download App (English)](https://www.buddhachat.online/download/en)
+- [BuddhaChat App Family (简体中文)](https://www.buddhachat.online/apps/) | [繁體中文](https://www.buddhachat.online/apps/zh-hant/) | [English](https://www.buddhachat.online/apps/en/): Compare the three official apps: BuddhaChat, Mind at Rest and Pocket Sutras.
+- [Mind at Rest / 息心冥想 (简体中文)](https://www.buddhachat.online/apps/mind-at-rest/) | [繁體中文](https://www.buddhachat.online/apps/zh-hant/mind-at-rest/) | [English](https://www.buddhachat.online/apps/en/mind-at-rest/): Free meditation and relaxation music app with 1,300+ tracks; no ads, no in-app purchases. [App Store](https://apps.apple.com/app/id6843915535) | [Google Play](https://play.google.com/store/apps/details?id=online.buddhachat.xixin)
+- [Pocket Sutras / 随身典籍 (简体中文)](https://www.buddhachat.online/apps/pocket-sutras/) | [繁體中文](https://www.buddhachat.online/apps/zh-hant/pocket-sutras/) | [English](https://www.buddhachat.online/apps/en/pocket-sutras/): Free reader for 4,000+ Buddhist texts in Chinese (interface in English and Chinese), with 2 free AI explanations a day and AI-synthesized read-aloud; no ads, no in-app purchases. [App Store](https://apps.apple.com/app/id6843914861) | [Google Play](https://play.google.com/store/apps/details?id=online.buddhachat.classics)
+- [Heart Sutra Plain-Language Guide (简体中文)](https://www.buddhachat.online/guides/heart-sutra-plain-guide/) | [繁體中文](https://www.buddhachat.online/guides/zh-hant/heart-sutra-plain-guide/) | [English](https://www.buddhachat.online/guides/en/heart-sutra-plain-guide/): Seven passages explained, and how to chant it.
+- [Diamond Sutra: Four Famous Passages (简体中文)](https://www.buddhachat.online/guides/diamond-sutra-plain-guide/) | [繁體中文](https://www.buddhachat.online/guides/zh-hant/diamond-sutra-plain-guide/) | [English](https://www.buddhachat.online/guides/en/diamond-sutra-plain-guide/): Original text, plain meaning and everyday use.
+- [5-Minute Buddhist Calm Practice (简体中文)](https://www.buddhachat.online/guides/buddhist-calm-for-anxiety-sleep/) | [繁體中文](https://www.buddhachat.online/guides/zh-hant/buddhist-calm-for-anxiety-sleep/) | [English](https://www.buddhachat.online/guides/en/buddhist-calm-for-anxiety-sleep/): An everyday breathing and awareness practice; not medical care.
 - [Dharma & Mindfulness Topic Guides (简体中文)](https://www.buddhachat.online/dharma/) | [繁體中文](https://www.buddhachat.online/dharma/zh-hant/) | [English](https://www.buddhachat.online/dharma/en/): 64 structured trilingual hubs connecting scriptures, Q&A articles, Dharma talks, masters, and FAQs.
 - [Master Talk Videos（开示讲堂）](https://www.buddhachat.online/videos/): 1,800+ public Dharma talk videos with Answer-First summaries, FAQs, transcripts, and `VideoObject` + `FAQPage` structured data.
 - [Online Buddhist Scriptures（在线佛典大全）](https://www.buddhachat.online/sutra/): 100+ Chinese Buddhist sutras with opening scripture SSR, vernacular explanations, and audio reading.
@@ -19,6 +25,7 @@
 - [Master Sitemap Index](https://www.buddhachat.online/sitemap.xml)
 - [Official Site Sitemap](https://www.buddhachat.online/sitemap-official.xml)
 - [Trilingual Dharma Topic Hubs Sitemap](https://www.buddhachat.online/sitemap-dharma.xml)
+- [App Family & Guides Sitemap](https://www.buddhachat.online/sitemap-aso.xml)
 - [Masters & Scholars Profiles Sitemap](https://www.buddhachat.online/sitemap-masters.xml)
 - [Videos Sitemap](https://www.buddhachat.online/videos/sitemap.xml)
 - [Sutras Sitemap](https://www.buddhachat.online/sutra/sitemap.xml)

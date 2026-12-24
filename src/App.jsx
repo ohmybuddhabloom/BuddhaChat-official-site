@@ -14,6 +14,7 @@ const YuanhuiUserGuidePage = lazy(() => import('./pages/YuanhuiUserGuidePage.jsx
 const AppFaqGuidePage = lazy(() => import('./pages/AppFaqGuidePage.jsx'))
 const AppOnboardingWelcomePage = lazy(() => import('./pages/AppOnboardingWelcomePage.jsx'))
 const AccountLoginPage = lazy(() => import('./pages/AccountLoginPage.jsx'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 
 const STORY_NAV = {
   logo: 'Buddha Chat',
@@ -152,6 +153,11 @@ function App() {
         <AppOnboardingWelcomePage />
       </Suspense>
     )
+  }
+
+  // The server answers these with 404 (src/lib/siteRoutes.js lists the real pages).
+  if (pathname !== '/' && pathname !== '/index.html') {
+    return <Suspense fallback={null}><NotFoundPage /></Suspense>
   }
 
   const params = new URLSearchParams(window.location.search)
