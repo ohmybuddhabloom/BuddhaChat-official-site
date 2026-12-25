@@ -152,8 +152,23 @@ describe('ASO pSEO landing pages and Dharma hub CPP routing', () => {
       );
       expect(meditationMusicZh).toContain(STORE_LINKS.mindAtRest.appStore);
       expect(meditationMusicZh).toContain(STORE_LINKS.mindAtRest.googlePlay);
+      expect(meditationMusicZh).toContain('三百多首雨声');
       expect(meditationMusicZh).toContain('白噪音');
       expect(meditationMusicZh).toContain('不能做什么');
+
+      const meditationMusicZhTw = await readFile(
+        path.join(tmpRoot, 'dist/guides/zh-hant/meditation-and-sleep-music-apps/index.html'),
+        'utf8',
+      );
+      expect(meditationMusicZhTw).toContain('三百多首雨聲');
+      expect(meditationMusicZhTw).toContain('白噪音');
+
+      const meditationMusicEn = await readFile(
+        path.join(tmpRoot, 'dist/guides/en/meditation-and-sleep-music-apps/index.html'),
+        'utf8',
+      );
+      expect(meditationMusicEn).toMatch(/300\+? rain tracks/i);
+      expect(meditationMusicEn).toMatch(/white noise/i);
     } finally {
       await rm(tmpRoot, { recursive: true, force: true });
     }
@@ -228,16 +243,68 @@ describe('ASO pSEO landing pages and Dharma hub CPP routing', () => {
     const byId = Object.fromEntries(ASO_PAGES.map((page) => [page.id, page]));
     expect(renderAsoPage(byId['pocket-sutras'], 'en')).toContain('The texts themselves are in Chinese');
     for (const lang of ['zh', 'zhTw', 'en']) {
-      expect(renderAsoPage(byId['mind-at-rest'], lang)).toContain('1,300');
+      const mindHtml = renderAsoPage(byId['mind-at-rest'], lang);
+      expect(mindHtml).toContain('1,300');
+      const medHtml = renderAsoPage(byId['meditation-and-sleep-music-apps'], lang);
+      if (lang === 'zh') {
+        expect(mindHtml).toContain('雨声');
+        expect(mindHtml).toContain('白噪音');
+        expect(medHtml).toContain('雨声');
+        expect(medHtml).toContain('白噪音');
+        expect(medHtml).not.toMatch(/选择专门的白噪音工具|另选专门的白噪音工具/);
+      } else if (lang === 'zhTw') {
+        expect(mindHtml).toContain('雨聲');
+        expect(mindHtml).toContain('白噪音');
+        expect(medHtml).toContain('雨聲');
+        expect(medHtml).toContain('白噪音');
+        expect(medHtml).not.toMatch(/選擇專門的白噪音工具|另選專門的白噪音工具/);
+      } else {
+        expect(mindHtml).toMatch(/rain tracks/i);
+        expect(mindHtml).toMatch(/white noise/i);
+        expect(medHtml).toMatch(/rain tracks/i);
+        expect(medHtml).toMatch(/white noise/i);
+        expect(medHtml).not.toMatch(/dedicated white-noise/i);
+      }
     }
-    for (const id of [
+
+    const fourNewGuideIds = [
       'buddhist-scripture-reading-apps',
       'ksitigarbha-sutra-reading-guide',
       'beginner-buddhism-and-ai-dharma-apps',
       'meditation-and-sleep-music-apps',
-    ]) {
+    ];
+    for (const id of fourNewGuideIds) {
       expect(renderAsoPage(byId[id], 'en')).not.toContain('Direct Answer：');
       expect(renderAsoPage(byId[id], 'en')).toContain('Direct Answer: ');
+      for (const lang of ['zh', 'zhTw', 'en']) {
+        const copy = byId[id].copy[lang];
+        expect(copy.capabilities.cannotItems.length, `${id}.${lang} cannotItems`).toBeLessThanOrEqual(3);
+        if (lang === 'en') {
+          const wordCount = copy.answerFirst.trim().split(/\s+/).filter(Boolean).length;
+          expect(wordCount, `${id}.en answerFirst words`).toBeLessThanOrEqual(70);
+        } else {
+          expect([...copy.answerFirst].length, `${id}.${lang} answerFirst chars`).toBeLessThanOrEqual(120);
+        }
+      }
+    }
+
+    const auditedMetaIds = [
+      ...fourNewGuideIds,
+      'mind-at-rest',
+      'heart-sutra-plain-guide',
+      'diamond-sutra-plain-guide',
+    ];
+    for (const id of auditedMetaIds) {
+      for (const lang of ['zh', 'zhTw', 'en']) {
+        const copy = byId[id].copy[lang];
+        if (lang === 'en') {
+          expect([...copy.title].length, `${id}.en title`).toBeLessThanOrEqual(60);
+          expect([...copy.metaDesc].length, `${id}.en metaDesc`).toBeLessThanOrEqual(155);
+        } else {
+          expect([...copy.title].length, `${id}.${lang} title`).toBeLessThanOrEqual(30);
+          expect([...copy.metaDesc].length, `${id}.${lang} metaDesc`).toBeLessThanOrEqual(80);
+        }
+      }
     }
   });
 
