@@ -2467,7 +2467,7 @@ export const ASO_PAGES = [
           },
           {
             q: '睡前听助眠音乐会播一整夜吗？支持锁屏播放吗？',
-            a: '不会整夜不停。息心冥想支持后台与锁屏播放，可设 15、30、60 分钟或本曲结束后自动暂停，BuddhaChat 的音乐同样支持 15、30 或 60 分钟睡眠定时，到点自动停止。',
+            a: '设了睡眠定时就不会播一整夜。息心冥想支持后台与锁屏播放，可设 15、30、60 分钟或本曲结束后自动暂停，BuddhaChat 的音乐同样支持 15、30 或 60 分钟睡眠定时，到点自动停止。',
           },
         ],
       },
@@ -2548,7 +2548,7 @@ export const ASO_PAGES = [
           },
           {
             q: '睡前聽助眠音樂會播一整夜嗎？支援鎖定畫面播放嗎？',
-            a: '不會整夜不停。息心冥想支援背景與鎖定畫面播放，可設 15、30、60 分鐘或本曲結束後自動暫停，BuddhaChat 的音樂同樣支援 15、30 或 60 分鐘睡眠定時，到點自動停止。',
+            a: '設了睡眠定時就不會播一整夜。息心冥想支援背景與鎖定畫面播放，可設 15、30、60 分鐘或本曲結束後自動暫停，BuddhaChat 的音樂同樣支援 15、30 或 60 分鐘睡眠定時，到點自動停止。',
           },
         ],
       },
@@ -2629,7 +2629,7 @@ export const ASO_PAGES = [
           },
           {
             q: 'Will bedtime audio keep playing all night, and does it work with the screen locked?',
-            a: 'No—it stops automatically on schedule. Mind at Rest supports background and lock-screen playback with 15-, 30-, 60-minute or end-of-track sleep timers, and BuddhaChat’s music also supports 15-, 30- and 60-minute sleep timers.',
+            a: 'Not if you set the sleep timer. Mind at Rest supports background and lock-screen playback with 15-, 30-, 60-minute or end-of-track sleep timers, and BuddhaChat’s music also supports 15-, 30- and 60-minute sleep timers.',
           },
         ],
       },
