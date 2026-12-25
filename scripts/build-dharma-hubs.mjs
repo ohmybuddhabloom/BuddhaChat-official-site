@@ -196,6 +196,10 @@ const ASO_CARD_COPY = {
     guides: {
       'heart-sutra-plain-guide': '阅读《心经》分段白话与念诵指南 →',
       'diamond-sutra-plain-guide': '阅读《金刚经》四处名句白话解读 →',
+      'ksitigarbha-sutra-reading-guide': '阅读《地藏经》读诵入门指南 →',
+      'buddhist-scripture-reading-apps': '读佛经与听经 App 怎么选 →',
+      'beginner-buddhism-and-ai-dharma-apps': '初学佛、念佛与 AI 问佛 App 指南 →',
+      'meditation-and-sleep-music-apps': '禅修、无广告冥想与助眠音乐 App 指南 →',
       'buddhist-calm-for-anxiety-sleep': '查看 5 分钟佛法静心练习 →',
     },
   },
@@ -242,6 +246,10 @@ const ASO_CARD_COPY = {
     guides: {
       'heart-sutra-plain-guide': '閱讀《心經》分段白話與念誦指南 →',
       'diamond-sutra-plain-guide': '閱讀《金剛經》四處名句白話解讀 →',
+      'ksitigarbha-sutra-reading-guide': '閱讀《地藏經》讀誦入門指南 →',
+      'buddhist-scripture-reading-apps': '讀佛經與聽經 App 怎麼選 →',
+      'beginner-buddhism-and-ai-dharma-apps': '初學佛、念佛與 AI 問佛 App 指南 →',
+      'meditation-and-sleep-music-apps': '禪修、無廣告冥想與助眠音樂 App 指南 →',
       'buddhist-calm-for-anxiety-sleep': '查看 5 分鐘佛法靜心練習 →',
     },
   },
@@ -288,6 +296,10 @@ const ASO_CARD_COPY = {
     guides: {
       'heart-sutra-plain-guide': 'Read the Heart Sutra Plain-Language Guide →',
       'diamond-sutra-plain-guide': 'Read Four Famous Passages of the Diamond Sutra →',
+      'ksitigarbha-sutra-reading-guide': 'Read the Ksitigarbha Sutra Recitation Guide →',
+      'buddhist-scripture-reading-apps': 'How to Choose a Buddhist Scripture Reading App →',
+      'beginner-buddhism-and-ai-dharma-apps': 'Apps for Beginners, Daily Practice & AI Dharma Q&A →',
+      'meditation-and-sleep-music-apps': 'Ad-Free Meditation, Sitting & Sleep Music Apps →',
       'buddhist-calm-for-anxiety-sleep': 'Try the 5-Minute Buddhist Calm Practice →',
     },
   },

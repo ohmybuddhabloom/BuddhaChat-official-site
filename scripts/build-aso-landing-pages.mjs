@@ -137,6 +137,13 @@ th{background:var(--soft);font-weight:600;white-space:nowrap}
 .feature-item p{margin:0;font-size:14px;color:#413c35}
 .kp-list{padding-left:20px;margin:8px 0 0}
 .kp-list li{margin-bottom:8px}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cap-box{background:#faf7f1;border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.cap-box.limit{background:#fcf9f4;border-color:#e2d5c1}
+.cap-box h3{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.cap-box.limit h3{color:var(--accent-dark)}
+.cap-box ul{padding-left:18px;margin:0;font-size:14px;color:#413c35}
+.cap-box li{margin-bottom:6px}
 .sticky-cta{position:sticky;top:12px;z-index:10;background:linear-gradient(135deg,#faf4e9 0%,#f1e5d2 100%);border:1px solid #d8c2a2;border-radius:14px;padding:16px 20px;margin-bottom:18px;box-shadow:0 6px 20px rgba(64,43,18,.07)}
 .sticky-cta h2{margin:0 0 4px;font-size:17px}
 .sticky-cta p{margin:0 0 10px;font-size:13.5px;color:#4a433b}
@@ -510,8 +517,8 @@ ${renderHead({
       description: copy.metaDesc,
       inLanguage: langMeta.htmlLang,
       mainEntityOfPage: canonicalUrl,
-      datePublished: TODAY,
-      dateModified: TODAY,
+      datePublished: page.datePublished || TODAY,
+      dateModified: page.dateModified || TODAY,
       author: { '@type': 'Organization', name: 'BuddhaChat', url: ORIGIN },
       publisher: { '@type': 'Organization', name: 'BuddhaChat', url: ORIGIN },
       image: `${ORIGIN}/share/official-card-v1.jpg`,
@@ -538,23 +545,61 @@ ${renderHead({
       <a class="companion-link" href="${escapeHtml(companionHref)}">${escapeHtml(copy.companionLabel)}</a>
     </aside>`;
 
-  const versesHtml = `<div class="verse-list">${copy.verses
-    .map(
-      (v) => `<div class="verse-item">
+  const chooseHtml = copy.chooseCriteria?.length
+    ? `<section class="card">
+      <h2>${escapeHtml(copy.chooseHeading)}</h2>
+      <div class="feature-grid">${copy.chooseCriteria
+        .map((c) => `<div class="feature-item"><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.desc)}</p></div>`)
+        .join('')}</div>
+    </section>`
+    : '';
+
+  const capabilitiesHtml = copy.capabilities
+    ? `<section class="card">
+      <h2>${escapeHtml(copy.capabilities.heading)}</h2>
+      <div class="cap-grid">
+        <div class="cap-box">
+          <h3>${escapeHtml(copy.capabilities.canTitle)}</h3>
+          <ul>${copy.capabilities.canItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        </div>
+        <div class="cap-box limit">
+          <h3>${escapeHtml(copy.capabilities.cannotTitle)}</h3>
+          <ul>${copy.capabilities.cannotItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        </div>
+      </div>
+      ${copy.capabilities.note ? `<p class="note">${escapeHtml(copy.capabilities.note)}</p>` : ''}
+    </section>`
+    : '';
+
+  const versesSectionHtml = copy.verses?.length
+    ? `<section class="card">
+      <h2>${escapeHtml(copy.sectionsHeading)}</h2>
+      <div class="verse-list">${copy.verses
+        .map(
+          (v) => `<div class="verse-item">
         <div class="verse-orig">${escapeHtml(v.original)}</div>
         <p class="verse-plain">${escapeHtml(v.plain)}</p>
-        <p class="verse-practice">${escapeHtml(v.practice)}</p>
+        ${v.practice ? `<p class="verse-practice">${escapeHtml(v.practice)}</p>` : ''}
       </div>`,
-    )
-    .join('')}</div>`;
+        )
+        .join('')}</div>
+    </section>`
+    : '';
 
-  const tipsHtml = `<div class="feature-grid">${copy.chantTips
-    .map((t) => `<div class="feature-item"><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.desc)}</p></div>`)
-    .join('')}</div>`;
+  const tipsSectionHtml = copy.chantTips?.length
+    ? `<section class="card">
+      <h2>${escapeHtml(copy.chantHeading)}</h2>
+      <div class="feature-grid">${copy.chantTips
+        .map((t) => `<div class="feature-item"><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.desc)}</p></div>`)
+        .join('')}</div>
+    </section>`
+    : '';
 
   const relatedHtml = `<ul class="link-grid">${copy.relatedLinks
     .map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.title)}</a><span class="meta">${escapeHtml(l.meta)}</span></li>`)
     .join('')}</ul>`;
+
+  const answerSep = langKey === 'en' ? ': ' : '：';
 
   return `<!doctype html>
 <html lang="${langMeta.htmlLang}">
@@ -575,17 +620,13 @@ ${renderHead({
     <article class="hero">
       <span class="eyebrow">${escapeHtml(copy.eyebrow)}</span>
       <h1>${escapeHtml(copy.h1)}</h1>
-      <div class="answer-box"><strong>${escapeHtml(langMeta.answerLabel)}：</strong>${escapeHtml(copy.answerFirst)}</div>
+      <div class="answer-box"><strong>${escapeHtml(langMeta.answerLabel)}${answerSep}</strong>${escapeHtml(copy.answerFirst)}</div>
     </article>
     ${stickyCtaHtml}
-    <section class="card">
-      <h2>${escapeHtml(copy.sectionsHeading)}</h2>
-      ${versesHtml}
-    </section>
-    <section class="card">
-      <h2>${escapeHtml(copy.chantHeading)}</h2>
-      ${tipsHtml}
-    </section>
+    ${chooseHtml}
+    ${versesSectionHtml}
+    ${capabilitiesHtml}
+    ${tipsSectionHtml}
     ${renderFaqSection(copy.faqs, langMeta)}
     <section class="card">
       <h2>${escapeHtml(copy.relatedHeading)}</h2>
