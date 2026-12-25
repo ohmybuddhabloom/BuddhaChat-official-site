@@ -1,0 +1,102 @@
+[
+  {
+    "ruleId": "T1_localizedPaths",
+    "file": "scripts/aso-store-config.mjs",
+    "startLine": 87,
+    "endLine": 100,
+    "description": "localizedAppPath / localizedGuidePath / localizedDharmaPath 路径构造规则",
+    "firstLine": "export function localizedAppPath(langKey, slug = '') {",
+    "lastLine": "}",
+    "sha256": "fcf721097dc42749f707479e489784fcabd20b14d0c1e63f37f1be1f275899e8"
+  },
+  {
+    "ruleId": "T1_vercelRewrites",
+    "file": "vercel.json",
+    "startLine": 622,
+    "endLine": 717,
+    "description": "/apps/*、/guides/* 与 /:path*/、/:path* 顺序重写优先级规则",
+    "firstLine": "    {",
+    "lastLine": "    }",
+    "sha256": "3d2697092ac14e30cc48f438a64d0609ba653d7c93d3b2dc53230534f095fb1a"
+  },
+  {
+    "ruleId": "T2_hubSlugPartitions",
+    "file": "scripts/aso-store-config.mjs",
+    "startLine": 28,
+    "endLine": 68,
+    "description": "SCRIPTURE_HUB_SLUGS / PRACTICE_HUB_SLUGS / MASTER_HUB_SLUGS 三集合定义",
+    "firstLine": "export const SCRIPTURE_HUB_SLUGS = new Set([",
+    "lastLine": "]);",
+    "sha256": "aee30dae160b81dbe460f924091bdc1707572cee892473513424cb7313b2ea77"
+  },
+  {
+    "ruleId": "T2_guideByHubSlug",
+    "file": "scripts/aso-store-config.mjs",
+    "startLine": 70,
+    "endLine": 85,
+    "description": "GUIDE_BY_HUB_SLUG 14 条专题到指南映射表",
+    "firstLine": "export const GUIDE_BY_HUB_SLUG = {",
+    "lastLine": "};",
+    "sha256": "cc866da3d640d46153e8bf5b8ad9eab40dbf9a2bb55917cc8091d7a644db1ffc"
+  },
+  {
+    "ruleId": "T2_resolveDharmaHubAsoProfile",
+    "file": "scripts/aso-store-config.mjs",
+    "startLine": 102,
+    "endLine": 138,
+    "description": "resolveDharmaHubAsoProfile 自有属性查表与四分支决策函数",
+    "firstLine": "export function resolveDharmaHubAsoProfile(slug) {",
+    "lastLine": "}",
+    "sha256": "4b26aff9564e470bf2214ad907ec27ac205acb9622a28c52bd9070fae9aa2fb5"
+  },
+  {
+    "ruleId": "T2_asoCardCopyGuides",
+    "file": "scripts/build-dharma-hubs.mjs",
+    "startLine": 201,
+    "endLine": 343,
+    "description": "ASO_CARD_COPY 三语指南文案与 renderAsoConversionCard 渲染守卫",
+    "firstLine": "    guides: {",
+    "lastLine": "}",
+    "sha256": "36847e14232473956b68930e71646a9cc5db624e68e4a5f6118ae5e4b81e7d45"
+  },
+  {
+    "ruleId": "T3_hreflangBlock",
+    "file": "scripts/build-aso-landing-pages.mjs",
+    "startLine": 186,
+    "endLine": 193,
+    "description": "hreflangBlock 四条 alternate 链接构造规则",
+    "firstLine": "function hreflangBlock(zhUrl, zhTwUrl, enUrl) {",
+    "lastLine": "}",
+    "sha256": "9824062accfd54f7d81ef78395b0c7234f69d2db1093eedff82449f815fda0ae"
+  },
+  {
+    "ruleId": "T3_nonEmptyAndFaqGuards",
+    "file": "scripts/build-aso-landing-pages.mjs",
+    "startLine": 31,
+    "endLine": 35,
+    "description": "nonEmpty 与 normalizeFaqs 公共守卫函数",
+    "firstLine": "const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;",
+    "lastLine": "}",
+    "sha256": "0e65718d1df23d3eff6034d044c4146dc28df48dd0bb3c971f98fa6c94b9dc67"
+  },
+  {
+    "ruleId": "T3_renderFaqSection",
+    "file": "scripts/build-aso-landing-pages.mjs",
+    "startLine": 284,
+    "endLine": 291,
+    "description": "renderFaqSection 空 FAQ 隐藏守卫",
+    "firstLine": "function renderFaqSection(faqs, langMeta) {",
+    "lastLine": "}",
+    "sha256": "40ad7253b8aaa88c6cc901bb1083a1be438d185223169b3a122a263dc4cd3a30"
+  },
+  {
+    "ruleId": "T3_optionalSectionGuards",
+    "file": "scripts/build-aso-landing-pages.mjs",
+    "startLine": 521,
+    "endLine": 712,
+    "description": "renderAsoPage 指南页全部可选区块及 FAQ JSON-LD 守卫规则",
+    "firstLine": "  // Guide pages (/guides/*)",
+    "lastLine": "export async function buildAsoLandingPages({ rootDir = DEFAULT_ROOT } = {}) {",
+    "sha256": "7e2294f4a14e6c04948f5324c842ed0901354857df2b3f972b865ed8d31be57c"
+  }
+]

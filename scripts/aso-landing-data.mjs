@@ -15,8 +15,8 @@ export const ASO_PAGES = [
     priority: '0.9',
     copy: {
       zh: {
-        title: 'BuddhaChat App 家族：BuddhaChat、息心冥想与随身典籍 | BuddhaChat',
-        metaDesc: '对比三款官方 App：BuddhaChat（法师开示、读经、每日功课与 AI 问佛）、息心冥想（1,300 余首冥想与放松音乐）、随身典籍（四千余部典籍中文原文）。后两款无广告、无内购。',
+        title: 'App 家族：息心冥想与随身典籍 | BuddhaChat',
+        metaDesc: '对比三款官方 App：BuddhaChat（开示、读经、功课与 AI 问佛）、息心冥想（1,300 余首音乐）与随身典籍（四千余部典籍），后两款免费无广告。',
         h1: 'BuddhaChat App 家族：三款官方应用对比',
         lead: '想一站式听开示、读经、问佛，可以用 BuddhaChat；只想听冥想音乐或只想读典籍，可以用息心冥想或随身典籍。三款 App 都可以先用游客身份使用，登录同一个 BuddhaChat 账号后可在多台设备间同步。',
         eyebrow: '官方应用 · iOS 与 Android',
@@ -123,8 +123,8 @@ export const ASO_PAGES = [
         ],
       },
       zhTw: {
-        title: 'BuddhaChat App 家族：BuddhaChat、息心冥想與隨身典籍 | BuddhaChat',
-        metaDesc: '對比三款官方 App：BuddhaChat（法師開示、讀經、每日功課與 AI 問佛）、息心冥想（1,300 餘首冥想與放鬆音樂）、隨身典籍（四千餘部典籍中文原文）。後兩款無廣告、無內購。',
+        title: 'App 家族：息心冥想與隨身典籍 | BuddhaChat',
+        metaDesc: '對比三款官方 App：BuddhaChat（開示、讀經、功課與 AI 問佛）、息心冥想（1,300 餘首音樂）與隨身典籍（四千餘部典籍），後兩款免費無廣告。',
         h1: 'BuddhaChat App 家族：三款官方應用對比',
         lead: '想一站式聽開示、讀經、問佛，可以用 BuddhaChat；只想聽冥想音樂或只想讀典籍，可以用息心冥想或隨身典籍。三款 App 都可以先用遊客身份使用，登入同一個 BuddhaChat 帳號後可在多台裝置間同步。',
         eyebrow: '官方應用 · iOS 與 Android',
@@ -231,8 +231,8 @@ export const ASO_PAGES = [
         ],
       },
       en: {
-        title: 'BuddhaChat Apps: BuddhaChat, Mind at Rest & Pocket Sutras Compared',
-        metaDesc: 'Compare three official apps: BuddhaChat (Dharma talks, sutras, daily practice and AI reflection), Mind at Rest (1,300+ meditation tracks) and Pocket Sutras (4,000+ Buddhist texts in Chinese). The last two have no ads and no in-app purchases.',
+        title: 'BuddhaChat, Mind at Rest & Pocket Sutras | BuddhaChat',
+        metaDesc: 'Compare BuddhaChat (talks, sutras, practice & AI), Mind at Rest (1,300+ tracks) and Pocket Sutras (4,000+ Chinese texts). The last two are free, no ads.',
         h1: 'The BuddhaChat App Family: Three Official Apps Compared',
         lead: 'Use BuddhaChat for talks, sutras, daily practice and AI reflection in one place. If you only want meditation music, or only want to read the texts, use Mind at Rest or Pocket Sutras. All three work as a guest, and one BuddhaChat account syncs them across devices.',
         eyebrow: 'Official Apps · iOS & Android',
@@ -556,8 +556,8 @@ export const ASO_PAGES = [
     priority: '0.9',
     copy: {
       zh: {
-        title: '随身典籍（Pocket Sutras）— 四千余部典籍原文阅读、AI 白话讲解与朗读 App',
-        metaDesc: '随身典籍收录四千余部传统典籍的中文原文，支持目录、全文搜索与简繁切换；AI 白话讲解每天免费 2 段，AI 合成语音逐段朗读，1–2 倍速。免费，无广告，无 App 内购买。',
+        title: '随身典籍：典籍阅读与朗读 App | BuddhaChat',
+        metaDesc: '随身典籍收录四千余部传统典籍中文原文，支持简繁切换、每天免费 2 段 AI 白话讲解与 AI 合成语音朗读，免费无广告无内购。',
         h1: '随身典籍：四千余部传统典籍，读与听',
         lead: '随身典籍收录四千余部传统典籍的中文原文。读到难懂的地方，可以点开 AI 白话讲解；不方便看屏幕时，可以听 AI 合成语音逐段朗读。',
         eyebrow: '免费 · 无广告 · 无内购',
@@ -614,8 +614,8 @@ export const ASO_PAGES = [
         strictNoReligiousFooter: true,
       },
       zhTw: {
-        title: '隨身典籍（Pocket Sutras）— 四千餘部典籍原文閱讀、AI 白話講解與朗讀 App',
-        metaDesc: '隨身典籍收錄四千餘部傳統典籍的中文原文，支援目錄、全文搜尋與簡繁切換；AI 白話講解每天免費 2 段，AI 合成語音逐段朗讀，1–2 倍速。免費，無廣告，無 App 內購買。',
+        title: '隨身典籍：典籍閱讀與朗讀 App | BuddhaChat',
+        metaDesc: '隨身典籍收錄四千餘部傳統典籍中文原文，支援簡繁切換、每天免費 2 段 AI 白話講解與 AI 合成語音朗讀，免費無廣告無內購。',
         h1: '隨身典籍：四千餘部傳統典籍，讀與聽',
         lead: '隨身典籍收錄四千餘部傳統典籍的中文原文。讀到難懂的地方，可以點開 AI 白話講解；不方便看螢幕時，可以聽 AI 合成語音逐段朗讀。',
         eyebrow: '免費 · 無廣告 · 無內購',
@@ -671,8 +671,8 @@ export const ASO_PAGES = [
         legalSupport: `${STORE_LINKS.pocketSutras.legalBase}/support`,
       },
       en: {
-        title: 'Pocket Sutras: 4,000+ Buddhist Texts in Chinese, Free with No Ads',
-        metaDesc: 'Pocket Sutras has the full Chinese text of 4,000+ Buddhist texts, with 2 free AI plain-language explanations a day and AI-synthesized read-aloud. The interface is in English or Chinese. Free, no ads, no in-app purchases.',
+        title: 'Pocket Sutras: 4,000+ Buddhist Texts | BuddhaChat',
+        metaDesc: 'Read 4,000+ Buddhist texts in Chinese (English/Chinese UI) with 2 free AI notes daily and AI read-aloud. Free, no ads, no in-app purchases.',
         h1: 'Pocket Sutras: Read and Listen to 4,000+ Buddhist Texts in Chinese',
         lead: 'Pocket Sutras gathers the full text of more than 4,000 Buddhist texts in Chinese. The interface is available in English; the texts themselves are in Chinese. Tap a passage for an AI plain-language explanation, or listen to it read aloud.',
         eyebrow: 'Free · No Ads · No In-App Purchases',
@@ -1278,7 +1278,7 @@ export const ASO_PAGES = [
     },
     copy: {
       zh: {
-        title: '5 分钟佛法静心练习：焦虑、想太多或睡不着时可以试试 | BuddhaChat',
+        title: '5 分钟佛法静心练习：焦虑与睡前 | BuddhaChat',
         metaDesc: '一套 5 分钟的静心练习：想一想“两支箭”的比喻、放慢呼吸、给念头贴标签、慈心祝愿。睡前或工作间隙都可以做；它是日常练习，不能替代医疗。',
         h1: '5 分钟佛法静心练习：焦虑或睡不着时可以试试',
         eyebrow: '日常静心练习 · 约 5 分钟',
@@ -1351,7 +1351,7 @@ export const ASO_PAGES = [
         ],
       },
       zhTw: {
-        title: '5 分鐘佛法靜心練習：焦慮、想太多或睡不著時可以試試 | BuddhaChat',
+        title: '5 分鐘佛法靜心練習：焦慮與睡前 | BuddhaChat',
         metaDesc: '一套 5 分鐘的靜心練習：想一想「兩支箭」的比喻、放慢呼吸、給念頭貼標籤、慈心祝願。睡前或工作間隙都可以做；它是日常練習，不能替代醫療。',
         h1: '5 分鐘佛法靜心練習：焦慮或睡不著時可以試試',
         eyebrow: '日常靜心練習 · 約 5 分鐘',
@@ -1424,8 +1424,8 @@ export const ASO_PAGES = [
         ],
       },
       en: {
-        title: '5-Minute Buddhist Calm Practice for Anxious or Sleepless Moments | BuddhaChat',
-        metaDesc: 'A simple 5-minute practice: the simile of the two arrows, slow breathing, labeling thoughts and a loving-kindness wish. For bedtime or a break; an everyday practice, not medical care.',
+        title: '5-Minute Buddhist Calm Practice | BuddhaChat',
+        metaDesc: 'A 5-minute Buddhist calm practice: two arrows, slow breathing, labeling thoughts and a kind wish. For bedtime or a break; not medical care.',
         h1: 'A 5-Minute Buddhist Calm Practice for Anxious or Sleepless Moments',
         eyebrow: 'Everyday Calm Practice · About 5 Minutes',
         answerFirst: 'When you feel anxious or cannot sleep, you can stop arguing with your thoughts for five minutes and return to the breath and body: drop self-blame, slow the breath, notice thoughts, and offer yourself a kind wish. This is an everyday practice. It does not guarantee sleep and does not replace medical care.',

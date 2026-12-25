@@ -12,7 +12,7 @@ import {
 const TODAY = new Date().toISOString().slice(0, 10);
 const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const escapeHtml = (v) =>
+export const escapeHtml = (v) =>
   String(v ?? '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -20,7 +20,19 @@ const escapeHtml = (v) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 
-const escapeJsonLd = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
+export const escapeJsonLd = (obj) =>
+  JSON.stringify(obj)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+
+const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
+
+function normalizeFaqs(faqs) {
+  return Array.isArray(faqs) ? faqs.filter((f) => f && nonEmpty(f.q) && nonEmpty(f.a)) : [];
+}
 
 const LANG_META = {
   zh: {
@@ -270,9 +282,11 @@ function renderTopbar(breadcrumbs, paths, langKey) {
 }
 
 function renderFaqSection(faqs, langMeta) {
+  const validFaqs = normalizeFaqs(faqs);
+  if (validFaqs.length === 0) return '';
   return `<section class="card faq">
       <h2>${escapeHtml(langMeta.faqHeading)}</h2>
-      <dl>${faqs.map((f) => `<dt>${escapeHtml(f.q)}</dt><dd>${escapeHtml(f.a)}</dd>`).join('')}</dl>
+      <dl>${validFaqs.map((f) => `<dt>${escapeHtml(f.q)}</dt><dd>${escapeHtml(f.a)}</dd>`).join('')}</dl>
     </section>`;
 }
 
@@ -291,6 +305,7 @@ export function renderAsoPage(page, langKey) {
   const canonicalUrl = `${ORIGIN}${page.paths[langKey]}`;
 
   if (page.kind === 'apps-family') {
+    const validFaqs = normalizeFaqs(copy.faqs);
     const breadcrumbs = [
       { name: langMeta.homeLabel, href: '/', url: `${ORIGIN}/` },
       { name: langMeta.appsLabel, href: page.paths[langKey], url: canonicalUrl },
@@ -333,7 +348,7 @@ export function renderAsoPage(page, langKey) {
         htmlLang: langMeta.htmlLang,
       }),
       buildBreadcrumbSchema(breadcrumbs),
-      buildFaqSchema(copy.faqs),
+      ...(validFaqs.length > 0 ? [buildFaqSchema(validFaqs)] : []),
     ];
 
     const appCardsHtml = copy.apps
@@ -427,6 +442,7 @@ ${renderHead({
       { name: langMeta.appsLabel, href: localizedAppPath(langKey), url: `${ORIGIN}${localizedAppPath(langKey)}` },
       { name: appName, href: page.paths[langKey], url: canonicalUrl },
     ];
+    const validFaqs = normalizeFaqs(copy.faqs);
     const ldGraph = [
       buildSoftwareAppSchema({
         name: appName,
@@ -438,7 +454,7 @@ ${renderHead({
         htmlLang: langMeta.htmlLang,
       }),
       buildBreadcrumbSchema(breadcrumbs),
-      buildFaqSchema(copy.faqs),
+      ...(validFaqs.length > 0 ? [buildFaqSchema(validFaqs)] : []),
     ];
 
     const featuresHtml = `<div class="feature-grid">${copy.features
@@ -503,6 +519,7 @@ ${renderHead({
   }
 
   // Guide pages (/guides/*)
+  const validFaqs = normalizeFaqs(copy.faqs);
   const dharmaHubUrl = localizedDharmaPath(langKey);
   const breadcrumbs = [
     { name: langMeta.homeLabel, href: '/', url: `${ORIGIN}/` },
@@ -524,80 +541,137 @@ ${renderHead({
       image: `${ORIGIN}/share/official-card-v1.jpg`,
     },
     buildBreadcrumbSchema(breadcrumbs),
-    buildFaqSchema(copy.faqs),
+    ...(validFaqs.length > 0 ? [buildFaqSchema(validFaqs)] : []),
   ];
 
-  const companionHref = localizedAppPath(langKey, page.cta.companionKey);
-  const secondaryIosBtn =
-    page.cta.iosSecondaryUrl && copy.iosSecondaryLabel
+  const companionHref = localizedAppPath(langKey, page.cta?.companionKey);
+  const ctaButtons = [
+    nonEmpty(page.cta?.iosUrl) && nonEmpty(copy.iosBtnLabel)
+      ? `<a class="btn" href="${escapeHtml(page.cta.iosUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.iosBtnLabel)}</a>`
+      : '',
+    nonEmpty(page.cta?.iosSecondaryUrl) && nonEmpty(copy.iosSecondaryLabel)
       ? `<a class="btn sec" href="${escapeHtml(page.cta.iosSecondaryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.iosSecondaryLabel)}</a>`
+      : '',
+    nonEmpty(page.cta?.playUrl) && nonEmpty(copy.playBtnLabel)
+      ? `<a class="btn sec" href="${escapeHtml(page.cta.playUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.playBtnLabel)}</a>`
+      : '',
+    nonEmpty(copy.webDownloadHref) && nonEmpty(copy.webDownloadLabel)
+      ? `<a class="btn sec" href="${escapeHtml(copy.webDownloadHref)}">${escapeHtml(copy.webDownloadLabel)}</a>`
+      : '',
+  ].filter(Boolean);
+
+  const companionLinkHtml = nonEmpty(copy.companionLabel)
+    ? `<a class="companion-link" href="${escapeHtml(companionHref)}">${escapeHtml(copy.companionLabel)}</a>`
+    : '';
+
+  const stickyCtaHtml =
+    nonEmpty(copy.stickyCtaTitle) || nonEmpty(copy.stickyCtaDesc) || ctaButtons.length > 0 || companionLinkHtml
+      ? `<aside class="sticky-cta" aria-label="App Download">
+      ${nonEmpty(copy.stickyCtaTitle) ? `<h2>${escapeHtml(copy.stickyCtaTitle)}</h2>` : ''}
+      ${nonEmpty(copy.stickyCtaDesc) ? `<p>${escapeHtml(copy.stickyCtaDesc)}</p>` : ''}
+      ${ctaButtons.length > 0 ? `<div class="cta-row">\n        ${ctaButtons.join('\n        ')}\n      </div>` : ''}
+      ${companionLinkHtml}
+    </aside>`
       : '';
 
-  const stickyCtaHtml = `<aside class="sticky-cta" aria-label="App Download">
-      <h2>${escapeHtml(copy.stickyCtaTitle)}</h2>
-      <p>${escapeHtml(copy.stickyCtaDesc)}</p>
-      <div class="cta-row">
-        <a class="btn" href="${escapeHtml(page.cta.iosUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.iosBtnLabel)}</a>
-        ${secondaryIosBtn}
-        <a class="btn sec" href="${escapeHtml(page.cta.playUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.playBtnLabel)}</a>
-        <a class="btn sec" href="${escapeHtml(copy.webDownloadHref)}">${escapeHtml(copy.webDownloadLabel)}</a>
-      </div>
-      <a class="companion-link" href="${escapeHtml(companionHref)}">${escapeHtml(copy.companionLabel)}</a>
-    </aside>`;
-
-  const chooseHtml = copy.chooseCriteria?.length
-    ? `<section class="card">
-      <h2>${escapeHtml(copy.chooseHeading)}</h2>
-      <div class="feature-grid">${copy.chooseCriteria
-        .map((c) => `<div class="feature-item"><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.desc)}</p></div>`)
+  const chooseItems = Array.isArray(copy.chooseCriteria)
+    ? copy.chooseCriteria.filter((c) => c && (nonEmpty(c.title) || nonEmpty(c.desc)))
+    : [];
+  const chooseHtml =
+    chooseItems.length > 0
+      ? `<section class="card">
+      ${nonEmpty(copy.chooseHeading) ? `<h2>${escapeHtml(copy.chooseHeading)}</h2>` : ''}
+      <div class="feature-grid">${chooseItems
+        .map(
+          (c) =>
+            `<div class="feature-item">${nonEmpty(c.title) ? `<h3>${escapeHtml(c.title)}</h3>` : ''}${nonEmpty(c.desc) ? `<p>${escapeHtml(c.desc)}</p>` : ''}</div>`,
+        )
         .join('')}</div>
     </section>`
-    : '';
+      : '';
 
-  const capabilitiesHtml = copy.capabilities
-    ? `<section class="card">
-      <h2>${escapeHtml(copy.capabilities.heading)}</h2>
+  const canItems = Array.isArray(copy.capabilities?.canItems)
+    ? copy.capabilities.canItems.filter(nonEmpty)
+    : [];
+  const cannotItems = Array.isArray(copy.capabilities?.cannotItems)
+    ? copy.capabilities.cannotItems.filter(nonEmpty)
+    : [];
+  const canBoxHtml =
+    canItems.length > 0
+      ? `<div class="cap-box">
+          ${nonEmpty(copy.capabilities?.canTitle) ? `<h3>${escapeHtml(copy.capabilities.canTitle)}</h3>` : ''}
+          <ul>${canItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        </div>`
+      : '';
+  const cannotBoxHtml =
+    cannotItems.length > 0
+      ? `<div class="cap-box limit">
+          ${nonEmpty(copy.capabilities?.cannotTitle) ? `<h3>${escapeHtml(copy.capabilities.cannotTitle)}</h3>` : ''}
+          <ul>${cannotItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        </div>`
+      : '';
+  const capabilitiesHtml =
+    canBoxHtml || cannotBoxHtml
+      ? `<section class="card">
+      ${nonEmpty(copy.capabilities?.heading) ? `<h2>${escapeHtml(copy.capabilities.heading)}</h2>` : ''}
       <div class="cap-grid">
-        <div class="cap-box">
-          <h3>${escapeHtml(copy.capabilities.canTitle)}</h3>
-          <ul>${copy.capabilities.canItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-        </div>
-        <div class="cap-box limit">
-          <h3>${escapeHtml(copy.capabilities.cannotTitle)}</h3>
-          <ul>${copy.capabilities.cannotItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-        </div>
+        ${canBoxHtml}
+        ${cannotBoxHtml}
       </div>
-      ${copy.capabilities.note ? `<p class="note">${escapeHtml(copy.capabilities.note)}</p>` : ''}
+      ${nonEmpty(copy.capabilities?.note) ? `<p class="note">${escapeHtml(copy.capabilities.note)}</p>` : ''}
     </section>`
-    : '';
+      : '';
 
-  const versesSectionHtml = copy.verses?.length
-    ? `<section class="card">
-      <h2>${escapeHtml(copy.sectionsHeading)}</h2>
-      <div class="verse-list">${copy.verses
+  const verseItems = Array.isArray(copy.verses)
+    ? copy.verses.filter((v) => v && (nonEmpty(v.original) || nonEmpty(v.plain)))
+    : [];
+  const versesSectionHtml =
+    verseItems.length > 0
+      ? `<section class="card">
+      ${nonEmpty(copy.sectionsHeading) ? `<h2>${escapeHtml(copy.sectionsHeading)}</h2>` : ''}
+      <div class="verse-list">${verseItems
         .map(
           (v) => `<div class="verse-item">
-        <div class="verse-orig">${escapeHtml(v.original)}</div>
-        <p class="verse-plain">${escapeHtml(v.plain)}</p>
-        ${v.practice ? `<p class="verse-practice">${escapeHtml(v.practice)}</p>` : ''}
+        ${nonEmpty(v.original) ? `<div class="verse-orig">${escapeHtml(v.original)}</div>` : ''}
+        ${nonEmpty(v.plain) ? `<p class="verse-plain">${escapeHtml(v.plain)}</p>` : ''}
+        ${nonEmpty(v.practice) ? `<p class="verse-practice">${escapeHtml(v.practice)}</p>` : ''}
       </div>`,
         )
         .join('')}</div>
     </section>`
-    : '';
+      : '';
 
-  const tipsSectionHtml = copy.chantTips?.length
-    ? `<section class="card">
-      <h2>${escapeHtml(copy.chantHeading)}</h2>
-      <div class="feature-grid">${copy.chantTips
-        .map((t) => `<div class="feature-item"><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.desc)}</p></div>`)
+  const tipItems = Array.isArray(copy.chantTips)
+    ? copy.chantTips.filter((t) => t && (nonEmpty(t.title) || nonEmpty(t.desc)))
+    : [];
+  const tipsSectionHtml =
+    tipItems.length > 0
+      ? `<section class="card">
+      ${nonEmpty(copy.chantHeading) ? `<h2>${escapeHtml(copy.chantHeading)}</h2>` : ''}
+      <div class="feature-grid">${tipItems
+        .map(
+          (t) =>
+            `<div class="feature-item">${nonEmpty(t.title) ? `<h3>${escapeHtml(t.title)}</h3>` : ''}${nonEmpty(t.desc) ? `<p>${escapeHtml(t.desc)}</p>` : ''}</div>`,
+        )
         .join('')}</div>
     </section>`
-    : '';
+      : '';
 
-  const relatedHtml = `<ul class="link-grid">${copy.relatedLinks
-    .map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.title)}</a><span class="meta">${escapeHtml(l.meta)}</span></li>`)
-    .join('')}</ul>`;
+  const relatedItems = Array.isArray(copy.relatedLinks)
+    ? copy.relatedLinks.filter((l) => l && nonEmpty(l.href) && nonEmpty(l.title))
+    : [];
+  const relatedSectionHtml =
+    relatedItems.length > 0
+      ? `<section class="card">
+      ${nonEmpty(copy.relatedHeading) ? `<h2>${escapeHtml(copy.relatedHeading)}</h2>` : ''}
+      <ul class="link-grid">${relatedItems
+        .map(
+          (l) =>
+            `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.title)}</a>${nonEmpty(l.meta) ? `<span class="meta">${escapeHtml(l.meta)}</span>` : ''}</li>`,
+        )
+        .join('')}</ul>
+    </section>`
+      : '';
 
   const answerSep = langKey === 'en' ? ': ' : '：';
 
@@ -627,11 +701,8 @@ ${renderHead({
     ${versesSectionHtml}
     ${capabilitiesHtml}
     ${tipsSectionHtml}
-    ${renderFaqSection(copy.faqs, langMeta)}
-    <section class="card">
-      <h2>${escapeHtml(copy.relatedHeading)}</h2>
-      ${relatedHtml}
-    </section>
+    ${renderFaqSection(validFaqs, langMeta)}
+    ${relatedSectionHtml}
     ${renderFooter(langKey, false)}
   </div>
 </body>
