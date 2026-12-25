@@ -67,7 +67,7 @@ export const MASTER_HUB_SLUGS = new Set([
   'zaijia-xiuxing',
 ]);
 
-const GUIDE_BY_HUB_SLUG = {
+export const GUIDE_BY_HUB_SLUG = {
   xinjing: 'heart-sutra-plain-guide',
   jingangjing: 'diamond-sutra-plain-guide',
   dizangjing: 'ksitigarbha-sutra-reading-guide',
@@ -100,7 +100,7 @@ export function localizedDharmaPath(langKey, slug = '') {
 }
 
 export function resolveDharmaHubAsoProfile(slug) {
-  const guideSlug = GUIDE_BY_HUB_SLUG[slug] || null;
+  const guideSlug = Object.hasOwn(GUIDE_BY_HUB_SLUG, slug) ? GUIDE_BY_HUB_SLUG[slug] : null;
   if (SCRIPTURE_HUB_SLUGS.has(slug)) {
     return {
       category: 'sutras',
