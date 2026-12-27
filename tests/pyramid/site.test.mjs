@@ -1,4 +1,4 @@
-import { createRequire } from 'node:module'
+import { existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { randomInt } from 'node:crypto'
 import os from 'node:os'
@@ -9,10 +9,10 @@ import { apkLineUrl, rankApkLines } from '../../src/lib/apkLine.js'
 import { resolveSiteRoute } from '../../src/lib/siteRoutes.js'
 
 const { test } = process.env.VITEST ? await import('vitest') : process.getBuiltinModule('node:test')
-const reporterPath = process.env.CENTRAL_GATE_PBT_REPORTER || path.join(os.homedir(), 'team-pyramid-kit/formal-kit/pbt-reporter.mjs')
-// Vitest 默认不能解析仓库外的 file: URL，由 Node 直接加载同一份记录器。
+const reporterPath = process.env.CENTRAL_GATE_PBT_REPORTER
+  || [path.join(os.homedir(), 'team-pyramid-kit/formal-kit/pbt-reporter.mjs'), path.join(import.meta.dirname, 'fallback-runner.mjs')].find(existsSync)
 const { assertPropertyAsync, checkAllAsync } = process.env.VITEST
-  ? createRequire(import.meta.url)(reporterPath)
+  ? await import('./fallback-runner.mjs')
   : await import(pathToFileURL(reporterPath).href)
 const file = 'tests/pyramid/site.test.mjs'
 const seed = process.env.FC_SEED ? Number(process.env.FC_SEED) : randomInt(2 ** 31)
