@@ -140,3 +140,27 @@ test('规则 R04 穷举：三条线路成功或失败的八种组合', async () 
     assert.deepEqual(result.stopped, [true, true, true])
   })
 })
+
+test('规则 R04：某条线路返回空内容或中途断掉，不会抢先结束测速，正常线路照样选得出来', async () => {
+  const title = '规则 R04：某条线路返回空内容或中途断掉，不会抢先结束测速，正常线路照样选得出来'
+  await assertPropertyAsync({ file, title, rule: 'R04' }, fc =>
+    fc.asyncProperty(fc.constantFrom(...lines), fc.integer({ min: 0, max: sample - 1 }), async (good, cut) => {
+      const order = await rankApkLines({
+        async fetchImpl(url) {
+          const mine = new URL(url, 'https://site.test').searchParams.get('line') === good
+          let turn = 0
+          const reader = {
+            async read() {
+              turn += 1
+              // 坏线路第一次就断；好线路多等几拍才送到。
+              if (!mine) return turn === 1 && cut > 0 ? { done: false, value: { byteLength: cut } } : { done: true }
+              for (let i = 0; i < 20; i += 1) await null
+              return { done: false, value: { byteLength: sample } }
+            },
+          }
+          return { ok: true, body: { getReader: () => reader } }
+        },
+      })
+      assert.deepEqual(order, [good])
+    }), options)
+})

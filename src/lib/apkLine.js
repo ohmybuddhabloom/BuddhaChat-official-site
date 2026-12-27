@@ -43,6 +43,8 @@ export async function rankApkLines({
       if (done) break
       received[line] += value.byteLength
     }
+    // An empty or cut-off answer is no download: it must not end the race for the lines still going.
+    if (received[line] < PROBE_BYTES) throw new Error('APK line stopped early.')
   }
 
   let timer
