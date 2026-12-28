@@ -16,6 +16,7 @@
     "preview:stop": "node scripts/preview-stop.mjs",
     "publish:android-apk": "node scripts/publish-android-apk.mjs",
     "check:masters": "node scripts/check-masters-routing.mjs && node scripts/build-masters-h5.mjs --verify-only && node --test scripts/masters-source.check.mjs scripts/masters-app-return.check.cjs scripts/masters-staging-discovery.check.mjs",
+    "check:seo-proofs": "python3 scripts/formal/verify_seo_aso.py",
     "check:budget": "node scripts/perf-budget.mjs"
   },
   "dependencies": {

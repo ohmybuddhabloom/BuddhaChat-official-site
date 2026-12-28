@@ -33,7 +33,7 @@ describe('分享页隐含不变量：已知反例', () => {
     expect(readShareParams('?r=abc123def456&i=abcd2345').i).toBe('ABCD2345')
   })
 
-  it.fails('安卓安装包接口的环境只看部署目标（#124 的约定），正式部署收到 Host: staging… 也不给出测试包地址', () => {
+  it('安卓安装包接口的环境只看部署目标（#124 的约定），正式部署收到 Host: staging… 也不给出测试包地址', () => {
     const keys = ['VERCEL_TARGET_ENV', 'ANDROID_APK_VERSION_CODE', 'ANDROID_APK_VERSION_NAME', 'ANDROID_APK_SHA256']
     const saved = Object.fromEntries(keys.map((key) => [key, process.env[key]]))
     Object.assign(process.env, { VERCEL_TARGET_ENV: 'production', ANDROID_APK_VERSION_CODE: '116', ANDROID_APK_VERSION_NAME: '1.4.8', ANDROID_APK_SHA256: 'a'.repeat(64) })

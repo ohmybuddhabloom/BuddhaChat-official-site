@@ -1567,7 +1567,7 @@ export const ASO_PAGES = [
           cannotItems: [
             '典籍原文均为中文，不提供英文全文翻译，逐段朗读为 AI 合成语音而非真人唱诵。',
             'AI 白话讲解由人工智能生成（随身典籍每天免费 2 段），仅供参考，不能替代传统注疏或法师指导。',
-            'iOS 版暂未在中国大陆区 App Store 上架，Android 可经 Google Play 或 BuddhaChat 官网安装包获取。',
+            'iOS 版不在中国大陆区 App Store 提供；Android 版经 Google Play 获取，官网安装包只有 BuddhaChat 主应用。',
           ],
         },
         relatedHeading: '按经典或需求继续查看',
@@ -1648,7 +1648,7 @@ export const ASO_PAGES = [
           cannotItems: [
             '典籍原文均為中文，不提供英文全文翻譯，逐段朗讀為 AI 合成語音而非真人唱誦。',
             'AI 白話講解由人工智慧生成（隨身典籍每天免費 2 段），僅供參考，不能替代傳統註疏或法師指導。',
-            'iOS 版暫未在中國大陸區 App Store 上架，Android 可經 Google Play 或 BuddhaChat 官網安裝包取得。',
+            'iOS 版不在中國大陸區 App Store 提供；Android 版經 Google Play 取得，官網安裝包只有 BuddhaChat 主應用。',
           ],
         },
         relatedHeading: '按經典或需求繼續查看',
@@ -1851,7 +1851,7 @@ export const ASO_PAGES = [
           cannotItems: [
             '本页与 App 仅为读诵与学习工具，不承诺特定感应或消业，也不替代医疗或法师指导。',
             'App 内经文为中文，逐段朗读由 AI 合成，AI 白话讲解由人工智能生成，仅供参考。',
-            'iOS 版暂未在中国大陆区 App Store 上架，Android 可经 Google Play 或 BuddhaChat 官网安装包获取。',
+            'iOS 版不在中国大陆区 App Store 提供；Android 版经 Google Play 获取，官网安装包只有 BuddhaChat 主应用。',
           ],
         },
         relatedHeading: '继续深入学习',
@@ -1948,7 +1948,7 @@ export const ASO_PAGES = [
           cannotItems: [
             '本頁與 App 僅為讀誦與學習工具，不承諾特定感應或消業，也不替代醫療或法師指導。',
             'App 內經文為中文，逐段朗讀由 AI 合成，AI 白話講解由人工智慧生成，僅供參考。',
-            'iOS 版暫未在中國大陸區 App Store 上架，Android 可經 Google Play 或 BuddhaChat 官網安裝包取得。',
+            'iOS 版不在中國大陸區 App Store 提供；Android 版經 Google Play 取得，官網安裝包只有 BuddhaChat 主應用。',
           ],
         },
         relatedHeading: '繼續深入學習',
@@ -2437,7 +2437,7 @@ export const ASO_PAGES = [
           cannotItems: [
             '息心冥想不能自己把几种声音叠在一起调音量，也不含语音课程、打坐打卡或 AI 问答（学禅修与记功课请用 BuddhaChat）。',
             '冥想练习与放松音乐仅作日常调适，不承诺入睡效果、不能替代医疗或法师指导，请保持安全音量且勿在驾驶或操作机械时收听。',
-            '两款 App 的 iOS 版暂未在中国大陆区 App Store 上架，Android 可经 Google Play 或 BuddhaChat 官网安装包获取。',
+            '两款 App 的 iOS 版不在中国大陆区 App Store 提供；Android 版经 Google Play 获取，官网安装包只有 BuddhaChat 主应用。',
           ],
         },
         relatedHeading: '延伸禅修与静心资源',
@@ -2518,7 +2518,7 @@ export const ASO_PAGES = [
           cannotItems: [
             '息心冥想不能自己把幾種聲音疊在一起調音量，也不含語音課程、打坐打卡或 AI 問答（學禪修與記功課請用 BuddhaChat）。',
             '冥想練習與放鬆音樂僅作日常調適，不承諾入睡效果、不能替代醫療或法師指導，請保持安全音量且勿在駕駛或操作機械時收聽。',
-            '兩款 App 的 iOS 版暫未在中國大陸區 App Store 上架，Android 可經 Google Play 或 BuddhaChat 官網安裝包取得。',
+            '兩款 App 的 iOS 版不在中國大陸區 App Store 提供；Android 版經 Google Play 取得，官網安裝包只有 BuddhaChat 主應用。',
           ],
         },
         relatedHeading: '延伸禪修與靜心資源',

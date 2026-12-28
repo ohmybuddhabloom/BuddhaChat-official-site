@@ -28,7 +28,7 @@ describe('website product routing', () => {
       { source: '/masters', destination: '/_masters/index.html' },
       { source: '/masters/', destination: '/_masters/index.html' },
       { source: '/masters/assets/:path*', destination: '/_masters/assets/:path*' },
-      { source: '/:path*', destination: '/api/page-entry?path=:path*' },
+      { source: '/:path*', destination: '/api/page-entry?path=:path*&via=any' },
     ]))
   })
 
@@ -124,11 +124,11 @@ describe('website product routing', () => {
     expect(catchAllRewrites).toEqual([
       {
         source: '/:path*/',
-        destination: '/api/page-entry?path=:path*',
+        destination: '/api/page-entry?path=:path*&via=any',
       },
       {
         source: '/:path*',
-        destination: '/api/page-entry?path=:path*',
+        destination: '/api/page-entry?path=:path*&via=any',
       },
     ])
   })

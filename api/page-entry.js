@@ -3,7 +3,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { SACRED_STORIES_BY_SLUG } from '../src/content/sacredStories.js'
 import { readSharePath, readShareParams, SHARE_HOST_HEADER, shareEnvironmentFor, shareLinks } from '../src/lib/sharePage.js'
-import { resolveSiteRoute } from '../src/lib/siteRoutes.js'
+import { dropVisitorPage, resolveSiteRoute } from '../src/lib/siteRoutes.js'
 import { getPublicOrigin, PUBLIC_ORIGINS } from './_lib/public-origin.js'
 import { loadShareContent, shareCardUrl, sharePosterUrl } from './_lib/shareContent.js'
 
@@ -466,7 +466,8 @@ const NOT_FOUND_META = {
 }
 
 export default async function handler(req, res) {
-  const url = new URL(req.url, ORIGIN)
+  const asked = new URL(req.url, ORIGIN).search
+  const url = dropVisitorPage(new URL(req.url, ORIGIN))
   const indexHtml = await readFile(
     path.join(process.cwd(), 'dist/spa.html'),
     'utf8',
@@ -476,7 +477,7 @@ export default async function handler(req, res) {
   const route = resolveSiteRoute(url)
   if (route.redirect) {
     // Only the raw query is passed on: re-encoding it could change a campaign or return value.
-    const query = url.search.slice(1).split('&').filter((pair) => pair && !pair.startsWith('path=')).join('&')
+    const query = asked.slice(1).split('&').filter((pair) => pair && pair !== 'via=any' && !pair.startsWith('path=')).join('&')
     res.statusCode = 308
     res.setHeader('location', `${route.redirect}${query ? `?${query}` : ''}`)
     res.setHeader('cache-control', 'public, s-maxage=300')
