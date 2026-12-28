@@ -399,7 +399,7 @@
           "key": "story"
         }
       ],
-      "destination": "/api/page-entry?page=home"
+      "destination": "/api/page-entry?page=home&via=page"
     },
     {
       "source": "/",
@@ -407,27 +407,27 @@
     },
     {
       "source": "/download",
-      "destination": "/api/page-entry?page=download"
+      "destination": "/api/page-entry?page=download&via=page"
     },
     {
       "source": "/download/",
-      "destination": "/api/page-entry?page=download"
+      "destination": "/api/page-entry?page=download&via=page"
     },
     {
       "source": "/download/yuanhui",
-      "destination": "/api/page-entry?page=download"
+      "destination": "/api/page-entry?page=download&via=page"
     },
     {
       "source": "/download/en",
-      "destination": "/api/page-entry?page=download-en"
+      "destination": "/api/page-entry?page=download-en&via=page"
     },
     {
       "source": "/guide/yuanhui",
-      "destination": "/api/page-entry?page=guide-yuanhui"
+      "destination": "/api/page-entry?page=guide-yuanhui&via=page"
     },
     {
       "source": "/guide/yuanhui/",
-      "destination": "/api/page-entry?page=guide-yuanhui"
+      "destination": "/api/page-entry?page=guide-yuanhui&via=page"
     },
     {
       "source": "/downloads/android/latest.json",
@@ -620,6 +620,78 @@
       "destination": "/dharma/:slug/index.html"
     },
     {
+      "source": "/apps",
+      "destination": "/apps/index.html"
+    },
+    {
+      "source": "/apps/",
+      "destination": "/apps/index.html"
+    },
+    {
+      "source": "/apps/zh-hant",
+      "destination": "/apps/zh-hant/index.html"
+    },
+    {
+      "source": "/apps/zh-hant/",
+      "destination": "/apps/zh-hant/index.html"
+    },
+    {
+      "source": "/apps/en",
+      "destination": "/apps/en/index.html"
+    },
+    {
+      "source": "/apps/en/",
+      "destination": "/apps/en/index.html"
+    },
+    {
+      "source": "/apps/zh-hant/:slug",
+      "destination": "/apps/zh-hant/:slug/index.html"
+    },
+    {
+      "source": "/apps/zh-hant/:slug/",
+      "destination": "/apps/zh-hant/:slug/index.html"
+    },
+    {
+      "source": "/apps/en/:slug",
+      "destination": "/apps/en/:slug/index.html"
+    },
+    {
+      "source": "/apps/en/:slug/",
+      "destination": "/apps/en/:slug/index.html"
+    },
+    {
+      "source": "/apps/:slug",
+      "destination": "/apps/:slug/index.html"
+    },
+    {
+      "source": "/apps/:slug/",
+      "destination": "/apps/:slug/index.html"
+    },
+    {
+      "source": "/guides/zh-hant/:slug",
+      "destination": "/guides/zh-hant/:slug/index.html"
+    },
+    {
+      "source": "/guides/zh-hant/:slug/",
+      "destination": "/guides/zh-hant/:slug/index.html"
+    },
+    {
+      "source": "/guides/en/:slug",
+      "destination": "/guides/en/:slug/index.html"
+    },
+    {
+      "source": "/guides/en/:slug/",
+      "destination": "/guides/en/:slug/index.html"
+    },
+    {
+      "source": "/guides/:slug",
+      "destination": "/guides/:slug/index.html"
+    },
+    {
+      "source": "/guides/:slug/",
+      "destination": "/guides/:slug/index.html"
+    },
+    {
       "source": "/s/:type/:id/card.jpg",
       "destination": "/api/share-card?type=:type&id=:id"
     },
@@ -637,11 +709,11 @@
     },
     {
       "source": "/:path*/",
-      "destination": "/api/page-entry?path=:path*"
+      "destination": "/api/page-entry?path=:path*&via=any"
     },
     {
       "source": "/:path*",
-      "destination": "/api/page-entry?path=:path*"
+      "destination": "/api/page-entry?path=:path*&via=any"
     }
   ],
   "git": {

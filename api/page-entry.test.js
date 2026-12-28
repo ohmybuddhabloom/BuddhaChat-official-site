@@ -37,7 +37,7 @@ describe('page social metadata', () => {
       new URL('https://www.buddhachat.online/?story=%3Cscript%3E'),
     )
 
-    expect(meta.title).toBe('BuddhaChat｜一念连接，万法相伴')
+    expect(meta.title).toBe('BuddhaChat: Dharma Talks, Sutras & Daily Practice')
     expect(meta.canonicalUrl).toBe('https://www.buddhachat.online/')
   })
 
@@ -173,4 +173,43 @@ describe('page social metadata', () => {
       expect(rendered).not.toContain('campaign=temple')
     },
   )
+
+  const page = `<!doctype html><html lang="en"><head></head><body><div id="root"></div></body></html>`
+  const render = (path) => injectPageMeta(page, getPageMeta(new URL(path, 'https://www.buddhachat.online')))
+  const appsIn = (rendered) =>
+    [...rendered.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap((match) => JSON.parse(match[1]))
+      .filter((item) => item['@type'] === 'SoftwareApplication')
+
+  it('gives the English home page English search metadata and keeps the Chinese share card', () => {
+    const rendered = render('/api/page-entry?page=home')
+
+    expect(rendered).toContain('<html lang="en">')
+    expect(rendered).toContain('<title>BuddhaChat: Dharma Talks, Sutras &amp; Daily Practice</title>')
+    expect(rendered.match(/<meta name="description" content="([^"]*)"/)[1]).not.toMatch(/[\u4e00-\u9fff]/)
+    expect(rendered).toContain('property="og:title" content="BuddhaChat｜一念连接，万法相伴"')
+    expect(rendered).toContain('name="twitter:title" content="BuddhaChat｜一念连接，万法相伴"')
+    expect(rendered).toContain('property="og:locale" content="zh_CN"')
+  })
+
+  it.each([
+    ['/download', 'zh-Hans'],
+    ['/download/en', 'en'],
+    ['/guide/yuanhui', 'zh-Hans'],
+    ['/api/page-entry?path=guide%2Fapp-faq', 'zh-Hans'],
+    ['/api/page-entry?path=future-product', 'en'],
+  ])('marks %s as %s', (path, lang) => {
+    expect(render(path)).toContain(`<html lang="${lang}">`)
+  })
+
+  it.each(['/', '/download', '/download/en'])('lists the three apps with store links and no rating on %s', (path) => {
+    const apps = appsIn(render(path))
+
+    expect(apps.map((app) => app.installUrl[0])).toEqual([
+      'https://apps.apple.com/app/id6762049050',
+      'https://apps.apple.com/app/id6843915535',
+      'https://apps.apple.com/app/id6843914861',
+    ])
+    expect(JSON.stringify(apps)).not.toMatch(/aggregateRating|"review"/)
+  })
 })

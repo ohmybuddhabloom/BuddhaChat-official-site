@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "projectName": "BuddhaChat-official-site",
+  "testDirs": [
+    "tests/pyramid"
+  ],
+  "minRuns": 20,
+  "maxOpen": 0,
+  "areas": [
+    {
+      "pattern": "site",
+      "area": "官网路由与安卓下载"
+    }
+  ],
+  "commands": [
+    {
+      "name": "pyramid-pbt-and-exhaustive",
+      "cmd": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/pyramid/site.test.mjs"
+      ],
+      "scopeDir": "tests/pyramid",
+      "timeoutMs": 180000
+    },
+    {
+      "name": "existing-app-tests",
+      "cmd": "npm",
+      "args": [
+        "test",
+        "--",
+        "--exclude",
+        "tests/pyramid/**",
+        "--maxWorkers=2"
+      ],
+      "countsTests": false,
+      "timeoutMs": 180000
+    }
+  ],
+  "ui": {
+    "command": null,
+    "timeoutMs": 120000,
+    "requireCleanWorktree": false,
+    "craftReceipts": []
+  },
+  "enforce": {
+    "zeroUnclassified": true,
+    "zeroUnguardedRules": true,
+    "zeroFakePbt": true,
+    "zeroSourceDrift": true,
+    "zeroUiFailure": true
+  }
+}

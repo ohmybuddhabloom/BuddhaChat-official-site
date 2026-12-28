@@ -1,8 +1,6 @@
 import { backupShareHost, SHARE_HOST_HEADER } from '../src/lib/sharePage.js'
+import { getPublicOrigin, PUBLIC_ORIGINS } from './_lib/public-origin.js'
 
-const APK_HOST = 'www.buddhachat.online'
-// Staging serves its own package; anything else, including a spoofed host, gets the official one.
-const STAGING_HOST = 'staging.buddhachat.online'
 const SHA256 = /^[a-f0-9]{64}$/i
 
 function integer(value, fallback = 0) {
@@ -23,11 +21,12 @@ export default function handler(req, res) {
     return res.status(503).json({ error: 'Android release is not configured.' })
   }
 
-  const host = String(req?.headers?.host ?? '').toLowerCase()
-  const environmentName = host === STAGING_HOST ? 'staging' : 'production'
+  // The deployment decides, not the Host header: production never hands out the test package.
+  const origin = getPublicOrigin(req)
+  const environmentName = origin === PUBLIC_ORIGINS.staging ? 'staging' : 'production'
   // Asked for on the backup share domain (through the Tokyo relay): the package link stays on it.
   const backup = backupShareHost(environmentName, req?.headers?.[SHARE_HOST_HEADER])
-  const apkUrl = `https://${backup ?? (host === STAGING_HOST ? STAGING_HOST : APK_HOST)}/downloads/android/latest.apk`
+  const apkUrl = `${backup ? `https://${backup}` : origin}/downloads/android/latest.apk`
   res.setHeader('Cache-Control', 'no-store, max-age=0')
   return res.status(200).json({
     platform: 'android',

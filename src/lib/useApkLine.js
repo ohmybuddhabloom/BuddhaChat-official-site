@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 
 import { trackCtaClick } from './analytics.js'
-import { APK_LINES, apkLineUrl, rankApkLines } from './apkLine.js'
+import { apkChoices, apkLineUrl, rankApkLines } from './apkLine.js'
 
 function begin(apkUrl, line) {
   trackCtaClick(`app_download_apk_line_${line ?? 'default'}`, 'app')
@@ -30,8 +30,7 @@ export function useApkLine(apkUrl) {
       if (status !== 'idle') return
       setStatus('testing')
       void rankApkLines().catch(() => []).then((ranked) => {
-        // With nothing measured the stable link decides; the other lines stay one tap away.
-        const next = ranked.length ? ranked : [null, ...APK_LINES]
+        const next = apkChoices(ranked)
         setOrder(next)
         setStatus('ready')
         setWaiting(false)

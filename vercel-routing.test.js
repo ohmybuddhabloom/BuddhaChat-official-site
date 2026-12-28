@@ -28,7 +28,7 @@ describe('website product routing', () => {
       { source: '/masters', destination: '/_masters/index.html' },
       { source: '/masters/', destination: '/_masters/index.html' },
       { source: '/masters/assets/:path*', destination: '/_masters/assets/:path*' },
-      { source: '/:path*', destination: '/api/page-entry?path=:path*' },
+      { source: '/:path*', destination: '/api/page-entry?path=:path*&via=any' },
     ]))
   })
 
@@ -44,7 +44,7 @@ describe('website product routing', () => {
     expect(rewrites[storyRoute]).toEqual({
       source: '/',
       has: [{ type: 'query', key: 'story' }],
-      destination: '/api/page-entry?page=home',
+      destination: '/api/page-entry?page=home&via=page',
     })
     expect(homeRoute).toBeGreaterThan(storyRoute)
     expect(rewrites[homeRoute].has).toBeUndefined()
@@ -73,15 +73,15 @@ describe('website product routing', () => {
     expect(config.rewrites).toEqual(expect.arrayContaining([
       {
         source: '/download',
-        destination: '/api/page-entry?page=download',
+        destination: '/api/page-entry?page=download&via=page',
       },
       {
         source: '/download/',
-        destination: '/api/page-entry?page=download',
+        destination: '/api/page-entry?page=download&via=page',
       },
       {
         source: '/download/yuanhui',
-        destination: '/api/page-entry?page=download',
+        destination: '/api/page-entry?page=download&via=page',
       },
     ]))
   })
@@ -108,11 +108,11 @@ describe('website product routing', () => {
     expect(config.rewrites).toEqual(expect.arrayContaining([
       {
         source: '/guide/yuanhui',
-        destination: '/api/page-entry?page=guide-yuanhui',
+        destination: '/api/page-entry?page=guide-yuanhui&via=page',
       },
       {
         source: '/guide/yuanhui/',
-        destination: '/api/page-entry?page=guide-yuanhui',
+        destination: '/api/page-entry?page=guide-yuanhui&via=page',
       },
     ]))
   })
@@ -124,11 +124,11 @@ describe('website product routing', () => {
     expect(catchAllRewrites).toEqual([
       {
         source: '/:path*/',
-        destination: '/api/page-entry?path=:path*',
+        destination: '/api/page-entry?path=:path*&via=any',
       },
       {
         source: '/:path*',
-        destination: '/api/page-entry?path=:path*',
+        destination: '/api/page-entry?path=:path*&via=any',
       },
     ])
   })
@@ -278,7 +278,7 @@ describe('website product routing', () => {
 
     expect(destinationFor('www.buddhachat.online', '/music')).toBe('https://buddhachat-music.vercel.app/music/')
     expect(destinationFor('www.buddhachat.online', '/music/assets/index.js')).toBe('https://buddhachat-music.vercel.app/music/assets/index.js')
-    expect(destinationFor('www.buddhachat.online', '/')).toBe('/api/page-entry?page=home')
+    expect(destinationFor('www.buddhachat.online', '/')).toBe('/api/page-entry?page=home&via=page')
     expect(destinationFor('www.buddhachat.online', '/api/music/state')).toBe('https://zentube.buddhachat.online/api/music/state')
   })
 })
@@ -411,7 +411,52 @@ describe('App 1.3.7 music page', () => {
   })
 })
 
-describe('Staging SEO hygiene and robots crawl rules', () => {
+describe('ASO pSEO static landing pages (/apps and /guides)', () => {
+  test('serves /apps/* and /guides/* static SSR pages before the catch-all SPA fallback', async () => {
+    const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
+    const rewrites = config.rewrites
+    const catchAllSlashIdx = rewrites.findIndex((r) => r.source === '/:path*/')
+    const catchAllIdx = rewrites.findIndex((r) => r.source === '/:path*')
+    expect(catchAllSlashIdx).toBeGreaterThan(-1)
+    expect(catchAllIdx).toBeGreaterThan(-1)
+
+    const expectedRoutes = [
+      ['/apps', '/apps/index.html'],
+      ['/apps/', '/apps/index.html'],
+      ['/apps/zh-hant', '/apps/zh-hant/index.html'],
+      ['/apps/zh-hant/', '/apps/zh-hant/index.html'],
+      ['/apps/en', '/apps/en/index.html'],
+      ['/apps/en/', '/apps/en/index.html'],
+      ['/apps/zh-hant/:slug', '/apps/zh-hant/:slug/index.html'],
+      ['/apps/zh-hant/:slug/', '/apps/zh-hant/:slug/index.html'],
+      ['/apps/en/:slug', '/apps/en/:slug/index.html'],
+      ['/apps/en/:slug/', '/apps/en/:slug/index.html'],
+      ['/apps/:slug', '/apps/:slug/index.html'],
+      ['/apps/:slug/', '/apps/:slug/index.html'],
+      ['/guides/zh-hant/:slug', '/guides/zh-hant/:slug/index.html'],
+      ['/guides/zh-hant/:slug/', '/guides/zh-hant/:slug/index.html'],
+      ['/guides/en/:slug', '/guides/en/:slug/index.html'],
+      ['/guides/en/:slug/', '/guides/en/:slug/index.html'],
+      ['/guides/:slug', '/guides/:slug/index.html'],
+      ['/guides/:slug/', '/guides/:slug/index.html'],
+    ]
+
+    for (const [source, destination] of expectedRoutes) {
+      const idx = rewrites.findIndex((r) => r.source === source && !r.has)
+      expect(idx, `${source} must exist`).toBeGreaterThan(-1)
+      expect(rewrites[idx].destination).toBe(destination)
+      expect(idx, `${source} must precede /:path*/`).toBeLessThan(catchAllSlashIdx)
+      expect(idx, `${source} must precede /:path*`).toBeLessThan(catchAllIdx)
+    }
+
+    // Specific locale subpaths must precede generic /:slug rules.
+    const idxOf = (src) => rewrites.findIndex((r) => r.source === src && !r.has)
+    expect(idxOf('/apps/zh-hant/:slug')).toBeLessThan(idxOf('/apps/:slug'))
+    expect(idxOf('/apps/en/:slug')).toBeLessThan(idxOf('/apps/:slug'))
+    expect(idxOf('/guides/zh-hant/:slug')).toBeLessThan(idxOf('/guides/:slug'))
+    expect(idxOf('/guides/en/:slug')).toBeLessThan(idxOf('/guides/:slug'))
+  })
+
   test('blocks indexing on staging hosts and disallows /videos/auth/ crawl waste in production robots.txt', async () => {
     const config = JSON.parse(await readFile(path.join(process.cwd(), 'vercel.json'), 'utf8'))
     const stagingNoindex = config.headers.find(

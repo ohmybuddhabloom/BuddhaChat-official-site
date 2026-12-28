@@ -1,0 +1,2638 @@
+import { STORE_LINKS, localizedAppPath, localizedDharmaPath, localizedGuidePath } from './aso-store-config.mjs';
+
+export const ASO_PAGES = [
+  // =========================================================================
+  // 1. /apps/ — BuddhaChat Free Mindfulness & Scriptures App Family
+  // =========================================================================
+  {
+    id: 'apps-family',
+    kind: 'apps-family',
+    paths: {
+      zh: '/apps/',
+      zhTw: '/apps/zh-hant/',
+      en: '/apps/en/',
+    },
+    priority: '0.9',
+    copy: {
+      zh: {
+        title: 'App 家族：息心冥想与随身典籍 | BuddhaChat',
+        metaDesc: '对比三款官方 App：BuddhaChat（开示、读经、功课与 AI 问佛）、息心冥想（1,300 余首音乐）与随身典籍（四千余部典籍），后两款免费无广告。',
+        h1: 'BuddhaChat App 家族：三款官方应用对比',
+        lead: '想一站式听开示、读经、问佛，可以用 BuddhaChat；只想听冥想音乐或只想读典籍，可以用息心冥想或随身典籍。三款 App 都可以先用游客身份使用，登录同一个 BuddhaChat 账号后可在多台设备间同步。',
+        eyebrow: '官方应用 · iOS 与 Android',
+        badges: ['两款独立 App 无广告、无内购', '支持游客使用', '同一账号多设备同步'],
+        cardsHeading: '三款官方应用一览',
+        apps: [
+          {
+            key: 'buddhachat',
+            name: 'BuddhaChat（主应用）',
+            tagline: '法师开示、读经、佛乐、每日功课与 AI 问佛',
+            badge: '主应用',
+            highlights: [
+              'AI 问佛：受佛法启发的 AI 对话，内容由 AI 生成，仅供参考',
+              '1,700 余场法师开示视频与 3,600 余篇源慧法师问答文章',
+              '四千余部典籍中文原文，配 AI 白话讲解与朗读',
+              '坐禅、木鱼、持咒诵经、念佛等每日功课，以及唱诵与静心音乐',
+            ],
+            iosUrl: STORE_LINKS.buddhachat.appStore,
+            iosLabel: 'App Store 下载',
+            iosNote: 'iOS 与 Android 均已上线',
+            playUrl: STORE_LINKS.buddhachat.googlePlay,
+            playLabel: 'Google Play 下载',
+            detailHref: '/download',
+            detailLabel: '官方下载与安卓安装包 →',
+          },
+          {
+            key: 'mindAtRest',
+            name: '息心冥想（Mind at Rest）',
+            tagline: '按场景整理的冥想与放松音乐',
+            badge: '免费 · 无广告 · 无内购',
+            highlights: [
+              '1,300 余首冥想与放松音乐，按静心、睡眠、专注、瑜伽、吟诵等场景整理',
+              '每天一组今日推荐，也可按标题搜索',
+              '支持后台与锁屏播放、播放队列、睡眠定时',
+              '收藏与最近聆听；登录后可在多台设备间同步',
+            ],
+            iosUrl: STORE_LINKS.mindAtRest.appStore,
+            iosLabel: 'App Store 下载',
+            iosNote: 'iOS 版已上架（中国大陆除外，其他地区以当地商店为准）',
+            playUrl: STORE_LINKS.mindAtRest.googlePlay,
+            playLabel: 'Google Play 获取',
+            detailHref: localizedAppPath('zh', 'mind-at-rest'),
+            detailLabel: '查看息心冥想详情页 →',
+          },
+          {
+            key: 'pocketSutras',
+            name: '随身典籍（Pocket Sutras）',
+            tagline: '四千余部典籍中文原文，配 AI 白话讲解与朗读',
+            badge: '免费 · 无广告 · 无内购',
+            highlights: [
+              '收录四千余部传统典籍中文原文，按新手入门、日常诵读、一口气读完、系统研读等路径整理',
+              '纸色、青白、夜读三种主题，字体、字号与行距可调，原文可简繁切换',
+              'AI 白话讲解每天免费 2 段；AI 合成语音逐段朗读，1–2 倍速',
+              '书签、高亮与段落笔记；登录后阅读进度与笔记可在多台设备间同步',
+            ],
+            iosUrl: STORE_LINKS.pocketSutras.appStore,
+            iosLabel: 'App Store 下载',
+            iosNote: 'iOS 版已上架（中国大陆除外，其他地区以当地商店为准）',
+            playUrl: STORE_LINKS.pocketSutras.googlePlay,
+            playLabel: 'Google Play 获取',
+            detailHref: localizedAppPath('zh', 'pocket-sutras'),
+            detailLabel: '查看随身典籍详情页 →',
+          },
+        ],
+        tableHeading: '三款应用对比',
+        tableHeaders: ['对比维度', 'BuddhaChat', '息心冥想', '随身典籍'],
+        tableRows: [
+          ['费用与内购', '核心功能免费，另有可选会员等内购', '免费 · 无内购', '免费 · 无内购'],
+          ['广告', '无第三方广告', '无广告', '无广告'],
+          ['核心定位', '听开示、读经、问佛与每日功课', '冥想与放松音乐', '典籍原文阅读与朗读'],
+          ['冥想音乐', '支持', '1,300 余首，含睡眠定时', '—'],
+          ['典籍阅读与朗读', '支持', '—', '四千余部中文原文，AI 讲解每天免费 2 段'],
+          ['法师开示与 AI 问答', '支持', '—', '—'],
+          ['账号与同步', '统一 BuddhaChat 账号 / 游客可用', '统一账号同步 / 游客可用', '统一账号同步 / 游客可用'],
+          ['适合谁', '想听开示、读经和提问的用户', '只想听冥想音乐的用户', '只想安静读典籍的用户'],
+        ],
+        guidesHeading: '入门指南与选型说明',
+        guides: [
+          { href: localizedGuidePath('zh', 'buddhist-scripture-reading-apps'), title: '有什么可以读佛经、听经又看经文的 App？', meta: '怎么选 · 随身典籍与 BuddhaChat 能做什么和不能做什么' },
+          { href: localizedGuidePath('zh', 'beginner-buddhism-and-ai-dharma-apps'), title: '初学佛、念佛功课与向 AI 请教佛法用什么 App？', meta: '入门路径 · 每日功课与 AI 问佛边界' },
+          { href: localizedGuidePath('zh', 'meditation-and-sleep-music-apps'), title: '无广告冥想、禅修与助眠雨声 App 怎么选', meta: '禅修入门 · 打坐背景音 · 雨声与白噪音曲目' },
+          { href: localizedGuidePath('zh', 'heart-sutra-plain-guide'), title: '《心经》分段白话讲解与念诵指南', meta: '全文 260 字 · 七段经文的白话解读与读经 App' },
+          { href: localizedGuidePath('zh', 'diamond-sutra-plain-guide'), title: '《金刚经》在线白话解读：四处名句与读诵步骤', meta: '在线原文、白话解读与日常应用' },
+          { href: localizedGuidePath('zh', 'ksitigarbha-sutra-reading-guide'), title: '《地藏经》读诵入门指南', meta: '十三品结构 · 分段读法与读经工具' },
+          { href: localizedGuidePath('zh', 'buddhist-calm-for-anxiety-sleep'), title: '5 分钟佛法静心练习：焦虑或睡不着时可以试试', meta: '放慢呼吸 · 觉察念头 · 不替代医疗' },
+        ],
+        faqs: [
+          {
+            q: '息心冥想和随身典籍真的完全免费且没有广告吗？',
+            a: '是的。息心冥想（Mind at Rest）与随身典籍（Pocket Sutras）没有广告、没有订阅，也没有 App 内购买。随身典籍的 AI 白话讲解每天免费 2 段。',
+          },
+          {
+            q: '不注册账号可以直接使用这三款 App 吗？',
+            a: '可以。三款应用都可以用游客身份使用；想在多台设备间同步收藏、笔记或阅读进度时，再用 Apple、Google 或邮箱登录 BuddhaChat 账号。',
+          },
+          {
+            q: '息心冥想和随身典籍在 iPhone 上可以下载了吗？',
+            a: '可以。两款 App 的 iOS 版已在美国、日本、韩国、新加坡、马来西亚、越南、泰国以及香港、台湾等地的 App Store 上架，中国大陆暂不提供，其他地区以当地商店显示为准。Android 版见 Google Play。',
+          },
+          {
+            q: '我已经安装了 BuddhaChat，还需要再装独立工具吗？',
+            a: 'BuddhaChat 里已有典籍阅读、冥想音乐、法师开示与 AI 问佛。如果你只想要一个单独听音乐或读典籍的 App，可以另装息心冥想或随身典籍。',
+          },
+        ],
+      },
+      zhTw: {
+        title: 'App 家族：息心冥想與隨身典籍 | BuddhaChat',
+        metaDesc: '對比三款官方 App：BuddhaChat（開示、讀經、功課與 AI 問佛）、息心冥想（1,300 餘首音樂）與隨身典籍（四千餘部典籍），後兩款免費無廣告。',
+        h1: 'BuddhaChat App 家族：三款官方應用對比',
+        lead: '想一站式聽開示、讀經、問佛，可以用 BuddhaChat；只想聽冥想音樂或只想讀典籍，可以用息心冥想或隨身典籍。三款 App 都可以先用遊客身份使用，登入同一個 BuddhaChat 帳號後可在多台裝置間同步。',
+        eyebrow: '官方應用 · iOS 與 Android',
+        badges: ['兩款獨立 App 無廣告、無內購', '支援遊客使用', '同一帳號多裝置同步'],
+        cardsHeading: '三款官方應用一覽',
+        apps: [
+          {
+            key: 'buddhachat',
+            name: 'BuddhaChat（主應用）',
+            tagline: '法師開示、讀經、佛樂、每日功課與 AI 問佛',
+            badge: '主應用',
+            highlights: [
+              'AI 問佛：受佛法啟發的 AI 對話，內容由 AI 生成，僅供參考',
+              '1,700 餘場法師開示影片與 3,600 餘篇源慧法師問答文章',
+              '四千餘部典籍中文原文，配 AI 白話講解與朗讀',
+              '坐禪、木魚、持咒誦經、念佛等每日功課，以及唱誦與靜心音樂',
+            ],
+            iosUrl: STORE_LINKS.buddhachat.appStore,
+            iosLabel: 'App Store 下載',
+            iosNote: 'iOS 與 Android 均已上線',
+            playUrl: STORE_LINKS.buddhachat.googlePlay,
+            playLabel: 'Google Play 下載',
+            detailHref: '/download',
+            detailLabel: '官方下載與安卓安裝包 →',
+          },
+          {
+            key: 'mindAtRest',
+            name: '息心冥想（Mind at Rest）',
+            tagline: '按場景整理的冥想與放鬆音樂',
+            badge: '免費 · 無廣告 · 無內購',
+            highlights: [
+              '1,300 餘首冥想與放鬆音樂，按靜心、睡眠、專注、瑜伽、吟誦等場景整理',
+              '每天一組今日推薦，也可按標題搜尋',
+              '支援背景與鎖定畫面播放、播放佇列、睡眠定時',
+              '收藏與最近聆聽；登入後可在多台裝置間同步',
+            ],
+            iosUrl: STORE_LINKS.mindAtRest.appStore,
+            iosLabel: 'App Store 下載',
+            iosNote: 'iOS 版已上架（中國大陸除外，其他地區以當地商店為準）',
+            playUrl: STORE_LINKS.mindAtRest.googlePlay,
+            playLabel: 'Google Play 取得',
+            detailHref: localizedAppPath('zhTw', 'mind-at-rest'),
+            detailLabel: '查看息心冥想詳情頁 →',
+          },
+          {
+            key: 'pocketSutras',
+            name: '隨身典籍（Pocket Sutras）',
+            tagline: '四千餘部典籍中文原文，配 AI 白話講解與朗讀',
+            badge: '免費 · 無廣告 · 無內購',
+            highlights: [
+              '收錄四千餘部傳統典籍中文原文，按新手入門、日常誦讀、一口氣讀完、系統研讀等路徑整理',
+              '紙色、青白、夜讀三種主題，字型、字號與行距可調，原文可簡繁切換',
+              'AI 白話講解每天免費 2 段；AI 合成語音逐段朗讀，1–2 倍速',
+              '書籤、高亮與段落筆記；登入後閱讀進度與筆記可在多台裝置間同步',
+            ],
+            iosUrl: STORE_LINKS.pocketSutras.appStore,
+            iosLabel: 'App Store 下載',
+            iosNote: 'iOS 版已上架（中國大陸除外，其他地區以當地商店為準）',
+            playUrl: STORE_LINKS.pocketSutras.googlePlay,
+            playLabel: 'Google Play 取得',
+            detailHref: localizedAppPath('zhTw', 'pocket-sutras'),
+            detailLabel: '查看隨身典籍詳情頁 →',
+          },
+        ],
+        tableHeading: '三款應用對比',
+        tableHeaders: ['對比維度', 'BuddhaChat', '息心冥想', '隨身典籍'],
+        tableRows: [
+          ['費用與內購', '核心功能免費，另有可選會員等內購', '免費 · 無內購', '免費 · 無內購'],
+          ['廣告', '無第三方廣告', '無廣告', '無廣告'],
+          ['核心定位', '聽開示、讀經、問佛與每日功課', '冥想與放鬆音樂', '典籍原文閱讀與朗讀'],
+          ['冥想音樂', '支援', '1,300 餘首，含睡眠定時', '—'],
+          ['典籍閱讀與朗讀', '支援', '—', '四千餘部中文原文，AI 講解每天免費 2 段'],
+          ['法師開示與 AI 問答', '支援', '—', '—'],
+          ['帳號與同步', '統一 BuddhaChat 帳號 / 遊客可用', '統一帳號同步 / 遊客可用', '統一帳號同步 / 遊客可用'],
+          ['適合誰', '想聽開示、讀經和提問的使用者', '只想聽冥想音樂的使用者', '只想安靜讀典籍的使用者'],
+        ],
+        guidesHeading: '入門指南與選型說明',
+        guides: [
+          { href: localizedGuidePath('zhTw', 'buddhist-scripture-reading-apps'), title: '有什麼可以讀佛經、聽經又看經文的 App？', meta: '怎麼選 · 隨身典籍與 BuddhaChat 能做什麼和不能做什麼' },
+          { href: localizedGuidePath('zhTw', 'beginner-buddhism-and-ai-dharma-apps'), title: '初學佛、念佛功課與向 AI 請教佛法用什麼 App？', meta: '入門路徑 · 每日功課與 AI 問佛邊界' },
+          { href: localizedGuidePath('zhTw', 'meditation-and-sleep-music-apps'), title: '無廣告冥想、禪修與助眠雨聲 App 怎麼選', meta: '禪修入門 · 打坐背景音 · 雨聲與白噪音曲目' },
+          { href: localizedGuidePath('zhTw', 'heart-sutra-plain-guide'), title: '《心經》分段白話講解與念誦指南', meta: '全文 260 字 · 七段經文的白話解讀與讀經 App' },
+          { href: localizedGuidePath('zhTw', 'diamond-sutra-plain-guide'), title: '《金剛經》線上白話解讀：四處名句與讀誦步驟', meta: '線上原文、白話解讀與日常應用' },
+          { href: localizedGuidePath('zhTw', 'ksitigarbha-sutra-reading-guide'), title: '《地藏經》讀誦入門指南', meta: '十三品結構 · 分段讀法與讀經工具' },
+          { href: localizedGuidePath('zhTw', 'buddhist-calm-for-anxiety-sleep'), title: '5 分鐘佛法靜心練習：焦慮或睡不著時可以試試', meta: '放慢呼吸 · 覺察念頭 · 不替代醫療' },
+        ],
+        faqs: [
+          {
+            q: '息心冥想和隨身典籍真的完全免費且沒有廣告嗎？',
+            a: '是的。息心冥想（Mind at Rest）與隨身典籍（Pocket Sutras）沒有廣告、沒有訂閱，也沒有 App 內購買。隨身典籍的 AI 白話講解每天免費 2 段。',
+          },
+          {
+            q: '不註冊帳號可以直接使用這三款 App 嗎？',
+            a: '可以。三款應用都可以用遊客身份使用；想在多台裝置間同步收藏、筆記或閱讀進度時，再用 Apple、Google 或電子郵件登入 BuddhaChat 帳號。',
+          },
+          {
+            q: '息心冥想和隨身典籍在 iPhone 上可以下載了嗎？',
+            a: '可以。兩款 App 的 iOS 版已在美國、日本、韓國、新加坡、馬來西亞、越南、泰國以及香港、台灣等地的 App Store 上架，中國大陸暫不提供，其他地區以當地商店顯示為準。Android 版見 Google Play。',
+          },
+          {
+            q: '我已經安裝了 BuddhaChat，還需要再裝獨立工具嗎？',
+            a: 'BuddhaChat 裡已有典籍閱讀、冥想音樂、法師開示與 AI 問佛。如果你只想要一個單獨聽音樂或讀典籍的 App，可以另裝息心冥想或隨身典籍。',
+          },
+        ],
+      },
+      en: {
+        title: 'BuddhaChat, Mind at Rest & Pocket Sutras | BuddhaChat',
+        metaDesc: 'Compare BuddhaChat (talks, sutras, practice & AI), Mind at Rest (1,300+ tracks) and Pocket Sutras (4,000+ Chinese texts). The last two are free, no ads.',
+        h1: 'The BuddhaChat App Family: Three Official Apps Compared',
+        lead: 'Use BuddhaChat for talks, sutras, daily practice and AI reflection in one place. If you only want meditation music, or only want to read the texts, use Mind at Rest or Pocket Sutras. All three work as a guest, and one BuddhaChat account syncs them across devices.',
+        eyebrow: 'Official Apps · iOS & Android',
+        badges: ['Two standalone apps with no ads or IAP', 'Guest mode', 'One account across devices'],
+        cardsHeading: 'The Three Apps',
+        apps: [
+          {
+            key: 'buddhachat',
+            name: 'BuddhaChat (Main App)',
+            tagline: 'Dharma talks, sutras, Buddhist music, daily practice and AI reflection',
+            badge: 'Main App',
+            highlights: [
+              'Ask: an AI companion inspired by Buddhist teachings; replies are AI-generated and for reference only',
+              '1,700+ Dharma talk videos and 3,600+ Q&A articles by Master Yuanhui',
+              '4,000+ Buddhist texts in Chinese, with AI plain-language explanations and read-aloud',
+              'Sitting meditation, wooden fish, recitation and nianfo, plus chants and meditation music',
+            ],
+            iosUrl: STORE_LINKS.buddhachat.appStore,
+            iosLabel: 'Download on App Store',
+            iosNote: 'Available on iOS and Android',
+            playUrl: STORE_LINKS.buddhachat.googlePlay,
+            playLabel: 'Get on Google Play',
+            detailHref: '/download/en',
+            detailLabel: 'Official Download Page →',
+          },
+          {
+            key: 'mindAtRest',
+            name: 'Mind at Rest: Zen Meditation',
+            tagline: 'Meditation and relaxation music, organized by scene',
+            badge: 'Free · No Ads · No In-App Purchases',
+            highlights: [
+              '1,300+ meditation and relaxation tracks for stillness, sleep, focus, yoga and chanting',
+              'A fresh set of picks every day, plus search by title',
+              'Background and lock-screen playback, a play queue and a sleep timer',
+              'Favorites and recently played, synced across devices when you sign in',
+            ],
+            iosUrl: STORE_LINKS.mindAtRest.appStore,
+            iosLabel: 'Download on App Store',
+            iosNote: 'Available on iOS (not in mainland China; check your local App Store elsewhere)',
+            playUrl: STORE_LINKS.mindAtRest.googlePlay,
+            playLabel: 'Get on Google Play',
+            detailHref: localizedAppPath('en', 'mind-at-rest'),
+            detailLabel: 'Explore Mind at Rest →',
+          },
+          {
+            key: 'pocketSutras',
+            name: 'Pocket Sutras: Buddhist Texts',
+            tagline: '4,000+ Buddhist texts in Chinese, with AI plain-language explanations and read-aloud',
+            badge: 'Free · No Ads · No In-App Purchases',
+            highlights: [
+              'Full Chinese text of 4,000+ Buddhist texts, in paths for beginners, daily recitation, short reads and deep study',
+              'Paper, mist and night themes; adjustable font, size and line spacing; Simplified/Traditional Chinese switch',
+              '2 free AI explanations a day; AI-synthesized read-aloud at 1x–2x speed',
+              'Bookmarks, highlights and notes; reading progress and notes sync when you sign in',
+            ],
+            iosUrl: STORE_LINKS.pocketSutras.appStore,
+            iosLabel: 'Download on App Store',
+            iosNote: 'Available on iOS (not in mainland China; check your local App Store elsewhere)',
+            playUrl: STORE_LINKS.pocketSutras.googlePlay,
+            playLabel: 'Get on Google Play',
+            detailHref: localizedAppPath('en', 'pocket-sutras'),
+            detailLabel: 'Explore Pocket Sutras →',
+          },
+        ],
+        tableHeading: 'Side-by-Side Comparison',
+        tableHeaders: ['Feature', 'BuddhaChat', 'Mind at Rest', 'Pocket Sutras'],
+        tableRows: [
+          ['Pricing & IAP', 'Free core; optional membership and other purchases', 'Free · No IAP', 'Free · No IAP'],
+          ['Ads', 'No third-party ads', 'No ads', 'No ads'],
+          ['Core Focus', 'Talks, sutras, AI reflection and daily practice', 'Meditation and relaxation music', 'Reading and listening to the texts'],
+          ['Meditation Music', 'Included', '1,300+ tracks with a sleep timer', '—'],
+          ['Buddhist Texts (in Chinese)', 'Included', '—', '4,000+ texts; 2 free AI explanations a day'],
+          ['Dharma Talks & AI Q&A', 'Included', '—', '—'],
+          ['Account & Guest Mode', 'Guest mode + unified sync', 'Guest mode + unified sync', 'Guest mode + unified sync'],
+          ['Best For', 'People who want talks, texts and AI in one app', 'People who only want meditation music', 'People who read Buddhist texts in Chinese'],
+        ],
+        guidesHeading: 'App Selection & Plain-Language Guides',
+        guides: [
+          { href: localizedGuidePath('en', 'buddhist-scripture-reading-apps'), title: 'Apps to Read and Listen to Buddhist Sutras: How to Choose', meta: 'What Pocket Sutras and BuddhaChat can and cannot do' },
+          { href: localizedGuidePath('en', 'beginner-buddhism-and-ai-dharma-apps'), title: 'Buddhist Apps for Beginners, Daily Practice & AI Dharma Q&A', meta: 'Starting paths, daily practice logs & AI boundaries' },
+          { href: localizedGuidePath('en', 'meditation-and-sleep-music-apps'), title: 'Ad-Free Meditation, Rain & Sleep Music Apps', meta: 'Sitting audio, sleep timers & rain/white noise tracks' },
+          { href: localizedGuidePath('en', 'heart-sutra-plain-guide'), title: 'Heart Sutra: Plain-Language Guide to Seven Passages', meta: 'The 260-character text, explained passage by passage' },
+          { href: localizedGuidePath('en', 'diamond-sutra-plain-guide'), title: 'Read the Diamond Sutra Online in Plain English: Four Passages', meta: 'Original text, plain meaning and everyday use' },
+          { href: localizedGuidePath('en', 'ksitigarbha-sutra-reading-guide'), title: 'How to Read and Recite the Ksitigarbha Sutra', meta: '13-chapter overview, paced reading & reading apps' },
+          { href: localizedGuidePath('en', 'buddhist-calm-for-anxiety-sleep'), title: 'A 5-Minute Buddhist Calm Practice for Anxious or Sleepless Moments', meta: 'Slow breathing and noticing thoughts; not medical care' },
+        ],
+        faqs: [
+          {
+            q: 'Are Mind at Rest and Pocket Sutras really free, with no ads or in-app purchases?',
+            a: 'Yes. Neither app has ads, subscriptions or in-app purchases. Pocket Sutras includes 2 free AI explanations a day.',
+          },
+          {
+            q: 'Do I have to create an account before using the apps?',
+            a: 'No. All three apps work as a guest. Sign in with Apple, Google or email only if you want favorites, notes or reading progress synced across devices.',
+          },
+          {
+            q: 'Can I download Mind at Rest and Pocket Sutras on iPhone?',
+            a: 'Yes. Both iOS apps are on the App Store in the United States, Japan, Korea, Singapore, Malaysia, Vietnam, Thailand, Hong Kong and Taiwan, among others. They are not offered in mainland China; elsewhere, check your local App Store. For Android, see Google Play.',
+          },
+          {
+            q: 'If I already use BuddhaChat, why might I install a companion app?',
+            a: 'BuddhaChat already includes texts, meditation music, Dharma talks and AI Q&A. Install Mind at Rest or Pocket Sutras if you want a separate app just for music or just for reading.',
+          },
+        ],
+      },
+    },
+  },
+
+  // =========================================================================
+  // 2. /apps/mind-at-rest/ — Mind at Rest / 息心冥想
+  // STRICT zh-CN COMPLIANCE: mindful meditation/sleep/focus music ONLY (NO 佛经/佛乐!)
+  // =========================================================================
+  {
+    id: 'mind-at-rest',
+    kind: 'app-single',
+    appKey: 'mindAtRest',
+    paths: {
+      zh: '/apps/mind-at-rest/',
+      zhTw: '/apps/zh-hant/mind-at-rest/',
+      en: '/apps/en/mind-at-rest/',
+    },
+    priority: '0.9',
+    copy: {
+      zh: {
+        title: '无广告冥想与雨声助眠：息心冥想 | BuddhaChat',
+        metaDesc: '息心冥想收录 1,300 余首冥想与放松曲目，含三百多首雨声及海浪、流水、鸟鸣与白噪音，支持睡眠定时与锁屏播放，免费无广告无内购。',
+        h1: '息心冥想：免费、无广告的冥想与放松音乐 App',
+        lead: '息心冥想只做一件事：打开就能听冥想、雨声与放松音乐。1,300 余首曲目按场景整理，含三百多首雨声及海浪、流水、鸟鸣和白噪音曲目，无需注册即可使用全部功能。',
+        eyebrow: '免费 · 无广告 · 无内购',
+        badges: ['1,300 余首音乐', '睡眠定时与后台播放', '无需注册'],
+        storePrimaryLabel: 'Google Play 获取息心冥想',
+        storeIosLabel: 'App Store 下载息心冥想',
+        storeIosNote: 'iOS 版已上架（中国大陆除外，其他地区以当地商店为准）；界面支持简体中文、繁体中文与英文。',
+        crossLinkLabel: '查看 BuddhaChat iOS（日常静心专页）',
+        crossLinkUrl: STORE_LINKS.buddhachat.cpp.dailyPractice,
+        featuresHeading: '主要功能',
+        features: [
+          { title: '按场景整理的曲库与雨声白噪音', desc: '按静心、睡眠、专注、瑜伽、吟诵等场景找音乐，含三百多首雨声曲目及海浪、流水、鸟鸣和白噪音曲目，也可直接按标题搜索。' },
+          { title: '今日推荐', desc: '每天为你挑选一组曲目，打开即可播放。' },
+          { title: '睡眠定时与后台播放', desc: '可设 15、30、60 分钟或本曲结束后停止；支持后台与锁屏播放，也可管理播放队列。' },
+          { title: '无广告、无内购、无需注册', desc: '游客可以使用全部功能；登录后，收藏与聆听记录可在多台设备间同步。' },
+        ],
+        scenariosHeading: '什么时候打开息心冥想？',
+        scenarios: [
+          '睡前：选睡眠场景，设好 30 分钟定时。',
+          '工作或学习时：选专注场景，当作背景音乐。',
+          '通勤或午休时：听一两首静心曲目，歇一会儿。',
+          '拉伸、瑜伽或冥想时：选瑜伽或静心场景作背景音乐。',
+        ],
+        relatedHeading: '延伸静心资源',
+        relatedLinks: [
+          { href: localizedGuidePath('zh', 'meditation-and-sleep-music-apps'), title: '无广告冥想、禅修与助眠雨声 App 怎么选', meta: '对比选型、打坐音乐与雨声/白噪音曲目说明' },
+          { href: localizedGuidePath('zh', 'buddhist-calm-for-anxiety-sleep'), title: '5 分钟静心练习：焦虑或睡不着时可以试试', meta: '放慢呼吸与觉察念头的日常练习' },
+          { href: localizedAppPath('zh', 'pocket-sutras'), title: '随身典籍（Pocket Sutras）— 四千余部典籍原文阅读与朗读', meta: '同系列，免费、无广告、无内购' },
+          { href: localizedAppPath('zh'), title: '对比 BuddhaChat 三款 App', meta: '按需要选择' },
+        ],
+        faqs: [
+          {
+            q: '息心冥想真的免费、没有广告吗？',
+            a: '是的。息心冥想没有广告、没有订阅，也没有 App 内购买，也不发推送通知。',
+          },
+          {
+            q: '息心冥想有雨声、白噪音，或者适合打坐时播放的音乐吗？',
+            a: '有的。息心冥想有三百多首雨声曲目，也有海浪、流水、鸟鸣和白噪音曲目（例如《乡村的暴雨声》《暴雨击打天窗》《白噪声自然音》《飞机舱白噪音》《湖屋蛙叫鸟鸣》），以及按静心、睡眠、专注、瑜伽、吟诵等场景整理的曲目，可以直接搜标题；它不能自己把几种声音叠在一起调音量。此外，放松音乐仅用于日常身心调适，不能替代专业医疗服务。',
+          },
+          {
+            q: '息心冥想支持锁屏和后台播放吗？',
+            a: '支持。锁屏或切到其他 App 时音乐会继续播放；设了睡眠定时，到点会自动暂停。',
+          },
+          {
+            q: '哪些地区可以下载息心冥想？',
+            a: 'iOS 版已在美国、日本、韩国、新加坡、马来西亚、越南、泰国以及香港、台湾等地的 App Store 上架，中国大陆暂不提供，其他地区以当地商店显示为准；Android 版见 Google Play。界面支持简体中文、繁体中文与英文，跟随手机语言。',
+          },
+          {
+            q: '不注册账号可以用息心冥想吗？',
+            a: '可以。游客可以使用全部功能；想在多台设备间同步收藏与聆听记录时，再用 Apple、Google 或邮箱登录。',
+          },
+        ],
+        legalLabel: '隐私政策与支持',
+        legalPrivacy: `${STORE_LINKS.mindAtRest.legalBase}/privacy`,
+        legalTerms: `${STORE_LINKS.mindAtRest.legalBase}/terms`,
+        legalSupport: `${STORE_LINKS.mindAtRest.legalBase}/support`,
+        strictNoReligiousFooter: true,
+      },
+      zhTw: {
+        title: '無廣告冥想與雨聲助眠：息心冥想 | BuddhaChat',
+        metaDesc: '息心冥想收錄 1,300 餘首冥想與放鬆曲目，含三百多首雨聲及海浪、流水、鳥鳴與白噪音，支援睡眠定時與鎖定畫面播放，免費無廣告無內購。',
+        h1: '息心冥想：免費、無廣告的冥想與放鬆音樂 App',
+        lead: '息心冥想只做一件事：打開就能聽冥想、雨聲與放鬆音樂。1,300 餘首曲目按場景整理，含三百多首雨聲及海浪、流水、鳥鳴和白噪音曲目，無需註冊即可使用全部功能。',
+        eyebrow: '免費 · 無廣告 · 無內購',
+        badges: ['1,300 餘首音樂', '睡眠定時與背景播放', '無需註冊'],
+        storePrimaryLabel: 'Google Play 取得息心冥想',
+        storeIosLabel: 'App Store 下載息心冥想',
+        storeIosNote: 'iOS 版已上架（中國大陸除外，其他地區以當地商店為準）；介面支援簡體中文、繁體中文與英文。',
+        crossLinkLabel: '查看 BuddhaChat iOS（日常靜心專頁）',
+        crossLinkUrl: STORE_LINKS.buddhachat.cpp.dailyPractice,
+        featuresHeading: '主要功能',
+        features: [
+          { title: '按場景整理的曲庫與雨聲白噪音', desc: '按靜心、睡眠、專注、瑜伽、吟誦等場景找音樂，含三百多首雨聲曲目及海浪、流水、鳥鳴和白噪音曲目，也可直接按標題搜尋。' },
+          { title: '今日推薦', desc: '每天為你挑選一組曲目，打開即可播放。' },
+          { title: '睡眠定時與背景播放', desc: '可設 15、30、60 分鐘或本曲結束後停止；支援背景與鎖定畫面播放，也可管理播放佇列。' },
+          { title: '無廣告、無內購、無需註冊', desc: '遊客可以使用全部功能；登入後，收藏與聆聽記錄可在多台裝置間同步。' },
+        ],
+        scenariosHeading: '什麼時候打開息心冥想？',
+        scenarios: [
+          '睡前：選睡眠場景，設好 30 分鐘定時。',
+          '工作或學習時：選專注場景，當作背景音樂。',
+          '通勤或午休時：聽一兩首靜心曲目，歇一會兒。',
+          '伸展、瑜伽或冥想時：選瑜伽或靜心場景作背景音樂。',
+        ],
+        relatedHeading: '延伸靜心資源',
+        relatedLinks: [
+          { href: localizedGuidePath('zhTw', 'meditation-and-sleep-music-apps'), title: '無廣告冥想、禪修與助眠雨聲 App 怎麼選', meta: '對比選型、打坐音樂與雨聲/白噪音曲目說明' },
+          { href: localizedGuidePath('zhTw', 'buddhist-calm-for-anxiety-sleep'), title: '5 分鐘靜心練習：焦慮或睡不著時可以試試', meta: '放慢呼吸與覺察念頭的日常練習' },
+          { href: localizedAppPath('zhTw', 'pocket-sutras'), title: '隨身典籍（Pocket Sutras）— 四千餘部典籍原文閱讀與朗讀', meta: '同系列，免費、無廣告、無內購' },
+          { href: localizedAppPath('zhTw'), title: '對比 BuddhaChat 三款 App', meta: '按需要選擇' },
+        ],
+        faqs: [
+          {
+            q: '息心冥想真的免費、沒有廣告嗎？',
+            a: '是的。息心冥想沒有廣告、沒有訂閱，也沒有 App 內購買，也不傳送推播通知。',
+          },
+          {
+            q: '息心冥想有雨聲、白噪音，或者適合打坐時播放的音樂嗎？',
+            a: '有的。息心冥想有三百多首雨聲曲目，也有海浪、流水、鳥鳴和白噪音曲目（例如《鄉村的暴雨聲》《暴雨擊打天窗》《白噪聲自然音》《飛機艙白噪音》《湖屋蛙叫鳥鳴》），以及按靜心、睡眠、專注、瑜伽、吟誦等場景整理的曲目，可以直接搜標題；它不能自己把幾種聲音疊在一起調音量。此外，放鬆音樂僅用於日常身心調適，不能替代專業醫療服務。',
+          },
+          {
+            q: '息心冥想支援鎖屏和背景播放嗎？',
+            a: '支援。鎖定畫面或切到其他 App 時音樂會繼續播放；設了睡眠定時，到點會自動暫停。',
+          },
+          {
+            q: '哪些地區可以下載息心冥想？',
+            a: 'iOS 版已在美國、日本、韓國、新加坡、馬來西亞、越南、泰國以及香港、台灣等地的 App Store 上架，中國大陸暫不提供，其他地區以當地商店顯示為準；Android 版見 Google Play。介面支援簡體中文、繁體中文與英文，跟隨手機語言。',
+          },
+          {
+            q: '不註冊帳號可以用息心冥想嗎？',
+            a: '可以。遊客可以使用全部功能；想在多台裝置間同步收藏與聆聽記錄時，再用 Apple、Google 或電子郵件登入。',
+          },
+        ],
+        legalLabel: '隱私政策與支援',
+        legalPrivacy: `${STORE_LINKS.mindAtRest.legalBase}/privacy`,
+        legalTerms: `${STORE_LINKS.mindAtRest.legalBase}/terms`,
+        legalSupport: `${STORE_LINKS.mindAtRest.legalBase}/support`,
+      },
+      en: {
+        title: 'Free Meditation & Rain Sounds: Mind at Rest | BuddhaChat',
+        metaDesc: 'Mind at Rest has 1,300+ meditation and sleep tracks—including 300+ rain tracks, waves, birdsong and white noise—with a sleep timer. Free, no ads.',
+        h1: 'Mind at Rest: Free Meditation & Sleep Music, No Ads',
+        lead: 'Mind at Rest does one thing: open the app and start listening. Its 1,300+ meditation and relaxation tracks—including over 300 rain tracks plus ocean waves, flowing water, birdsong and white noise—are organized by scene, and every feature works without an account.',
+        eyebrow: 'Free · No Ads · No In-App Purchases',
+        badges: ['1,300+ Tracks', 'Sleep Timer & Lock-Screen Playback', 'No Account Required'],
+        storePrimaryLabel: 'Get Mind at Rest on Google Play',
+        storeIosLabel: 'Get Mind at Rest on the App Store',
+        storeIosNote: 'Available on iOS (not in mainland China; check your local App Store elsewhere). Interface in English, Simplified Chinese and Traditional Chinese.',
+        crossLinkLabel: 'Try BuddhaChat iOS (Daily Practice)',
+        crossLinkUrl: STORE_LINKS.buddhachat.cpp.dailyPractice,
+        featuresHeading: 'What You Get',
+        features: [
+          { title: 'Scene Library, Rain & White Noise', desc: 'Browse stillness, sleep, focus, yoga and chanting tracks—including over 300 rain tracks plus ocean waves, flowing water, birdsong and white noise—or search directly by title.' },
+          { title: 'Today’s Picks', desc: 'A fresh set of tracks every day.' },
+          { title: 'Sleep Timer & Background Playback', desc: 'Stop after 15, 30 or 60 minutes, or at the end of the track. Playback continues in the background and on the lock screen, with a play queue.' },
+          { title: 'No Ads, No Purchases, No Sign-Up', desc: 'Every feature works as a guest. Sign in to sync favorites and listening history across devices.' },
+        ],
+        scenariosHeading: 'When to Open Mind at Rest',
+        scenarios: [
+          'Bedtime: pick a sleep track and set a 30-minute timer.',
+          'Work or study: play a focus track in the background.',
+          'A midday break: listen to a stillness track or two.',
+          'Stretching, yoga or meditation: use a yoga or stillness track as background music.',
+        ],
+        relatedHeading: 'Related Calm & App Resources',
+        relatedLinks: [
+          { href: localizedGuidePath('en', 'meditation-and-sleep-music-apps'), title: 'Ad-Free Meditation, Rain & Sleep Music Apps: How to Choose', meta: 'Sitting music, sleep timers & rain/white noise tracks' },
+          { href: localizedGuidePath('en', 'buddhist-calm-for-anxiety-sleep'), title: 'A 5-Minute Buddhist Calm Practice for Anxious or Sleepless Moments', meta: 'Everyday slow breathing and noticing thoughts' },
+          { href: localizedAppPath('en', 'pocket-sutras'), title: 'Pocket Sutras: 4,000+ Buddhist Texts in Chinese', meta: 'Sister app for reading and listening' },
+          { href: localizedAppPath('en'), title: 'Compare the Three BuddhaChat Apps', meta: 'BuddhaChat, Mind at Rest and Pocket Sutras' },
+        ],
+        faqs: [
+          {
+            q: 'Is Mind at Rest really a free meditation music app with no ads?',
+            a: 'Yes. Mind at Rest has no ads, no subscriptions, no in-app purchases and no push notifications.',
+          },
+          {
+            q: 'Does Mind at Rest include rain sounds, white noise or sitting meditation music?',
+            a: 'Yes. Mind at Rest has over 300 rain tracks, along with ocean waves, flowing water, birdsong and white noise tracks—plus stillness, sleep, focus, yoga and chanting tracks—searchable by title; it cannot layer multiple sounds together to adjust their volumes separately. Relaxation audio is for everyday unwind and does not replace medical care.',
+          },
+          {
+            q: 'Does Mind at Rest play in the background when my screen is locked?',
+            a: 'Yes. Audio continues in the background and on the lock screen, and pauses when your sleep timer ends.',
+          },
+          {
+            q: 'Can I use Mind at Rest without signing up?',
+            a: 'Yes. Every feature works as a guest. Sign in with Apple, Google or email only if you want favorites and listening history synced across devices.',
+          },
+          {
+            q: 'What is the difference between Mind at Rest and BuddhaChat?',
+            a: 'Mind at Rest only plays meditation and relaxation music. BuddhaChat also has AI Q&A, Dharma talk videos and Buddhist texts in Chinese.',
+          },
+        ],
+        legalLabel: 'Privacy & Support',
+        legalPrivacy: `${STORE_LINKS.mindAtRest.legalBase}/privacy`,
+        legalTerms: `${STORE_LINKS.mindAtRest.legalBase}/terms`,
+        legalSupport: `${STORE_LINKS.mindAtRest.legalBase}/support`,
+      },
+    },
+  },
+
+  // =========================================================================
+  // 3. /apps/pocket-sutras/ — Pocket Sutras / 随身典籍
+  // STRICT zh-CN COMPLIANCE: traditional classics / guoxue reading framing (NO 佛经/佛乐!)
+  // =========================================================================
+  {
+    id: 'pocket-sutras',
+    kind: 'app-single',
+    appKey: 'pocketSutras',
+    paths: {
+      zh: '/apps/pocket-sutras/',
+      zhTw: '/apps/zh-hant/pocket-sutras/',
+      en: '/apps/en/pocket-sutras/',
+    },
+    priority: '0.9',
+    copy: {
+      zh: {
+        title: '随身典籍：典籍阅读与朗读 App | BuddhaChat',
+        metaDesc: '随身典籍收录四千余部传统典籍中文原文，支持简繁切换、每天免费 2 段 AI 白话讲解与 AI 合成语音朗读，免费无广告无内购。',
+        h1: '随身典籍：四千余部传统典籍，读与听',
+        lead: '随身典籍收录四千余部传统典籍的中文原文。读到难懂的地方，可以点开 AI 白话讲解；不方便看屏幕时，可以听 AI 合成语音逐段朗读。',
+        eyebrow: '免费 · 无广告 · 无内购',
+        badges: ['四千余部典籍中文原文', 'AI 白话讲解每天免费 2 段', 'AI 合成语音朗读'],
+        storePrimaryLabel: 'Google Play 获取随身典籍',
+        storeIosLabel: 'App Store 下载随身典籍',
+        storeIosNote: 'iOS 版已上架（中国大陆除外，其他地区以当地商店为准）；界面支持简体中文、繁体中文与英文，典籍原文为中文。',
+        crossLinkLabel: '查看 BuddhaChat iOS（典籍研读专页）',
+        crossLinkUrl: STORE_LINKS.buddhachat.cpp.sutras,
+        featuresHeading: '主要功能',
+        features: [
+          { title: '按路径整理的典籍', desc: '按新手入门、日常诵读、一口气读完、系统研读等路径整理，可看目录，也可全文搜索。' },
+          { title: '可调的阅读器', desc: '纸色、青白、夜读三种主题，字体、字号与行距可调，原文可简繁切换。' },
+          { title: 'AI 白话讲解与朗读', desc: '点任意一段原文，AI 会用白话说明这段在说什么、关键词怎么懂，每天免费 2 段；朗读从当前段开始，1–2 倍速，支持后台与锁屏。讲解由 AI 生成，仅供参考；朗读语音为 AI 合成。' },
+          { title: '书签、高亮、笔记与阅读统计', desc: '书架收藏常读的典籍，给段落做高亮和笔记，随时查看阅读统计；登录后，阅读进度与笔记可在多台设备间同步。' },
+        ],
+        scenariosHeading: '适合这些日常阅读场景',
+        scenarios: [
+          '早晚诵读：从书架打开常读的典籍，接着上次的进度读。',
+          '通勤或散步：从当前段开始逐段朗读，锁屏也能听。',
+          '遇到难句：点开 AI 白话讲解，再对照原文写下笔记。',
+          '长期阅读：用书签、笔记和阅读统计记录读到哪里。',
+        ],
+        relatedHeading: '延伸经典阅读资源',
+        relatedLinks: [
+          { href: localizedGuidePath('zh', 'buddhist-scripture-reading-apps'), title: '读典籍、听朗读与看白话讲解 App 怎么选', meta: '对比独立阅读器与主应用的适用范围' },
+          { href: localizedGuidePath('zh', 'heart-sutra-plain-guide'), title: '《心经》分段白话讲解与念诵指南', meta: '全文 260 字的短篇经典' },
+          { href: localizedGuidePath('zh', 'diamond-sutra-plain-guide'), title: '《金刚经》在线白话解读：四处名句与读诵步骤', meta: '原文、白话与日常应用' },
+          { href: localizedGuidePath('zh', 'ksitigarbha-sutra-reading-guide'), title: '《地藏经》读诵入门指南', meta: '十三品结构与分段读诵方法' },
+          { href: localizedAppPath('zh', 'mind-at-rest'), title: '息心冥想（Mind at Rest）— 免费、无广告的冥想与放松音乐', meta: '同系列，免费、无广告、无内购' },
+        ],
+        faqs: [
+          {
+            q: '随身典籍收录了哪些内容，是否真的免费？',
+            a: '收录四千余部传统典籍的中文原文，并提供目录、全文搜索、简繁切换、朗读、书签与笔记。App 免费，无广告、无订阅、无 App 内购买；AI 白话讲解每天免费 2 段。',
+          },
+          {
+            q: 'AI 白话讲解和朗读功能怎么使用？',
+            a: '在阅读器里点任意一段原文，就可以看 AI 白话讲解（每天免费 2 段），或从这段开始朗读。朗读为 AI 合成语音，支持 1 至 2 倍速、后台与锁屏播放。讲解由 AI 生成，仅供参考。',
+          },
+          {
+            q: '不登录账号可以使用随身典籍吗？',
+            a: '可以。游客可以使用全部功能；想在多台设备间同步阅读进度与笔记时，再登录 BuddhaChat 账号。',
+          },
+          {
+            q: '随身典籍和 BuddhaChat 有什么区别？',
+            a: '随身典籍只做典籍阅读与朗读。BuddhaChat 除典籍阅读外，还有 AI 问答、法师开示视频与冥想音乐。',
+          },
+        ],
+        legalLabel: '隐私政策与支持',
+        legalPrivacy: `${STORE_LINKS.pocketSutras.legalBase}/privacy`,
+        legalTerms: `${STORE_LINKS.pocketSutras.legalBase}/terms`,
+        legalSupport: `${STORE_LINKS.pocketSutras.legalBase}/support`,
+        strictNoReligiousFooter: true,
+      },
+      zhTw: {
+        title: '隨身典籍：典籍閱讀與朗讀 App | BuddhaChat',
+        metaDesc: '隨身典籍收錄四千餘部傳統典籍中文原文，支援簡繁切換、每天免費 2 段 AI 白話講解與 AI 合成語音朗讀，免費無廣告無內購。',
+        h1: '隨身典籍：四千餘部傳統典籍，讀與聽',
+        lead: '隨身典籍收錄四千餘部傳統典籍的中文原文。讀到難懂的地方，可以點開 AI 白話講解；不方便看螢幕時，可以聽 AI 合成語音逐段朗讀。',
+        eyebrow: '免費 · 無廣告 · 無內購',
+        badges: ['四千餘部典籍中文原文', 'AI 白話講解每天免費 2 段', 'AI 合成語音朗讀'],
+        storePrimaryLabel: 'Google Play 取得隨身典籍',
+        storeIosLabel: 'App Store 下載隨身典籍',
+        storeIosNote: 'iOS 版已上架（中國大陸除外，其他地區以當地商店為準）；介面支援簡體中文、繁體中文與英文，典籍原文為中文。',
+        crossLinkLabel: '查看 BuddhaChat iOS（典籍研讀專頁）',
+        crossLinkUrl: STORE_LINKS.buddhachat.cpp.sutras,
+        featuresHeading: '主要功能',
+        features: [
+          { title: '按路徑整理的典籍', desc: '按新手入門、日常誦讀、一口氣讀完、系統研讀等路徑整理，可看目錄，也可全文搜尋。' },
+          { title: '可調的閱讀器', desc: '紙色、青白、夜讀三種主題，字型、字號與行距可調，原文可簡繁切換。' },
+          { title: 'AI 白話講解與朗讀', desc: '點任意一段原文，AI 會用白話說明這段在說什麼、關鍵詞怎麼懂，每天免費 2 段；朗讀從當前段開始，1–2 倍速，支援背景與鎖定畫面。講解由 AI 生成，僅供參考；朗讀語音為 AI 合成。' },
+          { title: '書籤、高亮、筆記與閱讀統計', desc: '書架收藏常讀的典籍，給段落做高亮和筆記，隨時查看閱讀統計；登入後，閱讀進度與筆記可在多台裝置間同步。' },
+        ],
+        scenariosHeading: '適合這些日常閱讀場景',
+        scenarios: [
+          '早晚誦讀：從書架打開常讀的典籍，接著上次的進度讀。',
+          '通勤或散步：從當前段開始逐段朗讀，鎖定畫面也能聽。',
+          '遇到難句：點開 AI 白話講解，再對照原文寫下筆記。',
+          '長期閱讀：用書籤、筆記和閱讀統計記錄讀到哪裡。',
+        ],
+        relatedHeading: '延伸經典閱讀資源',
+        relatedLinks: [
+          { href: localizedGuidePath('zhTw', 'buddhist-scripture-reading-apps'), title: '有什麼可以讀佛經、聽經又看經文的 App？', meta: '對比隨身典籍與 BuddhaChat 的功能邊界' },
+          { href: localizedGuidePath('zhTw', 'heart-sutra-plain-guide'), title: '《心經》分段白話講解與念誦指南', meta: '全文 260 字的短篇經典' },
+          { href: localizedGuidePath('zhTw', 'diamond-sutra-plain-guide'), title: '《金剛經》線上白話解讀：四處名句與讀誦步驟', meta: '原文、白話與日常應用' },
+          { href: localizedGuidePath('zhTw', 'ksitigarbha-sutra-reading-guide'), title: '《地藏經》讀誦入門指南', meta: '十三品結構與分段讀誦方法' },
+          { href: localizedAppPath('zhTw', 'mind-at-rest'), title: '息心冥想（Mind at Rest）— 免費、無廣告的冥想與放鬆音樂', meta: '同系列，免費、無廣告、無內購' },
+        ],
+        faqs: [
+          {
+            q: '隨身典籍收錄了哪些內容，是否真的免費？',
+            a: '收錄四千餘部傳統典籍的中文原文，並提供目錄、全文搜尋、簡繁切換、朗讀、書籤與筆記。App 免費，無廣告、無訂閱、無 App 內購買；AI 白話講解每天免費 2 段。',
+          },
+          {
+            q: 'AI 白話講解和朗讀功能怎麼使用？',
+            a: '在閱讀器裡點任意一段原文，就可以看 AI 白話講解（每天免費 2 段），或從這段開始朗讀。朗讀為 AI 合成語音，支援 1 至 2 倍速、背景與鎖定畫面播放。講解由 AI 生成，僅供參考。',
+          },
+          {
+            q: '不登入帳號可以使用隨身典籍嗎？',
+            a: '可以。遊客可以使用全部功能；想在多台裝置間同步閱讀進度與筆記時，再登入 BuddhaChat 帳號。',
+          },
+          {
+            q: '隨身典籍和 BuddhaChat 有什麼區別？',
+            a: '隨身典籍只做典籍閱讀與朗讀。BuddhaChat 除典籍閱讀外，還有 AI 問答、法師開示影片與冥想音樂。',
+          },
+        ],
+        legalLabel: '隱私政策與支援',
+        legalPrivacy: `${STORE_LINKS.pocketSutras.legalBase}/privacy`,
+        legalTerms: `${STORE_LINKS.pocketSutras.legalBase}/terms`,
+        legalSupport: `${STORE_LINKS.pocketSutras.legalBase}/support`,
+      },
+      en: {
+        title: 'Pocket Sutras: 4,000+ Buddhist Texts | BuddhaChat',
+        metaDesc: 'Read 4,000+ Buddhist texts in Chinese (English/Chinese UI) with 2 free AI notes daily and AI read-aloud. Free, no ads, no in-app purchases.',
+        h1: 'Pocket Sutras: Read and Listen to 4,000+ Buddhist Texts in Chinese',
+        lead: 'Pocket Sutras gathers the full text of more than 4,000 Buddhist texts in Chinese. The interface is available in English; the texts themselves are in Chinese. Tap a passage for an AI plain-language explanation, or listen to it read aloud.',
+        eyebrow: 'Free · No Ads · No In-App Purchases',
+        badges: ['4,000+ Texts in Chinese', '2 Free AI Explanations a Day', 'AI-Synthesized Read-Aloud'],
+        storePrimaryLabel: 'Get Pocket Sutras on Google Play',
+        storeIosLabel: 'Get Pocket Sutras on the App Store',
+        storeIosNote: 'Available on iOS (not in mainland China; check your local App Store elsewhere). Interface in English, Simplified Chinese and Traditional Chinese; the texts are in Chinese.',
+        crossLinkLabel: 'Open Sutras in BuddhaChat iOS',
+        crossLinkUrl: STORE_LINKS.buddhachat.cpp.sutras,
+        featuresHeading: 'What You Get',
+        features: [
+          { title: '4,000+ Buddhist Texts in Chinese', desc: 'Reading paths for beginners, daily recitation, short reads and in-depth study, with contents and full-text search.' },
+          { title: 'A Comfortable Reader', desc: 'Paper, mist and night themes; adjustable font, size and line spacing; and a Simplified/Traditional Chinese switch.' },
+          { title: 'AI Explanations & Read-Aloud', desc: 'Tap any passage to see what it says and how to read its key words, with 2 free explanations a day. Listen from where you are at 1x–2x speed, in the background and on the lock screen. Explanations are AI-generated and for reference only; the voice is AI-synthesized.' },
+          { title: 'Bookmarks, Highlights, Notes & Stats', desc: 'Keep a shelf of the texts you read most and see your reading stats. Sign in to sync reading progress and notes across devices.' },
+        ],
+        scenariosHeading: 'Ways to Use Pocket Sutras',
+        scenarios: [
+          'Daily recitation: open a text from your shelf and continue where you left off.',
+          'Commuting or walking: listen passage by passage, even on the lock screen.',
+          'Difficult passages: open the AI explanation, then add your own note beside the original.',
+          'Long-term reading: keep track with bookmarks, notes and reading stats.',
+        ],
+        relatedHeading: 'Sutra Guides & Related Apps',
+        relatedLinks: [
+          { href: localizedGuidePath('en', 'buddhist-scripture-reading-apps'), title: 'Apps to Read and Listen to Buddhist Sutras: How to Choose', meta: 'Compare Pocket Sutras and BuddhaChat' },
+          { href: localizedGuidePath('en', 'heart-sutra-plain-guide'), title: 'Heart Sutra: Plain-Language Guide to Seven Passages', meta: 'The 260-character text, explained in English' },
+          { href: localizedGuidePath('en', 'diamond-sutra-plain-guide'), title: 'Read the Diamond Sutra Online in Plain English: Four Passages', meta: 'Original text, plain meaning and everyday use' },
+          { href: localizedGuidePath('en', 'ksitigarbha-sutra-reading-guide'), title: 'How to Read and Recite the Ksitigarbha Sutra', meta: '13-chapter overview & reading apps' },
+          { href: localizedAppPath('en', 'mind-at-rest'), title: 'Mind at Rest: Free Meditation & Sleep Music, No Ads', meta: 'Sister app for meditation music' },
+        ],
+        faqs: [
+          {
+            q: 'Is Pocket Sutras completely free to use?',
+            a: 'Yes. The app is free, with no ads, subscriptions or in-app purchases. AI plain-language explanations are limited to 2 free passages a day.',
+          },
+          {
+            q: 'Does Pocket Sutras have an English interface or English translations?',
+            a: 'The interface is available in English, Simplified Chinese and Traditional Chinese, following your phone’s language. The texts themselves are in Chinese; the app does not provide English translations of them.',
+          },
+          {
+            q: 'Can I read and listen without creating an account?',
+            a: 'Yes. Every feature works as a guest. Sign in with Apple, Google or email only if you want reading progress and notes synced across devices.',
+          },
+          {
+            q: 'How does Pocket Sutras differ from the main BuddhaChat app?',
+            a: 'Pocket Sutras is only for reading and listening to the texts. BuddhaChat also has AI Q&A, Dharma talk videos, meditation music and daily practice.',
+          },
+        ],
+        legalLabel: 'Privacy & Support',
+        legalPrivacy: `${STORE_LINKS.pocketSutras.legalBase}/privacy`,
+        legalTerms: `${STORE_LINKS.pocketSutras.legalBase}/terms`,
+        legalSupport: `${STORE_LINKS.pocketSutras.legalBase}/support`,
+      },
+    },
+  },
+
+  // =========================================================================
+  // 4. /guides/heart-sutra-plain-guide/ — Heart Sutra Line-by-Line Guide
+  // =========================================================================
+  {
+    id: 'heart-sutra-plain-guide',
+    kind: 'guide',
+    datePublished: '2026-12-24',
+    dateModified: '2026-12-26',
+    paths: {
+      zh: '/guides/heart-sutra-plain-guide/',
+      zhTw: '/guides/zh-hant/heart-sutra-plain-guide/',
+      en: '/guides/en/heart-sutra-plain-guide/',
+    },
+    priority: '0.9',
+    cta: {
+      iosUrl: STORE_LINKS.buddhachat.cpp.sutras,
+      playUrl: STORE_LINKS.buddhachat.googlePlay,
+      companionKey: 'pocket-sutras',
+    },
+    copy: {
+      zh: {
+        title: '《心经》白话讲解与念诵方法 | BuddhaChat',
+        metaDesc: '《心经》全文 260 字，本页提供七段经文白话解读、念诵方法与晚上能否念说明，并介绍支持白话解释与朗读的读经 App。',
+        h1: '《心经》分段白话讲解与日常念诵指南',
+        eyebrow: '经典白话解读',
+        answerFirst: '《般若波罗蜜多心经》（通行的玄奘译本）全文 260 字，讲般若（智慧）的核心：五蕴皆空。“空”不是什么都没有，而是说一切都依因缘而起，没有固定不变的自体。看清这一点，就不必死死抓住得失与标签，经文称之为“心无挂碍”。',
+        stickyCtaTitle: '在 App 中打开《心经》原文、听朗读与 AI 白话解析',
+        stickyCtaDesc: '可调字号与背景，支持逐段朗读，也可以向 AI 提问（AI 生成，仅供参考）。',
+        iosBtnLabel: 'App Store 打开心经',
+        playBtnLabel: 'Google Play 下载',
+        webDownloadHref: '/download',
+        webDownloadLabel: '官方下载页',
+        companionLabel: '或使用免费、无广告的「随身典籍」App →',
+        sectionsHeading: '《心经》七段经文白话解读（白话与练习为编者解读，非经文原文）',
+        verses: [
+          {
+            original: '观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。',
+            plain: '观自在菩萨深入修习般若时，照见五蕴（身体、感受、想法、意志活动与意识）都没有固定不变的自体，因此度脱一切苦。用在日常：感受和念头一直在变，其中找不到一个不变的“烦恼的我”。',
+            practice: '现代练习：焦虑袭来时，默念“这只是此刻升起的念头与紧绷感，不是永久的我”。',
+          },
+          {
+            original: '舍利子，色不异空，空不异色，色即是空，空即是色，受想行识，亦复如是。',
+            plain: '“空”不是虚无，而是没有固定不变的自性、随条件变化。色（有形的事物）与空并不是两回事；感受、想法、意志活动与意识（受想行识）也是一样。',
+            practice: '现代练习：遇到低谷时，先别给自己下“我彻底完了”的结论；眼前的处境也会随条件变化。',
+          },
+          {
+            original: '舍利子，是诸法空相，不生不灭，不垢不净，不增不减。',
+            plain: '从空性看，诸法没有真实的生灭、垢净与增减。用在日常：得失与褒贬来来去去，不必把它们当成自己的全部。',
+            practice: '现代练习：被否定或犯错时，区分“事情没做好”和“我这个人没有价值”。',
+          },
+          {
+            original: '是故空中无色，无受想行识……无眼界，乃至无意识界。',
+            plain: '在空性中，找不到固定不变的色、受、想、行、识，也找不到从眼界到意识界的固定界限。用在日常：别把一时的好恶与成见当成事情本身。',
+            practice: '现代练习：争执时先暂停 3 秒，问自己：我在维护事实，还是在维护被刺痛的自我？',
+          },
+          {
+            original: '无无明，亦无无明尽……无苦集灭道，无智亦无得，以无所得故。',
+            plain: '从无明到老死的十二因缘、苦集灭道四谛，乃至智慧与所得，也都没有可以执取的实体。用在日常：修行不是为了多一个可以炫耀的成就。',
+            practice: '现代练习：专注把眼前这一件事做好，放下对结果和他人评价的过度算计。',
+          },
+          {
+            original: '菩提萨埵，依般若波罗蜜多故，心无挂碍，无挂碍故，无有恐怖，远离颠倒梦想，究竟涅槃。',
+            plain: '菩萨依般若而行，心里没有挂碍，所以没有恐惧，远离颠倒妄想，直至究竟涅槃。用在日常：留意自己正抓着什么不放。',
+            practice: '现代练习：睡前反复担忧明天时，轻念“心无挂碍，无有恐怖”，把注意力带回当下呼吸。',
+          },
+          {
+            original: '故说般若波罗蜜多咒，即说咒曰：揭谛揭谛，波罗揭谛，波罗僧揭谛，菩提萨婆诃。',
+            plain: '咒语传统上只音译、不意译。常见的解释大意是：“去吧，去吧，到彼岸去，大家一起到彼岸去，愿觉悟成就。”',
+            practice: '现代练习：每天结束念诵后，做一个微小的善意行动或给自己一个温柔的深呼吸。',
+          },
+        ],
+        chantHeading: '《心经》什么时候念？新手念诵方法',
+        chantTips: [
+          { title: '清晨或开始工作前', desc: '全文 260 字，慢读一遍约 2 分钟，适合放在一天开始的时候。' },
+          { title: '晚上睡前也可以念', desc: '民间有“晚上不能念《心经》”的说法，但《心经》经文里没有这样的限制。睡前想念，轻声或默念都可以。' },
+          { title: '简单三步', desc: '① 坐姿端正，做 3 次缓慢深呼吸；② 逐字清晰念诵 1–3 遍，不懂处对照白话；③ 念完静坐片刻，也可以把功德回向给家人与一切众生。' },
+        ],
+        relatedHeading: '继续深入学习',
+        relatedLinks: [
+          { href: localizedGuidePath('zh', 'buddhist-scripture-reading-apps'), title: '有什么可以读佛经、听经又看经文的 App？', meta: '对比支持白话讲解与朗读的读经工具' },
+          { href: localizedDharmaPath('zh', 'xinjing'), title: '《心经》完整佛学专题：原文、诸师开示视频与问答', meta: '聚合法师讲记、在线佛典与精选问答' },
+          { href: localizedGuidePath('zh', 'diamond-sutra-plain-guide'), title: '《金刚经》在线白话解读：四处名句与读诵步骤', meta: '另一部般若经典' },
+          { href: localizedGuidePath('zh', 'buddhist-calm-for-anxiety-sleep'), title: '5 分钟佛法静心练习：焦虑或睡不着时可以试试', meta: '简单的呼吸与觉察步骤，不替代医疗' },
+        ],
+        faqs: [
+          {
+            q: '晚上或睡前可以念《心经》吗？',
+            a: '可以。“晚上不能念《心经》”是民间说法，《心经》经文里没有这样的限制。睡前想念，轻声念或默念都可以。',
+          },
+          {
+            q: '《心经》里的“色即是空”是什么意思？',
+            a: '“色”指一切可感知的物质与现象，“空”指万物没有独立不变的实体、都依赖因缘条件而变化。所以“色即是空”强调的是看清变化、破除死执，而不是否定生活本身。',
+          },
+          {
+            q: '新手一天念几遍《心经》比较合适？',
+            a: '《心经》经文里没有规定遍数。刚开始可以每天念 1 到 3 遍（约 2–6 分钟），念清楚、知道在念什么，比赶数量更重要。',
+          },
+          {
+            q: '默念《心经》和出声念，选哪种？',
+            a: '都可以。独处时可以轻声念；在通勤、办公室或夜里，默念更方便。选自己能专注的方式就好。',
+          },
+          {
+            q: '读《心经》有白话解释和朗读的 App 怎么选？',
+            a: '只想安静看《心经》中文原文、切简繁体、听 AI 合成语音逐段朗读并看白话参考，可以用免费、无广告的「随身典籍（Pocket Sutras）」（AI 白话讲解每天免费 2 段）；如果想同时看真人法师讲《心经》的视频和问答文章，可以用 BuddhaChat 主应用，或直接访问官网 /sutra/ 与 /dharma/xinjing/。AI 讲解由 AI 生成，仅供参考。',
+          },
+        ],
+      },
+      zhTw: {
+        title: '《心經》白話講解與念誦方法 | BuddhaChat',
+        metaDesc: '《心經》全文 260 字，本頁提供七段經文白話解讀、念誦方法與晚上能否念說明，並介紹支援白話解釋與朗讀的讀經 App。',
+        h1: '《心經》分段白話講解與日常念誦指南',
+        eyebrow: '經典白話解讀',
+        answerFirst: '《般若波羅蜜多心經》（通行的玄奘譯本）全文 260 字，講般若（智慧）的核心：五蘊皆空。「空」不是什麼都沒有，而是說一切都依因緣而起，沒有固定不變的自體。看清這一點，就不必死死抓住得失與標籤，經文稱之為「心無罣礙」。',
+        stickyCtaTitle: '在 App 中打開《心經》原文、聽朗讀與 AI 白話解析',
+        stickyCtaDesc: '可調字號與背景，支援逐段朗讀，也可以向 AI 提問（AI 生成，僅供參考）。',
+        iosBtnLabel: 'App Store 打開心經',
+        playBtnLabel: 'Google Play 下載',
+        webDownloadHref: '/download',
+        webDownloadLabel: '官方下載頁',
+        companionLabel: '或使用免費、無廣告的「隨身典籍」App →',
+        sectionsHeading: '《心經》七段經文白話解讀（白話與練習為編者解讀，非經文原文）',
+        verses: [
+          {
+            original: '觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。',
+            plain: '觀自在菩薩深入修習般若時，照見五蘊（身體、感受、想法、意志活動與意識）都沒有固定不變的自體，因此度脫一切苦。用在日常：感受和念頭一直在變，其中找不到一個不變的「煩惱的我」。',
+            practice: '現代練習：焦慮襲來時，默念「這只是此刻升起的念頭與緊繃感，不是永久的我」。',
+          },
+          {
+            original: '舍利子，色不異空，空不異色，色即是空，空即是色，受想行識，亦復如是。',
+            plain: '「空」不是虛無，而是沒有固定不變的自性、隨條件變化。色（有形的事物）與空並不是兩回事；感受、想法、意志活動與意識（受想行識）也是一樣。',
+            practice: '現代練習：遇到低谷時，先別給自己下「我徹底完了」的結論；眼前的處境也會隨條件變化。',
+          },
+          {
+            original: '舍利子，是諸法空相，不生不滅，不垢不淨，不增不減。',
+            plain: '從空性看，諸法沒有真實的生滅、垢淨與增減。用在日常：得失與褒貶來來去去，不必把它們當成自己的全部。',
+            practice: '現代練習：被否定或犯錯時，區分「事情沒做好」和「我這個人沒有價值」。',
+          },
+          {
+            original: '是故空中無色，無受想行識……無眼界，乃至無意識界。',
+            plain: '在空性中，找不到固定不變的色、受、想、行、識，也找不到從眼界到意識界的固定界限。用在日常：別把一時的好惡與成見當成事情本身。',
+            practice: '現代練習：爭執時先暫停 3 秒，問自己：我在維護事實，還是在維護被刺痛的自我？',
+          },
+          {
+            original: '無無明，亦無無明盡……無苦集滅道，無智亦無得，以無所得故。',
+            plain: '從無明到老死的十二因緣、苦集滅道四諦，乃至智慧與所得，也都沒有可以執取的實體。用在日常：修行不是為了多一個可以炫耀的成就。',
+            practice: '現代練習：專注把眼前這一件事做好，放下對結果和他人評價的過度算計。',
+          },
+          {
+            original: '菩提薩埵，依般若波羅蜜多故，心無罣礙，無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。',
+            plain: '菩薩依般若而行，心裡沒有罣礙，所以沒有恐懼，遠離顛倒妄想，直至究竟涅槃。用在日常：留意自己正抓著什麼不放。',
+            practice: '現代練習：睡前反覆擔憂明天時，輕念「心無罣礙，無有恐怖」，把注意力帶回當下呼吸。',
+          },
+          {
+            original: '故說般若波羅蜜多咒，即說咒曰：揭諦揭諦，波羅揭諦，波羅僧揭諦，菩提薩婆訶。',
+            plain: '咒語傳統上只音譯、不意譯。常見的解釋大意是：「去吧，去吧，到彼岸去，大家一起到彼岸去，願覺悟成就。」',
+            practice: '現代練習：每天結束念誦後，做一個微小的善意行動或給自己一個溫柔的深呼吸。',
+          },
+        ],
+        chantHeading: '《心經》什麼時候念？新手念誦方法',
+        chantTips: [
+          { title: '清晨或開始工作前', desc: '全文 260 字，慢讀一遍約 2 分鐘，適合放在一天開始的時候。' },
+          { title: '晚上睡前也可以念', desc: '民間有「晚上不能念《心經》」的說法，但《心經》經文裡沒有這樣的限制。睡前想念，輕聲或默念都可以。' },
+          { title: '簡單三步', desc: '① 坐姿端正，做 3 次緩慢深呼吸；② 逐字清晰念誦 1–3 遍，不懂處對照白話；③ 念完靜坐片刻，也可以把功德迴向給家人與一切眾生。' },
+        ],
+        relatedHeading: '繼續深入學習',
+        relatedLinks: [
+          { href: localizedGuidePath('zhTw', 'buddhist-scripture-reading-apps'), title: '有什麼可以讀佛經、聽經又看經文的 App？', meta: '對比支援白話講解與朗讀的讀經工具' },
+          { href: localizedDharmaPath('zhTw', 'xinjing'), title: '《心經》完整佛學專題：原文、諸師開示影片與問答', meta: '聚合法師講記、線上佛典與精選問答' },
+          { href: localizedGuidePath('zhTw', 'diamond-sutra-plain-guide'), title: '《金剛經》線上白話解讀：四處名句與讀誦步驟', meta: '另一部般若經典' },
+          { href: localizedGuidePath('zhTw', 'buddhist-calm-for-anxiety-sleep'), title: '5 分鐘佛法靜心練習：焦慮或睡不著時可以試試', meta: '簡單的呼吸與覺察步驟，不替代醫療' },
+        ],
+        faqs: [
+          {
+            q: '晚上或睡前可以念《心經》嗎？',
+            a: '可以。「晚上不能念《心經》」是民間說法，《心經》經文裡沒有這樣的限制。睡前想念，輕聲念或默念都可以。',
+          },
+          {
+            q: '《心經》裡的「色即是空」是什麼意思？',
+            a: '「色」指一切可感知的物質與現象，「空」指萬物沒有獨立不變的實體、都依賴因緣條件而變化。所以「色即是空」強調的是看清變化、破除死執，而不是否定生活本身。',
+          },
+          {
+            q: '新手一天念幾遍《心經》比較合適？',
+            a: '《心經》經文裡沒有規定遍數。剛開始可以每天念 1 到 3 遍（約 2–6 分鐘），念清楚、知道在念什麼，比趕數量更重要。',
+          },
+          {
+            q: '默念《心經》和出聲念，選哪種？',
+            a: '都可以。獨處時可以輕聲念；在通勤、辦公室或夜裡，默念更方便。選自己能專注的方式就好。',
+          },
+          {
+            q: '讀《心經》有白話解釋和朗讀的 App 怎麼選？',
+            a: '只想安靜看《心經》中文原文、切簡繁體、聽 AI 合成語音逐段朗讀並看白話參考，可以用免費、無廣告的「隨身典籍（Pocket Sutras）」（AI 白話講解每天免費 2 段）；如果想同時看真人法師講《心經》的影片和問答文章，可以用 BuddhaChat 主應用，或直接瀏覽官網 /sutra/ 與 /dharma/zh-hant/xinjing/。AI 講解由 AI 生成，僅供參考。',
+          },
+        ],
+      },
+      en: {
+        title: 'Heart Sutra Plain Guide & Chanting | BuddhaChat',
+        metaDesc: 'Plain-English notes on seven passages of the 260-character Heart Sutra, how to chant it, and apps with the Chinese text, AI notes and read-aloud.',
+        h1: 'Heart Sutra: Plain-Language Guide & How to Chant It',
+        eyebrow: 'Plain-Language Sutra Guide',
+        answerFirst: 'The widely used Chinese Heart Sutra, translated by Xuanzang, has 260 characters. Its core teaching is that the five aggregates are empty. "Emptiness" does not mean nothingness; it means that things arise through conditions and have no fixed, independent self.',
+        stickyCtaTitle: 'Open the Heart Sutra in App with Audio & AI Plain-Language Notes',
+        stickyCtaDesc: 'Adjust the font and background, listen to the text, or ask the AI a question (AI-generated, for reference only). The sutra text is in Chinese.',
+        iosBtnLabel: 'Open Heart Sutra (App Store)',
+        playBtnLabel: 'Get on Google Play',
+        webDownloadHref: '/download/en',
+        webDownloadLabel: 'All Download Options',
+        companionLabel: 'Or use Pocket Sutras: free, no ads, texts in Chinese →',
+        sectionsHeading: 'Seven Passages in Plain Language (translations and notes are by our editors)',
+        verses: [
+          {
+            original: '观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。 (Avalokiteshvara Bodhisattva, practicing deep prajnaparamita, saw that the five aggregates are all empty, and passed beyond all suffering.)',
+            plain: 'Body, feelings, perceptions, mental formations and consciousness have no fixed, unchanging self. In daily life: feelings and thoughts keep changing, and there is no permanent "anxious me" among them.',
+            practice: 'Daily Practice: When stress rises, silently note: "This is a passing thought, not a permanent me."',
+          },
+          {
+            original: '色不异空，空不异色，色即是空，空即是色。 (Form is no different from emptiness; emptiness is no different from form.)',
+            plain: 'Emptiness is not nothingness. Form (material things) and emptiness are not two separate things: what appears is without a fixed nature and changes with conditions.',
+            practice: 'Daily Practice: Drop permanent labels like "I always fail." Conditions change, and so can your next step.',
+          },
+          {
+            original: '是诸法空相，不生不灭，不垢不净，不增不减。 (All dharmas are marked by emptiness: not arising, not ceasing; not defiled, not pure; not increasing, not decreasing.)',
+            plain: 'Seen as empty, things have no ultimately real arising or ceasing, purity or impurity, gain or loss. In daily life: praise and criticism come and go, and neither is the whole of you.',
+            practice: 'Daily Practice: Separate "that meeting went poorly" from "I am worth less."',
+          },
+          {
+            original: '是故空中无色，无受想行识……无眼界，乃至无意识界。 (Therefore, in emptiness there is no form, no feeling, perception, formation or consciousness … no realm of the eye, up to no realm of mind-consciousness.)',
+            plain: 'In emptiness, no fixed aggregates or sense realms can be found. In daily life: do not mistake a quick like, dislike or opinion for the thing itself.',
+            practice: 'Daily Practice: Pause for 3 seconds during a disagreement and ask: am I protecting truth, or just protecting ego?',
+          },
+          {
+            original: '无苦集灭道，无智亦无得，以无所得故。 (No suffering, origin, cessation or path; no wisdom and no attainment, because there is nothing to attain.)',
+            plain: 'Even the four noble truths, wisdom and attainment are not things to grasp. In daily life: practice is not about collecting one more achievement.',
+            practice: 'Daily Practice: Give full care to the task in front of you while releasing obsessive control over the outcome.',
+          },
+          {
+            original: '心无挂碍，无挂碍故，无有恐怖，远离颠倒梦想。 (The mind is without hindrance; without hindrance, there is no fear; far from inverted, dreamlike thinking.)',
+            plain: 'Relying on prajna, the bodhisattva’s mind is not caught on anything, and so is without fear. In daily life: notice what you are holding on to right now.',
+            practice: 'Daily Practice: At bedtime, breathe out slowly on the phrase "no hindrance, no fear," returning attention to the breath.',
+          },
+          {
+            original: '揭谛揭谛，波罗揭谛，波罗僧揭谛，菩提萨婆诃。 (Gate gate paragate parasamgate bodhi svaha.)',
+            plain: 'Mantras are traditionally transliterated rather than translated. A common explanation is: "Gone, gone, gone beyond, gone completely beyond; awakening, svaha."',
+            practice: 'Daily Practice: Close your reading with one calm exhale and one small act of kindness.',
+          },
+        ],
+        chantHeading: 'When & How to Chant the Heart Sutra',
+        chantTips: [
+          { title: 'In the Morning', desc: 'Reading all 260 characters at an unhurried pace takes about 2 minutes.' },
+          { title: 'At Night Is Fine Too', desc: 'A folk belief says you should not chant the Heart Sutra at night, but the sutra itself contains no such rule. Chant softly or read silently, as you prefer.' },
+          { title: 'Three Simple Steps', desc: '1) Sit upright and take three slow breaths; 2) Chant or read 1–3 rounds attentively; 3) Sit quietly for a moment and, if you wish, dedicate the merit to others.' },
+        ],
+        relatedHeading: 'Continue Exploring',
+        relatedLinks: [
+          { href: localizedGuidePath('en', 'buddhist-scripture-reading-apps'), title: 'Apps to Read and Listen to Buddhist Sutras: How to Choose', meta: 'Compare Pocket Sutras and BuddhaChat' },
+          { href: localizedDharmaPath('en', 'xinjing'), title: 'Heart Sutra Full Dharma Hub: Text, Master Talks & Q&A', meta: 'Curated Dharma talks, scriptures & FAQs' },
+          { href: localizedGuidePath('en', 'diamond-sutra-plain-guide'), title: 'Read the Diamond Sutra Online in Plain English: Four Passages', meta: 'Another prajna sutra' },
+          { href: localizedGuidePath('en', 'buddhist-calm-for-anxiety-sleep'), title: 'A 5-Minute Buddhist Calm Practice for Anxious or Sleepless Moments', meta: 'Slow breathing and noticing thoughts; not medical care' },
+        ],
+        faqs: [
+          {
+            q: 'Can you chant or read the Heart Sutra at night?',
+            a: 'Yes. The idea that you should not chant it at night is a folk belief; the sutra itself contains no such rule.',
+          },
+          {
+            q: 'What does "Form is Emptiness, Emptiness is Form" actually mean?',
+            a: '"Form" is anything material or perceptible. "Emptiness" means it has no fixed, independent self and depends on conditions. The line does not deny everyday life; it points out that nothing in it is fixed.',
+          },
+          {
+            q: 'How many times a day should a beginner chant the Heart Sutra?',
+            a: 'The sutra text does not set a number. You could start with 1 to 3 rounds a day (about 2–6 minutes). Reading attentively matters more than the count.',
+          },
+          {
+            q: 'Should I chant aloud or read silently?',
+            a: 'Either is fine. Chant softly when you are alone, or read silently on a commute, at work or late at night. Choose whichever helps you stay attentive.',
+          },
+          {
+            q: 'Which apps let me read the Heart Sutra with plain-language explanations and audio?',
+            a: 'Pocket Sutras is free with no ads and provides the Chinese text of the Heart Sutra, AI-synthesized read-aloud and 2 free AI explanations a day (the texts themselves are in Chinese, not English translations). BuddhaChat also includes Dharma talk videos and Q&A articles, and explanations in both apps are AI-generated for reference only.',
+          },
+        ],
+      },
+    },
+  },
+
+  // =========================================================================
+  // 5. /guides/diamond-sutra-plain-guide/ — Diamond Sutra Core 4-Line Gatha Guide
+  // =========================================================================
+  {
+    id: 'diamond-sutra-plain-guide',
+    kind: 'guide',
+    datePublished: '2026-12-24',
+    dateModified: '2026-12-26',
+    paths: {
+      zh: '/guides/diamond-sutra-plain-guide/',
+      zhTw: '/guides/zh-hant/diamond-sutra-plain-guide/',
+      en: '/guides/en/diamond-sutra-plain-guide/',
+    },
+    priority: '0.9',
+    cta: {
+      iosUrl: STORE_LINKS.buddhachat.cpp.sutras,
+      playUrl: STORE_LINKS.buddhachat.googlePlay,
+      companionKey: 'pocket-sutras',
+    },
+    copy: {
+      zh: {
+        title: '《金刚经》在线白话解读与四处名句 | BuddhaChat',
+        metaDesc: '哪里在线读《金刚经》白话？本页解读四处常引名句与四句偈由来，提供读诵步骤、官网在线佛典与读经 App 入口。',
+        h1: '《金刚经》在线白话解读：四处名句与日常应用',
+        eyebrow: '经典白话解读',
+        answerFirst: '《金刚经》（通行的鸠摩罗什译本）约五千余字，从须菩提的提问展开：发菩提心的人，“应云何住？云何降伏其心？”——心该安住在哪里，又怎样降伏妄心？全经反复回应的是：布施、度众生，都不执着于相。',
+        stickyCtaTitle: '在 App 中精读《金刚经》全文、听朗读与 AI 白话解析',
+        stickyCtaDesc: '支持书签与笔记、逐段朗读，也可以向 AI 提问（AI 生成，仅供参考）。',
+        iosBtnLabel: 'App Store 读金刚经',
+        playBtnLabel: 'Google Play 下载',
+        webDownloadHref: '/download',
+        webDownloadLabel: '官方下载页',
+        companionLabel: '或使用免费、无广告的「随身典籍」App →',
+        sectionsHeading: '《金刚经》四处名句（白话与应用为编者解读，非经文原文）',
+        verses: [
+          {
+            original: '凡所有相，皆是虚妄。若见诸相非相，则见如来。',
+            plain: '凡是有形相的，都由因缘和合而成，并非固定真实。若能看到诸相没有固定自体，就见到如来。用在日常：头衔、评价、第一印象都只是一时的样子。',
+            practice: '现代应用：别把一次升职、一次被拒或朋友圈的点赞数等同于你整个人生的价值。',
+          },
+          {
+            original: '应无所住而生其心。',
+            plain: '心不黏着在任何对象上，同时生起清净心。用在日常：不困在过去的委屈或固定成见里，仍然认真做眼前的事。',
+            practice: '现代应用：被批评后允许情绪流过但不反复咀嚼，把精力立刻拉回到当下能改进的一步。',
+          },
+          {
+            original: '过去心不可得，现在心不可得，未来心不可得。',
+            plain: '过去已经过去，现在念念不停，未来还没有到来，三者都抓不住。用在日常：反复懊悔或预先担心时，可以先回到眼前这件事。',
+            practice: '现代应用：陷入懊悔或提前焦虑时，轻问自己：“此刻眼前真正需要我做的动作是什么？”',
+          },
+          {
+            original: '一切有为法，如梦幻泡影，如露亦如电，应作如是观。',
+            plain: '一切由因缘条件造作的事物，都像梦、幻、泡、影，像露水和闪电，短暂无常，应当这样去看。用在日常：珍惜眼前，也接受变化。',
+            practice: '现代应用：顺境不傲慢囤积优越感，逆境不绝望，把每一次变化当作练心的道场。',
+          },
+        ],
+        chantHeading: '新手读《金刚经》的三个步骤',
+        chantTips: [
+          { title: '第一步：先读四处名句，再通读全文', desc: '全文约五千余字，通行本分三十二分。可以先熟悉上面四处经文，再每天读 4–6 分，大约一周读完一遍。' },
+          { title: '第二步：在小事里练习“不住相布施”', desc: '经文说：“菩萨于法，应无所住，行于布施。”帮了别人以后，试着不记账、不求回报。' },
+          { title: '第三步：配合朗读与笔记', desc: '读到“……即非……是名……”的句式时，可以看 AI 白话讲解作参考，再记下自己的理解。' },
+        ],
+        relatedHeading: '继续深入学习',
+        relatedLinks: [
+          { href: localizedGuidePath('zh', 'buddhist-scripture-reading-apps'), title: '有什么可以读佛经、听经又看经文的 App？', meta: '在线读经与手机读经 App 对比' },
+          { href: localizedDharmaPath('zh', 'jingangjing'), title: '《金刚经》完整佛学专题：原文、诸师讲记与问答', meta: '聚合大德开示视频与系统问答' },
+          { href: localizedGuidePath('zh', 'heart-sutra-plain-guide'), title: '《心经》分段白话讲解与念诵指南', meta: '全文 260 字的般若经典' },
+          { href: localizedGuidePath('zh', 'ksitigarbha-sutra-reading-guide'), title: '《地藏经》读诵入门指南', meta: '十三品结构与分段读法' },
+          { href: localizedGuidePath('zh', 'buddhist-calm-for-anxiety-sleep'), title: '5 分钟佛法静心练习：焦虑或睡不着时可以试试', meta: '简单的呼吸与觉察步骤，不替代医疗' },
+        ],
+        faqs: [
+          {
+            q: '哪里可以在线读《金刚经》原文和白话解读？',
+            a: '不想装 App 时，可以直接在本页阅读《金刚经》四处核心名句的白话解读，并在官网「在线佛典大全（/sutra/）」查看在线经文，或在「《金刚经》佛学专题（/dharma/jingangjing/）」看诸师讲记视频与问答。手机端可以用 BuddhaChat 或免费无广告的「随身典籍（Pocket Sutras）」读中文全文、听 AI 合成语音朗读并查 AI 白话讲解（随身典籍每天免费 2 段，AI 生成仅供参考）。',
+          },
+          {
+            q: '《金刚经》里的“四句偈”具体指哪四句？',
+            a: '经中多处提到“乃至四句偈等”，但没有指明是哪四句，历来解释不一。经中两处偈颂常被这样称呼：「若以色见我，以音声求我，是人行邪道，不能见如来」和「一切有为法，如梦幻泡影，如露亦如电，应作如是观」。「凡所有相，皆是虚妄。若见诸相非相，则见如来」也常被引用。',
+          },
+          {
+            q: '“应无所住而生其心”是什么意思？和六祖惠能有什么关系？',
+            a: '“无所住”是心不黏着在任何对象上，“生其心”是生起清净心。《六祖坛经》（宗宝本）记载，五祖为惠能讲《金刚经》，讲到“应无所住而生其心”时，惠能言下大悟。',
+          },
+          {
+            q: '新手读一遍《金刚经》大概需要多久？',
+            a: '因人而异。全文约五千余字，按每分钟 150–250 字计算，念一遍约 20–35 分钟；也可以每天读几分，分一周读完。',
+          },
+          {
+            q: '为什么《金刚经》反复说“即非……是名……”？',
+            a: '这是《金刚经》里常见的句式。通常的理解是：先提出一个名称，再说它没有固定不变的实体（即非），最后说只是假借这个名称来称呼（是名）。名称可以用，但不要执着。',
+          },
+        ],
+      },
+      zhTw: {
+        title: '《金剛經》線上白話解讀與四處名句 | BuddhaChat',
+        metaDesc: '哪裡在線上讀《金剛經》白話？本頁解讀四處常引名句與四句偈由來，提供讀誦步驟、官網線上佛典與讀經 App 入口。',
+        h1: '《金剛經》線上白話解讀：四處名句與日常應用',
+        eyebrow: '經典白話解讀',
+        answerFirst: '《金剛經》（通行的鳩摩羅什譯本）約五千餘字，從須菩提的提問展開：發菩提心的人，「應云何住？云何降伏其心？」——心該安住在哪裡，又怎樣降伏妄心？全經反覆回應的是：布施、度眾生，都不執著於相。',
+        stickyCtaTitle: '在 App 中精讀《金剛經》全文、聽朗讀與 AI 白話解析',
+        stickyCtaDesc: '支援書籤與筆記、逐段朗讀，也可以向 AI 提問（AI 生成，僅供參考）。',
+        iosBtnLabel: 'App Store 讀金剛經',
+        playBtnLabel: 'Google Play 下載',
+        webDownloadHref: '/download',
+        webDownloadLabel: '官方下載頁',
+        companionLabel: '或使用免費、無廣告的「隨身典籍」App →',
+        sectionsHeading: '《金剛經》四處名句（白話與應用為編者解讀，非經文原文）',
+        verses: [
+          {
+            original: '凡所有相，皆是虛妄。若見諸相非相，則見如來。',
+            plain: '凡是有形相的，都由因緣和合而成，並非固定真實。若能看到諸相沒有固定自體，就見到如來。用在日常：頭銜、評價、第一印象都只是一時的樣子。',
+            practice: '現代應用：別把一次升職、一次被拒或社群媒體的讚數等同於你整個人生的價值。',
+          },
+          {
+            original: '應無所住而生其心。',
+            plain: '心不黏著在任何對象上，同時生起清淨心。用在日常：不困在過去的委屈或固定成見裡，仍然認真做眼前的事。',
+            practice: '現代應用：被批評後允許情緒流過但不反覆咀嚼，把精力立刻拉回到當下能改進的一步。',
+          },
+          {
+            original: '過去心不可得，現在心不可得，未來心不可得。',
+            plain: '過去已經過去，現在念念不停，未來還沒有到來，三者都抓不住。用在日常：反覆懊悔或預先擔心時，可以先回到眼前這件事。',
+            practice: '現代應用：陷入懊悔或提前焦慮時，輕問自己：「此刻眼前真正需要我做的動作是什麼？」',
+          },
+          {
+            original: '一切有為法，如夢幻泡影，如露亦如電，應作如是觀。',
+            plain: '一切由因緣條件造作的事物，都像夢、幻、泡、影，像露水和閃電，短暫無常，應當這樣去看。用在日常：珍惜眼前，也接受變化。',
+            practice: '現代應用：順境不傲慢囤積優越感，逆境不絕望，把每一次變化當作練心的道場。',
+          },
+        ],
+        chantHeading: '新手讀《金剛經》的三個步驟',
+        chantTips: [
+          { title: '第一步：先讀四處名句，再通讀全文', desc: '全文約五千餘字，通行本分三十二分。可以先熟悉上面四處經文，再每天讀 4–6 分，大約一週讀完一遍。' },
+          { title: '第二步：在小事裡練習「不住相布施」', desc: '經文說：「菩薩於法，應無所住，行於布施。」幫了別人以後，試著不記帳、不求回報。' },
+          { title: '第三步：配合朗讀與筆記', desc: '讀到「……即非……是名……」的句式時，可以看 AI 白話講解作參考，再記下自己的理解。' },
+        ],
+        relatedHeading: '繼續深入學習',
+        relatedLinks: [
+          { href: localizedGuidePath('zhTw', 'buddhist-scripture-reading-apps'), title: '有什麼可以讀佛經、聽經又看經文的 App？', meta: '線上讀經與手機讀經 App 對比' },
+          { href: localizedDharmaPath('zhTw', 'jingangjing'), title: '《金剛經》完整佛學專題：原文、諸師講記與問答', meta: '聚合大德開示影片與系統問答' },
+          { href: localizedGuidePath('zhTw', 'heart-sutra-plain-guide'), title: '《心經》分段白話講解與念誦指南', meta: '全文 260 字的般若經典' },
+          { href: localizedGuidePath('zhTw', 'ksitigarbha-sutra-reading-guide'), title: '《地藏經》讀誦入門指南', meta: '十三品結構與分段讀法' },
+          { href: localizedGuidePath('zhTw', 'buddhist-calm-for-anxiety-sleep'), title: '5 分鐘佛法靜心練習：焦慮或睡不著時可以試試', meta: '簡單的呼吸與覺察步驟，不替代醫療' },
+        ],
+        faqs: [
+          {
+            q: '哪裡可以在線上讀《金剛經》原文和白話解讀？',
+            a: '不想裝 App 時，可以直接在本頁閱讀《金剛經》四處核心名句的白話解讀，並在官網「線上佛典大全（/sutra/）」查看線上經文，或在「《金剛經》佛學專題（/dharma/zh-hant/jingangjing/）」看諸師講記影片與問答。手機端可以用 BuddhaChat 或免費無廣告的「隨身典籍（Pocket Sutras）」讀中文全文、聽 AI 合成語音朗讀並查 AI 白話講解（隨身典籍每天免費 2 段，AI 生成僅供參考）。',
+          },
+          {
+            q: '《金剛經》裡的「四句偈」具體指哪四句？',
+            a: '經中多處提到「乃至四句偈等」，但沒有指明是哪四句，歷來解釋不一。經中兩處偈頌常被這樣稱呼：「若以色見我，以音聲求我，是人行邪道，不能見如來」和「一切有為法，如夢幻泡影，如露亦如電，應作如是觀」。「凡所有相，皆是虛妄。若見諸相非相，則見如來」也常被引用。',
+          },
+          {
+            q: '「應無所住而生其心」是什麼意思？和六祖惠能有什麼關係？',
+            a: '「無所住」是心不黏著在任何對象上，「生其心」是生起清淨心。《六祖壇經》（宗寶本）記載，五祖為惠能講《金剛經》，講到「應無所住而生其心」時，惠能言下大悟。',
+          },
+          {
+            q: '新手讀一遍《金剛經》大概需要多久？',
+            a: '因人而異。全文約五千餘字，按每分鐘 150–250 字計算，念一遍約 20–35 分鐘；也可以每天讀幾分，分一週讀完。',
+          },
+          {
+            q: '為什麼《金剛經》反覆說「即非……是名……」？',
+            a: '這是《金剛經》裡常見的句式。通常的理解是：先提出一個名稱，再說它沒有固定不變的實體（即非），最後說只是假借這個名稱來稱呼（是名）。名稱可以用，但不要執著。',
+          },
+        ],
+      },
+      en: {
+        title: 'Read the Diamond Sutra in Plain English | BuddhaChat',
+        metaDesc: 'Read plain-English notes on four core Diamond Sutra passages, learn what the four-line gatha means, and open the Chinese text online or in app.',
+        h1: 'Diamond Sutra: Online Plain-Language Guide & Four Famous Passages',
+        eyebrow: 'Plain-Language Sutra Guide',
+        answerFirst: 'The Diamond Sutra, in Kumarajiva’s widely used Chinese translation, unfolds from Subhuti’s question: how should those who set their minds on awakening abide, and how should they subdue the mind? The answer it returns to again and again: give, and help all beings, without clinging to appearances.',
+        stickyCtaTitle: 'Read the Full Diamond Sutra in App with Audio & AI Commentary',
+        stickyCtaDesc: 'Bookmarks and notes, read-aloud, and AI explanations (AI-generated, for reference only). The sutra text is in Chinese.',
+        iosBtnLabel: 'Open Diamond Sutra (App Store)',
+        playBtnLabel: 'Get on Google Play',
+        webDownloadHref: '/download/en',
+        webDownloadLabel: 'All Download Options',
+        companionLabel: 'Or use Pocket Sutras: free, no ads, texts in Chinese →',
+        sectionsHeading: 'Four Passages in Plain English (translations and notes are by our editors)',
+        verses: [
+          {
+            original: '凡所有相，皆是虚妄。若见诸相非相，则见如来。 ("All appearances are illusory. If you see that all appearances are not appearances, you see the Tathagata.")',
+            plain: 'Whatever has an appearance comes about through conditions and is not fixed or ultimately real. In daily life: job titles, ratings and first impressions are only how things look for now.',
+            practice: 'Modern Application: Never confuse a setback, a critique, or a job title with your underlying worth.',
+          },
+          {
+            original: '应无所住而生其心。 ("Let the mind arise without abiding anywhere.")',
+            plain: 'The mind does not stick to any object, and a clear mind arises. In daily life: do not stay stuck in an old grievance or a fixed opinion; still do what is in front of you with care.',
+            practice: 'Modern Application: Feel the sting of criticism, let it pass without replaying it for hours, and take one constructive action.',
+          },
+          {
+            original: '过去心不可得，现在心不可得，未来心不可得。 ("The past mind cannot be grasped, the present mind cannot be grasped, the future mind cannot be grasped.")',
+            plain: 'The past is gone, the present does not stay, and the future has not come; none can be held. In daily life: when you catch yourself replaying or worrying, return to the task at hand.',
+            practice: 'Modern Application: When rumination loops start, ask gently: "What is the single real step in front of me right now?"',
+          },
+          {
+            original: '一切有为法，如梦幻泡影，如露亦如电，应作如是观。 ("All conditioned phenomena are like a dream, an illusion, a bubble, a shadow, like dew or a flash of lightning—contemplate them thus.")',
+            plain: 'Everything produced by conditions is brief and changing, and should be seen that way. In daily life: value what is here, and accept that it changes.',
+            practice: 'Modern Application: Enjoy good seasons lightly without arrogance, and weather hard seasons knowing they too will pass.',
+          },
+        ],
+        chantHeading: 'Three Steps for First-Time Readers',
+        chantTips: [
+          { title: 'Step 1: Start with the Four Passages', desc: 'The full Chinese text has a little over 5,000 characters, traditionally divided into 32 sections. Get to know these four passages, then read the whole text.' },
+          { title: 'Step 2: Practice Giving Without Clinging', desc: 'The sutra says a bodhisattva should give without abiding in anything. After helping someone, try not to keep score or expect a return.' },
+          { title: 'Step 3: Read 4–6 Sections a Day', desc: 'At that pace the full text takes about a week. When you meet the pattern "X is not X, therefore it is called X", an AI explanation can serve as a reference.' },
+        ],
+        relatedHeading: 'Continue Exploring',
+        relatedLinks: [
+          { href: localizedGuidePath('en', 'buddhist-scripture-reading-apps'), title: 'Apps to Read and Listen to Buddhist Sutras: How to Choose', meta: 'Web reading & mobile reading apps compared' },
+          { href: localizedDharmaPath('en', 'jingangjing'), title: 'Diamond Sutra Full Dharma Hub: Text, Master Talks & Q&A', meta: 'Authentic Dharma talks & structured Q&A' },
+          { href: localizedGuidePath('en', 'heart-sutra-plain-guide'), title: 'Heart Sutra: Plain-Language Guide to Seven Passages', meta: 'The 260-character prajna sutra' },
+          { href: localizedGuidePath('en', 'ksitigarbha-sutra-reading-guide'), title: 'How to Read and Recite the Ksitigarbha Sutra', meta: '13-chapter overview & reading apps' },
+          { href: localizedGuidePath('en', 'buddhist-calm-for-anxiety-sleep'), title: 'A 5-Minute Buddhist Calm Practice for Anxious or Sleepless Moments', meta: 'Slow breathing and noticing thoughts; not medical care' },
+        ],
+        faqs: [
+          {
+            q: 'Where can I read the Diamond Sutra online with plain-language explanations?',
+            a: 'On the web you can read plain-English notes on four core passages right on this page, open the online Chinese scripture reader at /sutra/, or browse Dharma talks and Q&A at /dharma/en/jingangjing/. On mobile, BuddhaChat and the ad-free Pocket Sutras app provide the full Chinese text, AI-synthesized read-aloud and AI plain-language notes (2 free per day in Pocket Sutras; texts are in Chinese and AI notes are for reference only).',
+          },
+          {
+            q: 'Which exact lines are the famous "Four-Line Gatha" of the Diamond Sutra?',
+            a: 'The sutra often says "even a four-line gatha of it" without naming which four lines, and explanations differ. Two verses in the text are often called this: "If one sees me by form, or seeks me by sound, one walks a mistaken path and cannot see the Tathagata" and "All conditioned phenomena are like a dream, an illusion, a bubble, a shadow, like dew or a flash of lightning; contemplate them thus."',
+          },
+          {
+            q: 'What does "let the mind arise without abiding anywhere" mean in daily life?',
+            a: 'You still care, work and help others, but without fixing the mind on pride, resentment or fear.',
+          },
+          {
+            q: 'How long does it take to read the Diamond Sutra?',
+            a: 'It varies. The Chinese text has a little over 5,000 characters; at 150–250 characters a minute, one reading aloud takes about 20–35 minutes. You can also spread it over a week.',
+          },
+          {
+            q: 'Why does the Diamond Sutra keep repeating "X is not X, therefore it is called X"?',
+            a: 'A common reading is that names are useful, but the things they name have no fixed essence. We can use the word without clinging to it.',
+          },
+        ],
+      },
+    },
+  },
+
+  // =========================================================================
+  // 6. /guides/buddhist-calm-for-anxiety-sleep/ — 5-Minute Calm for Anxiety & Sleep
+  // =========================================================================
+  {
+    id: 'buddhist-calm-for-anxiety-sleep',
+    kind: 'guide',
+    datePublished: '2026-12-24',
+    dateModified: '2026-12-26',
+    paths: {
+      zh: '/guides/buddhist-calm-for-anxiety-sleep/',
+      zhTw: '/guides/zh-hant/buddhist-calm-for-anxiety-sleep/',
+      en: '/guides/en/buddhist-calm-for-anxiety-sleep/',
+    },
+    priority: '0.9',
+    cta: {
+      iosUrl: STORE_LINKS.buddhachat.cpp.askAi,
+      iosSecondaryUrl: STORE_LINKS.buddhachat.cpp.dailyPractice,
+      playUrl: STORE_LINKS.buddhachat.googlePlay,
+      companionKey: 'mind-at-rest',
+    },
+    copy: {
+      zh: {
+        title: '5 分钟佛法静心练习：焦虑与睡前 | BuddhaChat',
+        metaDesc: '一套 5 分钟的静心练习：想一想“两支箭”的比喻、放慢呼吸、给念头贴标签、慈心祝愿。睡前或工作间隙都可以做；它是日常练习，不能替代医疗。',
+        h1: '5 分钟佛法静心练习：焦虑或睡不着时可以试试',
+        eyebrow: '日常静心练习 · 约 5 分钟',
+        answerFirst: '焦虑或睡不着时，可以先不和念头较劲，用 5 分钟把注意力放回呼吸和身体：放下自责、放慢呼吸、认出念头、给自己一句祝愿。这是日常静心练习，不保证入睡，也不能替代医疗；失眠或焦虑持续影响生活时，请看医生。',
+        stickyCtaTitle: '想提个问题，或听点安静的音乐？',
+        stickyCtaDesc: '可以在 BuddhaChat 里向 AI 提问（AI 生成，仅供参考，不是医疗建议）；只想听音乐，可以用免费、无广告的息心冥想。',
+        iosBtnLabel: 'App Store（AI 问答）',
+        iosSecondaryLabel: 'App Store（日常静心）',
+        playBtnLabel: 'Google Play 下载',
+        webDownloadHref: '/download',
+        webDownloadLabel: '官方下载页',
+        companionLabel: '只想听睡前音乐？看看免费、无广告的「息心冥想」→',
+        sectionsHeading: '5 分钟分步练习',
+        verses: [
+          {
+            original: '第 1 分钟：放下“第二支箭”（先不责怪自己）',
+            plain: '《箭经》（巴利《相应部》36.6）用两支箭作比喻：身体的苦受是第一支箭，因此而起的忧愁悲叹是第二支箭。借用到睡不着的时候：睡不着是一回事，“明天肯定完蛋了”的自责是另一回事。',
+            practice: '现在就做：轻声对自己说一句“此刻睡不着/紧张也没关系，我先让身体休息就好”，松开紧咬的牙关与耸起的肩膀。',
+          },
+          {
+            original: '第 2–3 分钟：放慢呼吸，观察气息',
+            plain: '慢慢吸气，再慢慢呼气，留意气息的长短。可以吸气数 4 拍、呼气数 6 拍，做 10 轮左右；这种数法来自现代的呼吸练习，不是经典原文。觉得不舒服就恢复自然呼吸。',
+            practice: '现在就做：只感受气息经过鼻尖与腹部微微起伏，不用刻意用力，自然放长呼气即可。',
+          },
+          {
+            original: '第 4 分钟：给念头贴标签（看见念头，不跟着跑）',
+            plain: '念头冒出来时，不批评、不争辩，只轻轻贴一个中性标签：“这是担忧”“这是计划”“这是回忆”，然后让它过去，回到呼吸上。',
+            practice: '现在就做：发现自己走神了，就轻轻把注意力放回呼气上。',
+          },
+          {
+            original: '第 5 分钟：慈心祝愿，安静收尾',
+            plain: '给自己几句祝愿，例如：“愿我此刻安稳，愿我放下担忧，愿明天的事明天再说。”（这是示例，不是经文。）想听音乐，可以放一首轻柔的曲目，设 15 或 30 分钟定时。',
+            practice: '现在就做：放下手机，闭上眼，听着呼吸或音乐休息。',
+          },
+        ],
+        chantHeading: '按此刻的情况选择',
+        chantTips: [
+          { title: '夜里不想看屏幕', desc: '打开「息心冥想（Mind at Rest）」，选一首睡眠场景的曲目，设 30 分钟定时，然后放下手机。' },
+          { title: '心里有具体的烦心事', desc: '可以在 BuddhaChat 里向 AI 提问，看看从佛法角度的回应。回应由 AI 生成，仅供参考；需要帮助时，请找信任的人或专业人士。' },
+          { title: '白天静不下来', desc: '花几分钟慢慢读一遍《心经》，或放一首专注场景的音乐。' },
+        ],
+        relatedHeading: '相关内容',
+        relatedLinks: [
+          { href: localizedGuidePath('zh', 'meditation-and-sleep-music-apps'), title: '无广告冥想、禅修与助眠雨声 App 怎么选', meta: '打坐音乐 · 睡眠定时 · 雨声与白噪音曲目' },
+          { href: localizedDharmaPath('zh', 'jiaolv-yali'), title: '焦虑与压力：相关佛法专题', meta: '法师开示视频与问答文章' },
+          { href: localizedDharmaPath('zh', 'shimian-neihao'), title: '失眠与信息过载：相关佛法专题', meta: '法师开示视频与问答文章' },
+          { href: localizedAppPath('zh', 'mind-at-rest'), title: '息心冥想（Mind at Rest）— 免费、无广告的冥想与助眠音乐 App', meta: '睡眠定时 · 后台与锁屏播放' },
+        ],
+        faqs: [
+          {
+            q: '越想快点睡着，反而越睡不着怎么办？',
+            a: '可以把目标从“必须马上睡着”换成“先让身体休息一会儿”，不盯着时间，做几轮缓慢的呼吸。这不保证一定睡着；如果经常这样，请咨询医生。',
+          },
+          {
+            q: '做正念观呼吸时杂念特别多，是不是我做错了？',
+            a: '不是。走神很常见。发现自己走神了，轻轻贴个标签“在想事情”，再回到呼吸就可以。',
+          },
+          {
+            q: '没有宗教信仰，也可以做这套练习吗？',
+            a: '可以。观察呼吸、留意念头、善待自己，不需要任何宗教信仰或仪式也能练习。',
+          },
+          {
+            q: '睡前听音乐，怎么避免整夜播放？',
+            a: '可以开启睡眠定时。「息心冥想」和 BuddhaChat 的音乐都可以设 15、30 或 60 分钟，到点自动暂停。',
+          },
+          {
+            q: '严重长期失眠或持续情绪低落时，静心法能替代就医吗？',
+            a: '不能。正念静心与佛法智慧是温和的日常辅助工具；若失眠或焦虑已持续数周并明显影响生活，请务必及时寻求专业医生或心理咨询师的帮助。',
+          },
+        ],
+      },
+      zhTw: {
+        title: '5 分鐘佛法靜心練習：焦慮與睡前 | BuddhaChat',
+        metaDesc: '一套 5 分鐘的靜心練習：想一想「兩支箭」的比喻、放慢呼吸、給念頭貼標籤、慈心祝願。睡前或工作間隙都可以做；它是日常練習，不能替代醫療。',
+        h1: '5 分鐘佛法靜心練習：焦慮或睡不著時可以試試',
+        eyebrow: '日常靜心練習 · 約 5 分鐘',
+        answerFirst: '焦慮或睡不著時，可以先不和念頭較勁，用 5 分鐘把注意力放回呼吸和身體：放下自責、放慢呼吸、認出念頭、給自己一句祝願。這是日常靜心練習，不保證入睡，也不能替代醫療；失眠或焦慮持續影響生活時，請看醫生。',
+        stickyCtaTitle: '想提個問題，或聽點安靜的音樂？',
+        stickyCtaDesc: '可以在 BuddhaChat 裡向 AI 提問（AI 生成，僅供參考，不是醫療建議）；只想聽音樂，可以用免費、無廣告的息心冥想。',
+        iosBtnLabel: 'App Store（AI 問答）',
+        iosSecondaryLabel: 'App Store（日常靜心）',
+        playBtnLabel: 'Google Play 下載',
+        webDownloadHref: '/download',
+        webDownloadLabel: '官方下載頁',
+        companionLabel: '只想聽睡前音樂？看看免費、無廣告的「息心冥想」→',
+        sectionsHeading: '5 分鐘分步練習',
+        verses: [
+          {
+            original: '第 1 分鐘：放下「第二支箭」（先不責怪自己）',
+            plain: '《箭經》（巴利《相應部》36.6）用兩支箭作比喻：身體的苦受是第一支箭，因此而起的憂愁悲嘆是第二支箭。借用到睡不著的時候：睡不著是一回事，「明天肯定完蛋了」的自責是另一回事。',
+            practice: '現在就做：輕聲對自己說一句「此刻睡不著/緊張也沒關係，我先讓身體休息就好」，鬆開緊咬的牙關與聳起的肩膀。',
+          },
+          {
+            original: '第 2–3 分鐘：放慢呼吸，觀察氣息',
+            plain: '慢慢吸氣，再慢慢呼氣，留意氣息的長短。可以吸氣數 4 拍、呼氣數 6 拍，做 10 輪左右；這種數法來自現代的呼吸練習，不是經典原文。覺得不舒服就恢復自然呼吸。',
+            practice: '現在就做：只感受氣息經過鼻尖與腹部微微起伏，不用刻意用力，自然放長呼氣即可。',
+          },
+          {
+            original: '第 4 分鐘：給念頭貼標籤（看見念頭，不跟著跑）',
+            plain: '念頭冒出來時，不批評、不爭辯，只輕輕貼一個中性標籤：「這是擔憂」「這是計畫」「這是回憶」，然後讓它過去，回到呼吸上。',
+            practice: '現在就做：發現自己走神了，就輕輕把注意力放回呼氣上。',
+          },
+          {
+            original: '第 5 分鐘：慈心祝願，安靜收尾',
+            plain: '給自己幾句祝願，例如：「願我此刻安穩，願我放下擔憂，願明天的事明天再說。」（這是示例，不是經文。）想聽音樂，可以放一首輕柔的曲目，設 15 或 30 分鐘定時。',
+            practice: '現在就做：放下手機，閉上眼，聽著呼吸或音樂休息。',
+          },
+        ],
+        chantHeading: '按此刻的情況選擇',
+        chantTips: [
+          { title: '夜裡不想看螢幕', desc: '打開「息心冥想（Mind at Rest）」，選一首睡眠場景的曲目，設 30 分鐘定時，然後放下手機。' },
+          { title: '心裡有具體的煩心事', desc: '可以在 BuddhaChat 裡向 AI 提問，看看從佛法角度的回應。回應由 AI 生成，僅供參考；需要幫助時，請找信任的人或專業人士。' },
+          { title: '白天靜不下來', desc: '花幾分鐘慢慢讀一遍《心經》，或放一首專注場景的音樂。' },
+        ],
+        relatedHeading: '相關內容',
+        relatedLinks: [
+          { href: localizedGuidePath('zhTw', 'meditation-and-sleep-music-apps'), title: '無廣告冥想、禪修與助眠雨聲 App 怎麼選', meta: '打坐音樂 · 睡眠定時 · 雨聲與白噪音曲目' },
+          { href: localizedDharmaPath('zhTw', 'jiaolv-yali'), title: '焦慮與壓力：相關佛法專題', meta: '法師開示影片與問答文章' },
+          { href: localizedDharmaPath('zhTw', 'shimian-neihao'), title: '失眠與資訊過載：相關佛法專題', meta: '法師開示影片與問答文章' },
+          { href: localizedAppPath('zhTw', 'mind-at-rest'), title: '息心冥想（Mind at Rest）— 免費、無廣告的冥想與助眠音樂 App', meta: '睡眠定時 · 背景與鎖定畫面播放' },
+        ],
+        faqs: [
+          {
+            q: '越想快點睡著，反而越睡不著怎麼辦？',
+            a: '可以把目標從「必須馬上睡著」換成「先讓身體休息一會兒」，不盯著時間，做幾輪緩慢的呼吸。這不保證一定睡著；如果經常這樣，請諮詢醫生。',
+          },
+          {
+            q: '做正念觀呼吸時雜念特別多，是不是我做錯了？',
+            a: '不是。走神很常見。發現自己走神了，輕輕貼個標籤「在想事情」，再回到呼吸就可以。',
+          },
+          {
+            q: '沒有宗教信仰，也可以做這套練習嗎？',
+            a: '可以。觀察呼吸、留意念頭、善待自己，不需要任何宗教信仰或儀式也能練習。',
+          },
+          {
+            q: '睡前聽音樂，怎麼避免整夜播放？',
+            a: '可以開啟睡眠定時。「息心冥想」和 BuddhaChat 的音樂都可以設 15、30 或 60 分鐘，到點自動暫停。',
+          },
+          {
+            q: '嚴重長期失眠或持續情緒低落時，靜心法能替代就醫嗎？',
+            a: '不能。正念靜心與佛法智慧是溫和的日常輔助工具；若失眠或焦慮已持續數週並明顯影響生活，請務必及時尋求專業醫師或心理諮商師的協助。',
+          },
+        ],
+      },
+      en: {
+        title: '5-Minute Buddhist Calm Practice | BuddhaChat',
+        metaDesc: 'A 5-minute Buddhist calm practice: two arrows, slow breathing, labeling thoughts and a kind wish. For bedtime or a break; not medical care.',
+        h1: 'A 5-Minute Buddhist Calm Practice for Anxious or Sleepless Moments',
+        eyebrow: 'Everyday Calm Practice · About 5 Minutes',
+        answerFirst: 'When you feel anxious or cannot sleep, you can stop arguing with your thoughts for five minutes and return to the breath and body: drop self-blame, slow the breath, notice thoughts, and offer yourself a kind wish. This is an everyday practice. It does not guarantee sleep and does not replace medical care.',
+        stickyCtaTitle: 'Have a Question, or Want Some Quiet Music?',
+        stickyCtaDesc: 'Ask the AI in BuddhaChat (AI-generated, for reference only, not medical advice), or listen to music in Mind at Rest, which is free with no ads.',
+        iosBtnLabel: 'Ask BuddhaChat AI (App Store)',
+        iosSecondaryLabel: 'Daily Practice (App Store)',
+        playBtnLabel: 'Get on Google Play',
+        webDownloadHref: '/download/en',
+        webDownloadLabel: 'All Download Options',
+        companionLabel: 'Just want bedtime music? See Mind at Rest: free, no ads →',
+        sectionsHeading: 'The Practice, Minute by Minute',
+        verses: [
+          {
+            original: 'Minute 1: Put Down the "Second Arrow" (Stop Blaming Yourself)',
+            plain: 'The Sallatha Sutta (SN 36.6) uses two arrows as a simile: painful bodily feeling is the first, and the sorrow and distress we add is the second. Applied to a sleepless night: being awake is one thing, and "tomorrow is ruined" is another.',
+            practice: 'Do this now: Unclench your jaw, drop your shoulders, and tell yourself: "It is fine to just rest here."',
+          },
+          {
+            original: 'Minutes 2–3: Slow the Breath and Watch It',
+            plain: 'Breathe in slowly, breathe out slowly, and notice whether each breath is long or short. You can count 4 in and 6 out for about 10 rounds; this count comes from modern breathing exercises, not from the sutras. If it feels uncomfortable, breathe normally.',
+            practice: 'Do this now: Feel the cool air at your nostrils and the gentle fall of your chest—no forcing, just softening on every out-breath.',
+          },
+          {
+            original: 'Minute 4: Label Thoughts (Notice Without Chasing)',
+            plain: 'When a thought appears, do not criticize or argue with it. Give it a neutral label, such as "planning," "worrying" or "remembering," let it pass, and return to the breath.',
+            practice: 'Do this now: When you notice you have wandered off, gently return to the next out-breath.',
+          },
+          {
+            original: 'Minute 5: A Loving-Kindness Wish and a Quiet Finish',
+            plain: 'Offer yourself a few kind words, for example: "May I be at ease. May I put down my worries. May tomorrow’s matters wait until tomorrow." (These are our examples, not scripture.) If you like music, play something soft with a 15- or 30-minute timer.',
+            practice: 'Do this now: Put the phone down, close your eyes, and rest with the breath or the music.',
+          },
+        ],
+        chantHeading: 'Choose What Fits Right Now',
+        chantTips: [
+          { title: 'Awake at night and tired of screens', desc: 'Open Mind at Rest, choose a sleep track, set a 30-minute timer, and put the phone down.' },
+          { title: 'Something specific is on your mind', desc: 'You can ask the AI in BuddhaChat for a perspective based on Buddhist teachings. Replies are AI-generated and for reference only; if you need help, talk to someone you trust or a professional.' },
+          { title: 'Restless during the day', desc: 'Spend a few minutes reading the Heart Sutra slowly, or play a focus track.' },
+        ],
+        relatedHeading: 'Related Calm & Mindfulness Resources',
+        relatedLinks: [
+          { href: localizedGuidePath('en', 'meditation-and-sleep-music-apps'), title: 'Ad-Free Meditation, Rain & Sleep Music Apps: How to Choose', meta: 'Sitting music · sleep timer · rain & white noise tracks' },
+          { href: localizedDharmaPath('en', 'jiaolv-yali'), title: 'Anxiety and Stress: Related Dharma Topics', meta: 'Dharma talks & Q&A articles' },
+          { href: localizedDharmaPath('en', 'shimian-neihao'), title: 'Sleeplessness and Information Overload: Related Dharma Topics', meta: 'Dharma talks & Q&A articles' },
+          { href: localizedAppPath('en', 'mind-at-rest'), title: 'Mind at Rest: Free Meditation & Sleep Music, No Ads', meta: 'Sleep timer · background and lock-screen playback' },
+        ],
+        faqs: [
+          {
+            q: 'What if trying to fall asleep keeps me awake?',
+            a: 'You can change the goal from "I must sleep now" to "let the body rest for a while," stop checking the clock, and take a few slow breaths. This does not guarantee sleep; if it happens often, please see a doctor.',
+          },
+          {
+            q: 'My mind keeps wandering during breathing practice. Am I doing it wrong?',
+            a: 'No. Wandering is common. When you notice it, gently label it "thinking" and return to the breath.',
+          },
+          {
+            q: 'Do I need to be Buddhist to do this practice?',
+            a: 'No. Watching the breath, noticing thoughts and being kind to yourself require no religious belief or ritual.',
+          },
+          {
+            q: 'Should I use a sleep timer when listening to meditation music in bed?',
+            a: 'You can. Mind at Rest and the music in BuddhaChat both offer 15-, 30- and 60-minute timers that pause playback automatically.',
+          },
+          {
+            q: 'Can mindfulness replace medical care for chronic insomnia or clinical anxiety?',
+            a: 'No. Mindfulness and Buddhist calm practices are everyday practices, not medical treatment. If insomnia or anxiety persists for weeks and affects daily life, please consult a healthcare professional.',
+          },
+        ],
+      },
+    },
+  },
+
+  // =========================================================================
+  // 7. /guides/buddhist-scripture-reading-apps/ — Scripture Reading & Audio Apps
+  // =========================================================================
+  {
+    id: 'buddhist-scripture-reading-apps',
+    kind: 'guide',
+    datePublished: '2026-12-26',
+    dateModified: '2026-12-26',
+    paths: {
+      zh: '/guides/buddhist-scripture-reading-apps/',
+      zhTw: '/guides/zh-hant/buddhist-scripture-reading-apps/',
+      en: '/guides/en/buddhist-scripture-reading-apps/',
+    },
+    priority: '0.9',
+    cta: {
+      iosUrl: STORE_LINKS.buddhachat.cpp.sutras,
+      iosSecondaryUrl: STORE_LINKS.pocketSutras.appStore,
+      playUrl: STORE_LINKS.pocketSutras.googlePlay,
+      companionKey: 'pocket-sutras',
+    },
+    copy: {
+      zh: {
+        title: '读佛经听经看经文 App 怎么选 | BuddhaChat',
+        metaDesc: '想找能读佛经、看白话解释、边听经边看经文的 App？对比随身典籍（Pocket Sutras）与 BuddhaChat 的功能与边界，附官网在线佛典入口。',
+        h1: '有什么可以读佛经、听经又看经文的 App？',
+        eyebrow: '读经与听经 App 选型指南',
+        answerFirst: '想边读佛经边听朗读并看白话，可用免费无广告的「随身典籍」或 BuddhaChat。两款均收录四千余部中文典籍，支持简繁切换、书签与逐段朗读，随身典籍每天免费 2 段 AI 讲解。想兼看真人法师讲经与每日功课，选 BuddhaChat。',
+        stickyCtaTitle: '在手机上读经文、看白话参考并听逐段朗读',
+        stickyCtaDesc: '随身典籍专注典籍阅读与朗读（免费、无广告、无内购）；BuddhaChat 主应用另含法师开示视频、每日功课与 AI 问佛。',
+        iosBtnLabel: 'BuddhaChat（App Store 读经）',
+        iosSecondaryLabel: '随身典籍（App Store）',
+        playBtnLabel: '随身典籍（Google Play）',
+        webDownloadHref: '/download',
+        webDownloadLabel: 'BuddhaChat 官方下载页',
+        companionLabel: '查看「随身典籍」完整介绍与对比 →',
+        chooseHeading: '读佛经、听经看经文的 App 怎么选？',
+        chooseCriteria: [
+          {
+            title: '1. 先看“读原文”还是“原文 + 白话解释”',
+            desc: '初学者读《心经》《金刚经》等经典时，容易卡在古汉语名相。选 App 时可确认是否同时提供可靠中文原文与段落白话参考，并清楚标注白话属于辅助解读。',
+          },
+          {
+            title: '2. 分清“听经文朗读”与“听法师讲经”',
+            desc: '“听经又看经文”常见有两种需求：一是通勤或护眼时边看原文边听逐段语音朗读；二是对照经文看真人法师的讲经开示视频。两类需求适合的 App 形态不同。',
+          },
+          {
+            title: '3. 看阅读体验：简繁切换、排版与笔记同步',
+            desc: '长期读长篇经典（如《金刚经》《地藏经》）需要可调字号、行距、夜间主题、目录检索、书签高亮和跨设备同步，避免每次重找读到哪一行。',
+          },
+          {
+            title: '4. 看广告干扰与使用门槛',
+            desc: '确认读经过程中是否有开屏或插屏广告，以及是否支持游客先体验，再按需要决定是否注册账号同步记录。',
+          },
+        ],
+        capabilities: {
+          heading: '我们的 App 能做什么，不能做什么',
+          canTitle: '能做什么（均基于现有功能）',
+          canItems: [
+            '随身典籍（Pocket Sutras）：免费、无广告、无订阅、无内购；收录四千余部传统典籍中文原文，按新手入门、日常诵读、一口气读完、系统研读路径整理，支持目录与全文搜索。',
+            '舒适阅读与同步：纸色、青白、夜读三种主题，字体、字号与行距可调，原文可简繁切换；支持书架、书签、高亮、段落笔记与阅读统计；游客可用全部功能，登录 BuddhaChat 账号可多设备同步。',
+            '听经文与看白话：随身典籍支持 AI 合成语音逐段朗读（1–2 倍速、后台与锁屏播放），并提供每天免费 2 段的 AI 白话讲解。',
+            '听真人法师讲经 + 一站式修学：BuddhaChat 主应用同样含四千余部中文典籍、AI 白话讲解与朗读，并汇集 1,700 余场法师开示视频、3,600 余篇源慧法师问答文章、每日功课与 AI 问佛。',
+            '网页免安装阅读：官网提供 100 余部在线佛典原文（/sutra/）、《心经》《金刚经》《地藏经》白话与读诵指南以及 64 个佛学专题页。',
+          ],
+          cannotTitle: '不能做什么（明确边界）',
+          cannotItems: [
+            '典籍原文均为中文，不提供英文全文翻译，逐段朗读为 AI 合成语音而非真人唱诵。',
+            'AI 白话讲解由人工智能生成（随身典籍每天免费 2 段），仅供参考，不能替代传统注疏或法师指导。',
+            'iOS 版不在中国大陆区 App Store 提供；Android 版经 Google Play 获取，官网安装包只有 BuddhaChat 主应用。',
+          ],
+        },
+        relatedHeading: '按经典或需求继续查看',
+        relatedLinks: [
+          { href: localizedGuidePath('zh', 'heart-sutra-plain-guide'), title: '《心经》分段白话讲解与念诵指南', meta: '全文 260 字 · 含读心经 App 说明' },
+          { href: localizedGuidePath('zh', 'diamond-sutra-plain-guide'), title: '《金刚经》在线白话解读：四处名句与读诵步骤', meta: '在线读原文与白话参考入口' },
+          { href: localizedGuidePath('zh', 'ksitigarbha-sutra-reading-guide'), title: '《地藏经》读诵入门指南', meta: '十三品结构 · 分段读法与读经 App' },
+          { href: localizedAppPath('zh', 'pocket-sutras'), title: '随身典籍（Pocket Sutras）详情页', meta: '免费 · 无广告 · 无内购' },
+          { href: '/sutra/', title: '官网在线佛典大全（/sutra/）', meta: '打开浏览器即可在线读中文原文' },
+        ],
+        faqs: [
+          {
+            q: '有什么可以读佛经、而且没有广告的 App？',
+            a: '如果只需要纯粹的典籍阅读器，可以使用「随身典籍（Pocket Sutras）」，它免费、无广告、无内购，收录四千余部中文原文并支持简繁切换、书签笔记与朗读。如果还想看真人法师开示视频、做每日功课和用 AI 问佛，可以用无第三方广告的 BuddhaChat 主应用（核心功能免费，另含可选会员等内购）。',
+          },
+          {
+            q: '可以一边听经又一边看经文的 App 怎么选？',
+            a: '想边看经文边听逐段朗读（支持 1–2 倍速、锁屏后台播放），可以用「随身典籍」或 BuddhaChat 的读经功能；想既看经文又听真人法师逐段讲解开示视频，可以用 BuddhaChat 主应用，或在官网 /dharma/ 专题页同时查看经典原文、开示视频与问答文章。',
+          },
+          {
+            q: '读《心经》和《金刚经》有白话解释的 App 和网页在哪里看？',
+            a: '网页端可以直接阅读本网站的《心经》白话指南与《金刚经》在线白话指南，并在 /sutra/ 查看在线经文；手机端在 BuddhaChat 与「随身典籍」中点击任意一段原文都可查看 AI 白话讲解（随身典籍每天免费 2 段，AI 生成仅供参考）。',
+          },
+          {
+            q: '随身典籍和 BuddhaChat 的读经功能有什么区别？',
+            a: '两款都收录四千余部中文典籍原文并支持 AI 白话讲解与朗读，且共用同一 BuddhaChat 账号同步进度。区别在于：随身典籍只专注阅读与朗读，完全无内购；BuddhaChat 还包含法师开示视频、问答文章、每日功课、冥想音乐与 AI 问佛。',
+          },
+          {
+            q: '不注册账号可以先用来读经吗？',
+            a: '可以。随身典籍和 BuddhaChat 都可以先用游客身份直接使用；需要在多台设备间同步书架、阅读进度和笔记时，再用 Apple、Google 或邮箱登录。',
+          },
+        ],
+      },
+      zhTw: {
+        title: '讀佛經聽經看經文 App 怎麼選 | BuddhaChat',
+        metaDesc: '想找能讀佛經、看白話解釋、邊聽經邊看經文的 App？對比隨身典籍（Pocket Sutras）與 BuddhaChat 的功能與邊界，附官網線上佛典入口。',
+        h1: '有什麼可以讀佛經、聽經又看經文的 App？',
+        eyebrow: '讀經與聽經 App 選型指南',
+        answerFirst: '想邊讀佛經邊聽朗讀並看白話，可用免費無廣告的「隨身典籍」或 BuddhaChat。兩款均收錄四千餘部中文典籍，支援簡繁切換、書籤與逐段朗讀，隨身典籍每天免費 2 段 AI 講解。想兼看真人法師講經與每日功課，選 BuddhaChat。',
+        stickyCtaTitle: '在手機上讀經文、看白話參考並聽逐段朗讀',
+        stickyCtaDesc: '隨身典籍專注典籍閱讀與朗讀（免費、無廣告、無內購）；BuddhaChat 主應用另含法師開示影片、每日功課與 AI 問佛。',
+        iosBtnLabel: 'BuddhaChat（App Store 讀經）',
+        iosSecondaryLabel: '隨身典籍（App Store）',
+        playBtnLabel: '隨身典籍（Google Play）',
+        webDownloadHref: '/download',
+        webDownloadLabel: 'BuddhaChat 官方下載頁',
+        companionLabel: '查看「隨身典籍」完整介紹與對比 →',
+        chooseHeading: '讀佛經、聽經看經文的 App 怎麼選？',
+        chooseCriteria: [
+          {
+            title: '1. 先看「讀原文」還是「原文 + 白話解釋」',
+            desc: '初學者讀《心經》《金剛經》等經典時，容易卡在古漢語名相。選 App 時可確認是否同時提供可靠中文原文與段落白話參考，並清楚標註白話屬於輔助解讀。',
+          },
+          {
+            title: '2. 分清「聽經文朗讀」與「聽法師講經」',
+            desc: '「聽經又看經文」常見有兩種需求：一是通勤或護眼時邊看原文邊聽逐段語音朗讀；二是對照經文看真人法師的講經開示影片。兩類需求適合的 App 型態不同。',
+          },
+          {
+            title: '3. 看閱讀體驗：簡繁切換、排版與筆記同步',
+            desc: '長期讀長篇經典（如《金剛經》《地藏經》）需要可調字號、行距、夜讀主題、目錄搜尋、書籤高亮和跨裝置同步，避免每次重找讀到哪一行。',
+          },
+          {
+            title: '4. 看廣告干擾與使用門檻',
+            desc: '確認讀經過程中是否有開屏或插屏廣告，以及是否支援遊客先體驗，再按需要決定是否註冊帳號同步記錄。',
+          },
+        ],
+        capabilities: {
+          heading: '我們的 App 能做什麼，不能做什麼',
+          canTitle: '能做什麼（均基於現有功能）',
+          canItems: [
+            '隨身典籍（Pocket Sutras）：免費、無廣告、無訂閱、無內購；收錄四千餘部傳統典籍中文原文，按新手入門、日常誦讀、一口氣讀完、系統研讀路徑整理，支援目錄與全文搜尋。',
+            '舒適閱讀與同步：紙色、青白、夜讀三種主題，字型、字號與行距可調，原文可簡繁切換；支援書架、書籤、高亮、段落筆記與閱讀統計；遊客可用全部功能，登入 BuddhaChat 帳號可多裝置同步。',
+            '聽經文與看白話：隨身典籍支援 AI 合成語音逐段朗讀（1–2 倍速、背景與鎖定畫面播放），並提供每天免費 2 段的 AI 白話講解。',
+            '聽真人法師講經 + 一站式修學：BuddhaChat 主應用同樣含四千餘部中文典籍、AI 白話講解與朗讀，並匯集 1,700 餘場法師開示影片、3,600 餘篇源慧法師問答文章、每日功課與 AI 問佛。',
+            '網頁免安裝閱讀：官網提供 100 餘部線上佛典原文（/sutra/）、《心經》《金剛經》《地藏經》白話與讀誦指南以及 64 個佛學專題頁。',
+          ],
+          cannotTitle: '不能做什麼（明確邊界）',
+          cannotItems: [
+            '典籍原文均為中文，不提供英文全文翻譯，逐段朗讀為 AI 合成語音而非真人唱誦。',
+            'AI 白話講解由人工智慧生成（隨身典籍每天免費 2 段），僅供參考，不能替代傳統註疏或法師指導。',
+            'iOS 版不在中國大陸區 App Store 提供；Android 版經 Google Play 取得，官網安裝包只有 BuddhaChat 主應用。',
+          ],
+        },
+        relatedHeading: '按經典或需求繼續查看',
+        relatedLinks: [
+          { href: localizedGuidePath('zhTw', 'heart-sutra-plain-guide'), title: '《心經》分段白話講解與念誦指南', meta: '全文 260 字 · 含讀心經 App 說明' },
+          { href: localizedGuidePath('zhTw', 'diamond-sutra-plain-guide'), title: '《金剛經》線上白話解讀：四處名句與讀誦步驟', meta: '線上讀原文與白話參考入口' },
+          { href: localizedGuidePath('zhTw', 'ksitigarbha-sutra-reading-guide'), title: '《地藏經》讀誦入門指南', meta: '十三品結構 · 分段讀法與讀經 App' },
+          { href: localizedAppPath('zhTw', 'pocket-sutras'), title: '隨身典籍（Pocket Sutras）詳情頁', meta: '免費 · 無廣告 · 無內購' },
+          { href: '/sutra/', title: '官網線上佛典大全（/sutra/）', meta: '打開瀏覽器即可線上讀中文原文' },
+        ],
+        faqs: [
+          {
+            q: '有什麼可以讀佛經、而且沒有廣告的 App？',
+            a: '如果只需要純粹的典籍閱讀器，可以使用「隨身典籍（Pocket Sutras）」，它免費、無廣告、無內購，收錄四千餘部中文原文並支援簡繁切換、書籤筆記與朗讀。如果還想看真人法師開示影片、做每日功課和用 AI 問佛，可以用無第三方廣告的 BuddhaChat 主應用（核心功能免費，另含可選會員等內購）。',
+          },
+          {
+            q: '可以一邊聽經又一邊看經文的 App 怎麼選？',
+            a: '想邊看經文邊聽逐段朗讀（支援 1–2 倍速、鎖定畫面背景播放），可以用「隨身典籍」或 BuddhaChat 的讀經功能；想既看經文又聽真人法師逐段講解開示影片，可以用 BuddhaChat 主應用，或在官網 /dharma/zh-hant/ 專題頁同時查看經典原文、開示影片與問答文章。',
+          },
+          {
+            q: '讀《心經》和《金剛經》有白話解釋的 App 和網頁在哪裡看？',
+            a: '網頁端可以直接閱讀本網站的《心經》白話指南與《金剛經》線上白話指南，並在 /sutra/ 查看線上經文；手機端在 BuddhaChat 與「隨身典籍」中點擊任意一段原文都可查看 AI 白話講解（隨身典籍每天免費 2 段，AI 生成僅供參考）。',
+          },
+          {
+            q: '隨身典籍和 BuddhaChat 的讀經功能有什麼區別？',
+            a: '兩款都收錄四千餘部中文典籍原文並支援 AI 白話講解與朗讀，且共用同一 BuddhaChat 帳號同步進度。區別在於：隨身典籍只專注閱讀與朗讀，完全無內購；BuddhaChat 還包含法師開示影片、問答文章、每日功課、冥想音樂與 AI 問佛。',
+          },
+          {
+            q: '不註冊帳號可以先用來讀經嗎？',
+            a: '可以。隨身典籍和 BuddhaChat 都可以先用遊客身份直接使用；需要在多台裝置間同步書架、閱讀進度和筆記時，再用 Apple、Google 或電子郵件登入。',
+          },
+        ],
+      },
+      en: {
+        title: 'Apps to Read & Listen to Buddhist Sutras | BuddhaChat',
+        metaDesc: 'Need an app to read and listen to Buddhist sutras? Compare Pocket Sutras, BuddhaChat and our web reader—plus clear limits on Chinese texts and AI notes.',
+        h1: 'Apps to Read and Listen to Buddhist Sutras: How to Choose',
+        eyebrow: 'Sutra Reading & Audio App Guide',
+        answerFirst: 'Pocket Sutras and BuddhaChat let you read 4,000+ Buddhist texts in Chinese with passage-by-passage read-aloud and plain-language study notes. Pocket Sutras is free with no ads or purchases and includes 2 free AI explanations daily. Choose BuddhaChat if you also want 1,700+ Dharma talk videos, daily practice logs and AI Q&A.',
+        stickyCtaTitle: 'Read and Listen to Buddhist Texts on Mobile',
+        stickyCtaDesc: 'Pocket Sutras is free with no ads and focuses on reading and read-aloud (texts are in Chinese); BuddhaChat adds Dharma talk videos, daily practice and AI Q&A.',
+        iosBtnLabel: 'BuddhaChat (App Store Sutras)',
+        iosSecondaryLabel: 'Pocket Sutras (App Store)',
+        playBtnLabel: 'Pocket Sutras (Google Play)',
+        webDownloadHref: '/download/en',
+        webDownloadLabel: 'All Download Options',
+        companionLabel: 'See full Pocket Sutras details & FAQ →',
+        chooseHeading: 'How to Choose a Scripture Reading App',
+        chooseCriteria: [
+          {
+            title: '1. Original Text Only vs. Text + Plain-Language Notes',
+            desc: 'Classical Chinese terminology can be dense for new readers. Check whether the app provides clean original text alongside clearly labeled plain-language study aids.',
+          },
+          {
+            title: '2. Read-Aloud Audio vs. Monastic Dharma Talks',
+            desc: '"Listening while reading" usually means either synchronized text-to-speech read-aloud while commuting, or watching real Buddhist masters explain a sutra on video.',
+          },
+          {
+            title: '3. Reader Comfort, Script Switching & Sync',
+            desc: 'For longer texts such as the Diamond Sutra or Ksitigarbha Sutra, look for adjustable font size, line spacing, night mode, Simplified/Traditional Chinese switching, bookmarks and cross-device sync.',
+          },
+          {
+            title: '4. Ads, Pricing & Guest Access',
+            desc: 'Check whether reading is free of pop-up ads and whether you can open texts immediately as a guest before deciding to create an account.',
+          },
+        ],
+        capabilities: {
+          heading: 'What Our Apps Can and Cannot Do',
+          canTitle: 'What They Can Do',
+          canItems: [
+            'Pocket Sutras: free, no ads, no subscriptions and no in-app purchases; holds the full Chinese text of 4,000+ Buddhist texts in study paths for beginners, daily recitation, short reads and deep study, with contents and full-text search.',
+            'Reader tools & sync: paper, mist and night themes; adjustable font, size and line spacing; Simplified/Traditional Chinese toggle; bookshelf, bookmarks, highlights, notes and reading stats; full guest access plus cross-device sync with a BuddhaChat account.',
+            'Read-aloud & plain-language notes: AI-synthesized passage-by-passage read-aloud at 1x–2x speed (background and lock-screen playback) and 2 free AI plain-language explanations a day in Pocket Sutras.',
+            'Talks + texts together: the main BuddhaChat app includes the 4,000+ Chinese texts, AI explanations and read-aloud, plus 1,700+ Dharma talk videos, 3,600+ Q&A articles by Master Yuanhui, daily practice and AI reflection.',
+            'Web access with no install: our website offers 100+ Chinese sutras at /sutra/, plain-English guides for the Heart, Diamond and Ksitigarbha Sutras, and 64 trilingual Dharma topic hubs.',
+          ],
+          cannotTitle: 'What They Cannot Do',
+          cannotItems: [
+            'The 4,000+ scripture texts are in Chinese (not English translations), and read-aloud uses an AI-synthesized voice rather than live temple chanting.',
+            'AI plain-language explanations (2 free daily in Pocket Sutras) are AI-generated for reference only and do not replace traditional commentaries or qualified teachers.',
+            'iOS versions are not available in the mainland China App Store; Android builds are on Google Play, and BuddhaChat also provides an official APK on our website.',
+          ],
+        },
+        relatedHeading: 'Explore Specific Sutra Guides & Apps',
+        relatedLinks: [
+          { href: localizedGuidePath('en', 'heart-sutra-plain-guide'), title: 'Heart Sutra: Plain-Language Guide & Reading Apps', meta: '260-character text explained passage by passage' },
+          { href: localizedGuidePath('en', 'diamond-sutra-plain-guide'), title: 'Read the Diamond Sutra Online in Plain English', meta: 'Four passages, web reader & app options' },
+          { href: localizedGuidePath('en', 'ksitigarbha-sutra-reading-guide'), title: 'How to Read and Recite the Ksitigarbha Sutra', meta: '13-chapter overview & paced reading guide' },
+          { href: localizedAppPath('en', 'pocket-sutras'), title: 'Pocket Sutras App Overview', meta: 'Free · No Ads · No In-App Purchases' },
+          { href: '/sutra/', title: 'Online Chinese Scriptures (/sutra/)', meta: 'Read directly in your browser' },
+        ],
+        faqs: [
+          {
+            q: 'Which Buddhist scripture app has no ads or in-app purchases?',
+            a: 'Pocket Sutras is completely free, with no ads, no subscriptions and no in-app purchases. It covers 4,000+ Buddhist texts in Chinese with read-aloud, bookmarks, notes and 2 free AI explanations a day.',
+          },
+          {
+            q: 'Which app lets me both read the text and listen to audio?',
+            a: 'Use Pocket Sutras or BuddhaChat if you want passage-by-passage AI-synthesized read-aloud (1x–2x speed, lock-screen playback) while following the Chinese text. Use BuddhaChat if you also want to watch Dharma talk videos by Buddhist masters.',
+          },
+          {
+            q: 'Do Pocket Sutras and BuddhaChat provide English translations of sutras?',
+            a: 'The app interface is available in English, Simplified Chinese and Traditional Chinese, but the 4,000+ texts inside the reader are in Chinese. For English-language study notes on key passages, see our English guides for the Heart Sutra, Diamond Sutra and Ksitigarbha Sutra.',
+          },
+          {
+            q: 'What is the difference between Pocket Sutras and BuddhaChat for reading?',
+            a: 'Both include the 4,000+ Chinese texts and share one BuddhaChat account for syncing progress and notes. Pocket Sutras focuses only on reading and read-aloud with no in-app purchases; BuddhaChat also includes Dharma talk videos, Q&A articles, daily practice, meditation music and AI Q&A.',
+          },
+          {
+            q: 'Can I start reading without creating an account?',
+            a: 'Yes. Both apps work as a guest. Sign in with Apple, Google or email only if you want your bookshelf, progress and notes synced across devices.',
+          },
+        ],
+      },
+    },
+  },
+
+  // =========================================================================
+  // 8. /guides/ksitigarbha-sutra-reading-guide/ — Ksitigarbha Sutra Recitation Guide
+  // =========================================================================
+  {
+    id: 'ksitigarbha-sutra-reading-guide',
+    kind: 'guide',
+    datePublished: '2026-12-26',
+    dateModified: '2026-12-26',
+    paths: {
+      zh: '/guides/ksitigarbha-sutra-reading-guide/',
+      zhTw: '/guides/zh-hant/ksitigarbha-sutra-reading-guide/',
+      en: '/guides/en/ksitigarbha-sutra-reading-guide/',
+    },
+    priority: '0.9',
+    cta: {
+      iosUrl: STORE_LINKS.buddhachat.cpp.sutras,
+      iosSecondaryUrl: STORE_LINKS.pocketSutras.appStore,
+      playUrl: STORE_LINKS.pocketSutras.googlePlay,
+      companionKey: 'pocket-sutras',
+    },
+    copy: {
+      zh: {
+        title: '《地藏经》怎么读？十三品分段读法 | BuddhaChat',
+        metaDesc: '《地藏经》（大正藏 T13n0412）共十三品。本页提供十三品结构速览、分卷分品读诵方法，以及随身典籍与 BuddhaChat 的读经功能说明。',
+        h1: '《地藏经》读诵入门指南：十三品结构与日常读诵方法',
+        eyebrow: '经典读诵指南',
+        answerFirst: '用免费无广告的「随身典籍」或 BuddhaChat，可分段读诵《地藏经》中文原文、加书签续读并听朗读。《地藏菩萨本愿经》（实叉难陀译，T13n0412）共十三品，讲孝道、因果与誓愿。全经较长，新手可每天读 1–2 品。',
+        stickyCtaTitle: '在手机上分段读诵《地藏经》、加书签并听逐段朗读',
+        stickyCtaDesc: '支持简繁切换、字号调节、书签笔记与 AI 合成语音朗读；AI 白话讲解供参考。',
+        iosBtnLabel: 'BuddhaChat（App Store 读经）',
+        iosSecondaryLabel: '随身典籍（App Store）',
+        playBtnLabel: '随身典籍（Google Play）',
+        webDownloadHref: '/download',
+        webDownloadLabel: 'BuddhaChat 官方下载页',
+        companionLabel: '或使用免费、无广告的「随身典籍」App →',
+        chooseHeading: '《地藏经》读诵节奏与工具怎么选？',
+        chooseCriteria: [
+          {
+            title: '1. 按时间选一次通读，还是分品读诵',
+            desc: '在大正藏（T13n0412）中，《地藏经》分卷上（第 1–6 品）与卷下（第 7–13 品）。时间充裕时可整部或按卷读；日常忙碌时每天读 1–2 品，一周左右读完一部，同样能保持稳定功课。',
+          },
+          {
+            title: '2. 选便于长篇续读的阅读工具',
+            desc: '《地藏经》篇幅较长，纸本或电子版都建议有清晰品目目录、合适字号行距与书签功能，方便下次直接从停下的那一品接着读。',
+          },
+          {
+            title: '3. 遇到生僻字与长段义理，配合朗读与白话参考',
+            desc: '初次读诵容易被生字打断节奏。可以先用朗读功能熟悉读音，遇到不理解的段落再查看白话参考或相关法师开示，不必只图快。',
+          },
+          {
+            title: '4. 以正见理解孝道、因果与回向',
+            desc: '诵经不是交易。理解经中强调的孝亲感恩、持戒修善、真诚忏悔与功德回向，把所读落实在日常待人处事中，比纠结形式更重要。',
+          },
+        ],
+        sectionsHeading: '《地藏经》十三品结构速览（编者据大正藏 T13n0412 目录整理，非经文原文）',
+        verses: [
+          {
+            original: '卷上（第 1–6 品）：忉利天宫神通品、分身集会品、观众生业缘品、阎浮众生业感品、地狱名号品、如来赞叹品',
+            plain: '叙述佛陀在忉利天宫为母说法，引出地藏菩萨因地孝亲发愿及救度受苦众生的悲愿，并展开众生业缘、因果与对地藏菩萨的赞叹。',
+            practice: '读诵安排参考：如按卷分两天读，卷上可作为前半程；如按品读，可每次读 1–2 品。',
+          },
+          {
+            original: '卷下前段（第 7–10 品）：利益存亡品、阎罗王众赞叹品、称佛名号品、校量布施功德缘品',
+            plain: '讨论为存亡修福与功德回向的道理，记述阎罗王众赞叹、称念诸佛名号，以及以清净心行布施的义理。',
+            practice: '读诵提示：追思或为亡亲回向时，配合戒恶行善与慈悲心，不以交易心态看待诵经。',
+          },
+          {
+            original: '卷下后段（第 11–13 品）：地神护法品、见闻利益品、嘱累人天品',
+            plain: '叙述地神护法、见闻受持的说明，最后由佛陀嘱累地藏菩萨关怀未来众生，收束全经。',
+            practice: '读完收尾：每次读诵结束，可静坐片刻并将功德回向家人与一切众生。',
+          },
+        ],
+        capabilities: {
+          heading: '用我们的 App 读诵《地藏经》：能做什么，不能做什么',
+          canTitle: '能做什么',
+          canItems: [
+            '阅读与定位：随身典籍（Pocket Sutras）与 BuddhaChat 均收录四千余部传统典籍中文原文，支持目录导航、全文搜索、简繁切换、纸色/青白/夜读主题以及字体、字号和行距调节。',
+            '分段续读与笔记：支持书架收藏、书签、高亮与段落笔记，方便分几天按品读诵；登录同一 BuddhaChat 账号后，进度和笔记可在多台设备间同步。',
+            '语音朗读与白话参考：支持 AI 合成语音逐段朗读（1–2 倍速、后台与锁屏播放），并可查看 AI 白话讲解（随身典籍每天免费 2 段）。',
+            '配合开示与日课：BuddhaChat 主应用另含坐禅、木鱼、持咒诵经、念佛等每日功课记录，以及法师开示视频；官网 /dharma/dizangjing/ 专题页也聚合了相关法师开示与源慧法师问答文章。',
+          ],
+          cannotTitle: '不能做什么',
+          cannotItems: [
+            '本页与 App 仅为读诵与学习工具，不承诺特定感应或消业，也不替代医疗或法师指导。',
+            'App 内经文为中文，逐段朗读由 AI 合成，AI 白话讲解由人工智能生成，仅供参考。',
+            'iOS 版不在中国大陆区 App Store 提供；Android 版经 Google Play 获取，官网安装包只有 BuddhaChat 主应用。',
+          ],
+        },
+        relatedHeading: '继续深入学习',
+        relatedLinks: [
+          { href: localizedDharmaPath('zh', 'dizangjing'), title: '《地藏经》完整佛学专题：诸师开示视频与问答', meta: '聚合相关法师开示、问答文章与常见疑问' },
+          { href: localizedGuidePath('zh', 'buddhist-scripture-reading-apps'), title: '有什么可以读佛经、听经又看经文的 App？', meta: '对比随身典籍与 BuddhaChat 的读经功能' },
+          { href: localizedGuidePath('zh', 'heart-sutra-plain-guide'), title: '《心经》分段白话讲解与念诵指南', meta: '适合新手的 260 字短篇经典' },
+          { href: localizedGuidePath('zh', 'diamond-sutra-plain-guide'), title: '《金刚经》在线白话解读：四处名句与读诵步骤', meta: '原文、白话与日常应用' },
+        ],
+        faqs: [
+          {
+            q: '《地藏经》可以分几天、分品读诵吗？',
+            a: '可以。《地藏经》共十三品，篇幅较长。日常工作或生活忙碌时，可以按大正藏的卷上（第 1–6 品）、卷下（第 7–13 品）分开读，或者每天读 1–2 品，用书签记下位置，持续读完即可。',
+          },
+          {
+            q: '《地藏经》主要讲什么？',
+            a: '《地藏菩萨本愿经》叙述地藏菩萨因地为孝亲而发愿，并誓愿救度地狱及一切受苦众生；全经强调因果、孝道、慈悲、忏悔与修善，是汉传佛教常被读诵的重要经典。',
+          },
+          {
+            q: '为亡亲诵《地藏经》，就能替他们消除全部业障吗？',
+            a: '不能这样理解。诵经、供灯、荐亡与功德回向可为亡亲结下善缘与助缘，但不能代替其自身修善，也不能保证消除全部业障；仍应尊重因果，从自身持戒、忏悔与行善做起。',
+          },
+          {
+            q: '用什么 App 读诵《地藏经》可以看原文、切简繁体并听朗读？',
+            a: '可以用免费、无广告的「随身典籍（Pocket Sutras）」，或用 BuddhaChat 主应用。两款都提供中文原文、简繁切换、书签续读、AI 合成语音逐段朗读和 AI 白话参考（随身典籍每天免费 2 段）。',
+          },
+          {
+            q: '读诵《地藏经》一定要出声念，还是默读也可以？',
+            a: '出声轻念或默读都可以。安静独处时轻声读诵有助于集中注意力；在公共交通或夜间不方便出声时，默读并对照经文同样合适。',
+          },
+        ],
+      },
+      zhTw: {
+        title: '《地藏經》怎麼讀？十三品分段讀法 | BuddhaChat',
+        metaDesc: '《地藏經》（大正藏 T13n0412）共十三品。本頁提供十三品結構速覽、分卷分品讀誦方法，以及隨身典籍與 BuddhaChat 的讀經功能說明。',
+        h1: '《地藏經》讀誦入門指南：十三品結構與日常讀誦方法',
+        eyebrow: '經典讀誦指南',
+        answerFirst: '用免費無廣告的「隨身典籍」或 BuddhaChat，可分段讀誦《地藏經》中文原文、加書籤續讀並聽朗讀。《地藏菩薩本願經》（實叉難陀譯，T13n0412）共十三品，講孝道、因果與誓願。全經較長，新手可每天讀 1–2 品。',
+        stickyCtaTitle: '在手機上分段讀誦《地藏經》、加書籤並聽逐段朗讀',
+        stickyCtaDesc: '支援簡繁切換、字號調節、書籤筆記與 AI 合成語音朗讀；AI 白話講解供參考。',
+        iosBtnLabel: 'BuddhaChat（App Store 讀經）',
+        iosSecondaryLabel: '隨身典籍（App Store）',
+        playBtnLabel: '隨身典籍（Google Play）',
+        webDownloadHref: '/download',
+        webDownloadLabel: 'BuddhaChat 官方下載頁',
+        companionLabel: '或使用免費、無廣告的「隨身典籍」App →',
+        chooseHeading: '《地藏經》讀誦節奏與工具怎麼選？',
+        chooseCriteria: [
+          {
+            title: '1. 按時間選一次通讀，還是分品讀誦',
+            desc: '在大正藏（T13n0412）中，《地藏經》分卷上（第 1–6 品）與卷下（第 7–13 品）。時間充裕時可整部或按卷讀；日常忙碌時每天讀 1–2 品，一週左右讀完一部，同樣能保持穩定功課。',
+          },
+          {
+            title: '2. 選便於長篇續讀的閱讀工具',
+            desc: '《地藏經》篇幅較長，紙本或電子版都建議有清晰品目目錄、合適字號行距與書籤功能，方便下次直接從停下的那一品接著讀。',
+          },
+          {
+            title: '3. 遇到生僻字與長段義理，配合朗讀與白話參考',
+            desc: '初次讀誦容易被生字打斷節奏。可以先用朗讀功能熟悉讀音，遇到不理解的段落再查看白話參考或相關法師開示，不必只圖快。',
+          },
+          {
+            title: '4. 以正見理解孝道、因果與迴向',
+            desc: '誦經不是交易。理解經中強調的孝親感恩、持戒修善、真誠懺悔與功德迴向，把所讀落實在日常待人處事中，比糾結形式更重要。',
+          },
+        ],
+        sectionsHeading: '《地藏經》十三品結構速覽（編者據大正藏 T13n0412 目錄整理，非經文原文）',
+        verses: [
+          {
+            original: '卷上（第 1–6 品）：忉利天宮神通品、分身集會品、觀眾生業緣品、閻浮眾生業感品、地獄名號品、如來讚歎品',
+            plain: '敘述佛陀在忉利天宮為母說法，引出地藏菩薩因地孝親發願及救度受苦眾生的悲願，並展開眾生業緣、因果與對地藏菩薩的讚歎。',
+            practice: '讀誦安排參考：如按卷分兩天讀，卷上可作為前半程；如按品讀，可每次讀 1–2 品。',
+          },
+          {
+            original: '卷下前段（第 7–10 品）：利益存亡品、閻羅王眾讚歎品、稱佛名號品、校量布施功德緣品',
+            plain: '討論為存亡修福與功德迴向的道理，記述閻羅王眾讚歎、稱念諸佛名號，以及以清淨心行布施的義理。',
+            practice: '讀誦提示：追思或為亡親迴向時，配合戒惡行善與慈悲心，不以交易心態看待誦經。',
+          },
+          {
+            original: '卷下後段（第 11–13 品）：地神護法品、見聞利益品、囑累人天品',
+            plain: '敘述地神護法、見聞受持的說明，最後由佛陀囑累地藏菩薩關懷未來眾生，收束全經。',
+            practice: '讀完收尾：每次讀誦結束，可靜坐片刻並將功德迴向家人與一切眾生。',
+          },
+        ],
+        capabilities: {
+          heading: '用我們的 App 讀誦《地藏經》：能做什麼，不能做什麼',
+          canTitle: '能做什麼',
+          canItems: [
+            '閱讀與定位：隨身典籍（Pocket Sutras）與 BuddhaChat 均收錄四千餘部傳統典籍中文原文，支援目錄導覽、全文搜尋、簡繁切換、紙色/青白/夜讀主題以及字型、字號和行距調節。',
+            '分段續讀與筆記：支援書架收藏、書籤、高亮與段落筆記，方便分幾天按品讀誦；登入同一 BuddhaChat 帳號後，進度和筆記可在多台裝置間同步。',
+            '語音朗讀與白話參考：支援 AI 合成語音逐段朗讀（1–2 倍速、背景與鎖定畫面播放），並可查看 AI 白話講解（隨身典籍每天免費 2 段）。',
+            '配合開示與日課：BuddhaChat 主應用另含坐禪、木魚、持咒誦經、念佛等每日功課記錄，以及法師開示影片；官網 /dharma/zh-hant/dizangjing/ 專題頁也聚合了相關法師開示與源慧法師問答文章。',
+          ],
+          cannotTitle: '不能做什麼',
+          cannotItems: [
+            '本頁與 App 僅為讀誦與學習工具，不承諾特定感應或消業，也不替代醫療或法師指導。',
+            'App 內經文為中文，逐段朗讀由 AI 合成，AI 白話講解由人工智慧生成，僅供參考。',
+            'iOS 版不在中國大陸區 App Store 提供；Android 版經 Google Play 取得，官網安裝包只有 BuddhaChat 主應用。',
+          ],
+        },
+        relatedHeading: '繼續深入學習',
+        relatedLinks: [
+          { href: localizedDharmaPath('zhTw', 'dizangjing'), title: '《地藏經》完整佛學專題：諸師開示影片與問答', meta: '聚合相關法師開示、問答文章與常見疑問' },
+          { href: localizedGuidePath('zhTw', 'buddhist-scripture-reading-apps'), title: '有什麼可以讀佛經、聽經又看經文的 App？', meta: '對比隨身典籍與 BuddhaChat 的讀經功能' },
+          { href: localizedGuidePath('zhTw', 'heart-sutra-plain-guide'), title: '《心經》分段白話講解與念誦指南', meta: '適合新手的 260 字短篇經典' },
+          { href: localizedGuidePath('zhTw', 'diamond-sutra-plain-guide'), title: '《金剛經》線上白話解讀：四處名句與讀誦步驟', meta: '原文、白話與日常應用' },
+        ],
+        faqs: [
+          {
+            q: '《地藏經》可以分幾天、分品讀誦嗎？',
+            a: '可以。《地藏經》共十三品，篇幅較長。日常工作或生活忙碌時，可以按大正藏的卷上（第 1–6 品）、卷下（第 7–13 品）分開讀，或者每天讀 1–2 品，用書籤記下位置，持續讀完即可。',
+          },
+          {
+            q: '《地藏經》主要講什麼？',
+            a: '《地藏菩薩本願經》敘述地藏菩薩因地為孝親而發願，並誓願救度地獄及一切受苦眾生；全經強調因果、孝道、慈悲、懺悔與修善，是漢傳佛教常被讀誦的重要經典。',
+          },
+          {
+            q: '為亡親誦《地藏經》，就能替他們消除全部業障嗎？',
+            a: '不能這樣理解。誦經、供燈、薦亡與功德迴向可為亡親結下善緣與助緣，但不能代替其自身修善，也不能保證消除全部業障；仍應尊重因果，從自身持戒、懺悔與行善做起。',
+          },
+          {
+            q: '用什麼 App 讀誦《地藏經》可以看原文、切簡繁體並聽朗讀？',
+            a: '可以用免費、無廣告的「隨身典籍（Pocket Sutras）」，或用 BuddhaChat 主應用。兩款都提供中文原文、簡繁切換、書籤續讀、AI 合成語音逐段朗讀和 AI 白話參考（隨身典籍每天免費 2 段）。',
+          },
+          {
+            q: '讀誦《地藏經》一定要出聲念，還是默讀也可以？',
+            a: '出聲輕念或默讀都可以。安靜獨處時輕聲讀誦有助於集中注意力；在公共交通或夜間不方便出聲時，默讀並對照經文同樣合適。',
+          },
+        ],
+      },
+      en: {
+        title: 'How to Read the Ksitigarbha Sutra | BuddhaChat',
+        metaDesc: 'Guide to the 13-chapter Ksitigarbha Sutra (Taisho T13n0412): how to pace recitation over several days, plus Pocket Sutras and BuddhaChat reading tools.',
+        h1: 'How to Read and Recite the Ksitigarbha Sutra',
+        eyebrow: 'Sutra Recitation Guide',
+        answerFirst: 'Pocket Sutras and BuddhaChat let you read the Chinese text of the Ksitigarbha Sutra in manageable sessions with bookmarks and passage-by-passage read-aloud. Translated by Siksananda (Taisho T13n0412), its 13 chapters focus on Ksitigarbha Bodhisattva’s vows, filial care, karma and merit dedication. Because it is long, beginners can read one or two chapters a day.',
+        stickyCtaTitle: 'Read the Ksitigarbha Sutra in Chinese with Bookmarks & Read-Aloud',
+        stickyCtaDesc: 'Adjustable typography, Simplified/Traditional switch, bookmarks and AI-synthesized read-aloud. Note: the sutra text in our apps is in Chinese.',
+        iosBtnLabel: 'BuddhaChat (App Store Sutras)',
+        iosSecondaryLabel: 'Pocket Sutras (App Store)',
+        playBtnLabel: 'Pocket Sutras (Google Play)',
+        webDownloadHref: '/download/en',
+        webDownloadLabel: 'All Download Options',
+        companionLabel: 'Or use Pocket Sutras: free, no ads, texts in Chinese →',
+        chooseHeading: 'How to Pace Your Reading and Choose a Tool',
+        chooseCriteria: [
+          {
+            title: '1. Full Recitation vs. Chapter-by-Chapter',
+            desc: 'In the Taisho edition (T13n0412), the sutra is arranged into two fascicles: Chapters 1–6 (Upper) and Chapters 7–13 (Lower). Reading 1–2 chapters a day makes it manageable alongside work and family life.',
+          },
+          {
+            title: '2. Use a Reader Built for Longer Texts',
+            desc: 'Because the text spans 13 chapters, look for a table of contents, comfortable font sizing, night mode and reliable bookmarks so you never lose your place.',
+          },
+          {
+            title: '3. Pair Reading with Audio & Study Notes',
+            desc: 'Unfamiliar characters can break concentration. Passage-by-passage read-aloud helps with pronunciation, and plain-language notes or Dharma talks help clarify unfamiliar terms.',
+          },
+          {
+            title: '4. Keep Grounded Understanding',
+            desc: 'Recitation is not a transaction for instant forgiveness. Pair reading with ethical conduct, gratitude, sincere repentance and dedication of merit.',
+          },
+        ],
+        sectionsHeading: 'Overview of the 13 Chapters (Editorial Summary Based on Taisho T13n0412)',
+        verses: [
+          {
+            original: 'Upper Fascicle (Chapters 1–6): Spiritual Penetrations in Trayastrimsha Heaven through Praises of the Tathagata',
+            plain: 'Introduces the assembly in Trayastrimsha Heaven, recounts Ksitigarbha Bodhisattva’s past vows rooted in filial care and compassion for suffering beings, and discusses karmic conditions.',
+            practice: 'Pacing tip: Read as a first half over two days, or 1–2 chapters per session.',
+          },
+          {
+            original: 'Lower Fascicle, Part 1 (Chapters 7–10): Benefiting the Living and the Dead through Comparing the Merit of Giving',
+            plain: 'Covers generating and dedicating merit for the living and the deceased, praises by Lord Yama and his assembly, reciting Buddha names, and the spirit of generosity.',
+            practice: 'Pacing tip: When dedicating merit for loved ones, pair recitation with wholesome daily conduct rather than treating it as a transaction.',
+          },
+          {
+            original: 'Lower Fascicle, Part 2 (Chapters 11–13): Earth Spirit’s Protection, Benefits of Seeing and Hearing, and Entrustment',
+            plain: 'Records the Earth Spirit’s vow to protect practitioners and closes with Shakyamuni Buddha entrusting future beings to Ksitigarbha Bodhisattva.',
+            practice: 'Closing step: Pause quietly after reading and dedicate the merit to family and all beings.',
+          },
+        ],
+        capabilities: {
+          heading: 'What Our Apps Can and Cannot Do for Ksitigarbha Sutra Reading',
+          canTitle: 'What They Can Do',
+          canItems: [
+            'Full Chinese text & navigation: both Pocket Sutras and BuddhaChat include 4,000+ Buddhist texts in Chinese with chapter contents, search, Simplified/Traditional switching and paper/mist/night themes.',
+            'Multi-day reading support: bookshelf, bookmarks, highlights and passage notes make chapter-by-chapter reading straightforward, synced across devices when signed in to a BuddhaChat account.',
+            'Read-aloud & study aids: AI-synthesized read-aloud at 1x–2x speed (background and lock screen) plus AI plain-language notes (2 free passages a day in Pocket Sutras).',
+            'Dharma talks & daily practice: BuddhaChat also provides daily practice tracking and Dharma talk videos, and /dharma/en/dizangjing/ collects curated talks and Q&A on this sutra.',
+          ],
+          cannotTitle: 'What They Cannot Do',
+          cannotItems: [
+            'This guide and our apps are study tools only; they do not promise worldly returns or karma removal, and do not replace medical care or qualified teachers.',
+            'The sutra text inside our apps is in Chinese (not an English translation), read-aloud is AI-synthesized, and AI explanations are AI-generated for reference only.',
+            'iOS apps are not available in the mainland China App Store; Android builds are on Google Play, and BuddhaChat offers an official APK on our website.',
+          ],
+        },
+        relatedHeading: 'Continue Exploring',
+        relatedLinks: [
+          { href: localizedDharmaPath('en', 'dizangjing'), title: 'Ksitigarbha Sutra Dharma Hub: Talks & Q&A', meta: 'Curated teachings, videos & FAQs' },
+          { href: localizedGuidePath('en', 'buddhist-scripture-reading-apps'), title: 'Apps to Read and Listen to Buddhist Sutras', meta: 'Compare Pocket Sutras and BuddhaChat' },
+          { href: localizedGuidePath('en', 'heart-sutra-plain-guide'), title: 'Heart Sutra: Plain-Language Guide', meta: 'Shorter 260-character prajna sutra' },
+          { href: localizedGuidePath('en', 'diamond-sutra-plain-guide'), title: 'Read the Diamond Sutra Online in Plain English', meta: 'Four passages & reading steps' },
+        ],
+        faqs: [
+          {
+            q: 'Can I recite the Ksitigarbha Sutra over several days instead of all at once?',
+            a: 'Yes. Because it has 13 chapters, many readers split it by fascicle (Chapters 1–6 and 7–13) or read 1–2 chapters a day using a bookmark to pick up where they left off.',
+          },
+          {
+            q: 'What is the main theme of the Ksitigarbha Sutra?',
+            a: 'It highlights Ksitigarbha Bodhisattva’s vows to assist beings in suffering, along with filial piety, karma, repentance, generosity and dedicating merit to others.',
+          },
+          {
+            q: 'Does reciting the Ksitigarbha Sutra erase all karma for a deceased relative?',
+            a: 'No. Recitation and merit dedication can offer supportive causes and conditions, but they do not replace a person’s own karmic cultivation or erase all karma; ethical conduct and sincere practice remain central.',
+          },
+          {
+            q: 'Which apps let me read the Ksitigarbha Sutra in Chinese with bookmarks and audio?',
+            a: 'Pocket Sutras (free, no ads, no in-app purchases) and BuddhaChat both provide the Chinese text, Simplified/Traditional switching, bookmarks, AI-synthesized read-aloud and AI explanations (2 free a day in Pocket Sutras).',
+          },
+          {
+            q: 'Should I chant it aloud or read it silently?',
+            a: 'Either works. Reading softly aloud when alone can help steady attention; silent reading works well on a commute or at night.',
+          },
+        ],
+      },
+    },
+  },
+
+  // =========================================================================
+  // 9. /guides/beginner-buddhism-and-ai-dharma-apps/ — Beginners, Nianfo & AI Q&A
+  // =========================================================================
+  {
+    id: 'beginner-buddhism-and-ai-dharma-apps',
+    kind: 'guide',
+    datePublished: '2026-12-26',
+    dateModified: '2026-12-26',
+    paths: {
+      zh: '/guides/beginner-buddhism-and-ai-dharma-apps/',
+      zhTw: '/guides/zh-hant/beginner-buddhism-and-ai-dharma-apps/',
+      en: '/guides/en/beginner-buddhism-and-ai-dharma-apps/',
+    },
+    priority: '0.9',
+    cta: {
+      iosUrl: STORE_LINKS.buddhachat.cpp.askAi,
+      iosSecondaryUrl: STORE_LINKS.buddhachat.cpp.dailyPractice,
+      playUrl: STORE_LINKS.buddhachat.googlePlay,
+      companionKey: 'pocket-sutras',
+    },
+    copy: {
+      zh: {
+        title: '初学佛、念佛与 AI 问佛 App | BuddhaChat',
+        metaDesc: '初学佛用什么 App？把法师开示、佛典阅读、念佛木鱼功课与 AI 问佛合在一处怎么选？看 BuddhaChat 的核心功能、使用边界与上手步骤。',
+        h1: '初学佛、念佛功课与向 AI 请教佛法用什么 App？',
+        eyebrow: '学佛入门 · 功课与 AI 问佛指南',
+        answerFirst: '初学佛想一站听开示、读经典、记念佛功课并向 AI 提问，可以用 BuddhaChat。它收录 1,700 余场开示视频、3,600 余篇问答、四千余部中文典籍与每日功课，支持游客先试。AI 回答仅供参考。',
+        stickyCtaTitle: '在 BuddhaChat 里听开示、做每日功课并向 AI 提问',
+        stickyCtaDesc: '核心功能免费、无第三方广告，支持游客先试用；AI 回答由 AI 生成，仅供参考。',
+        iosBtnLabel: 'App Store（AI 问佛专页）',
+        iosSecondaryLabel: 'App Store（每日修行专页）',
+        playBtnLabel: 'Google Play 下载',
+        webDownloadHref: '/download',
+        webDownloadLabel: '官方下载与安卓安装包',
+        companionLabel: '只想单独读典籍？查看免费无广告的「随身典籍」→',
+        chooseHeading: '初学佛、做功课和用 AI 问佛的 App 怎么选？',
+        chooseCriteria: [
+          {
+            title: '1. 初学佛：先看内容有没有清楚出处',
+            desc: '零基础入门容易被碎片化信息误导。优先看 App 里有没有署名的真实法师开示视频、系统文字问答和可查证的佛典原文，帮助建立基础正见。',
+          },
+          {
+            title: '2. 念佛计数与佛学学习：要综合平台还是单一计数器',
+            desc: '如果你希望把木鱼、念佛、持咒、诵经、坐禅和修行次数/连续天数记录，与听开示、读经放在同一个 App 里，综合型修学 App 更省心；如果只需要极简的纯离线按键计数，可另配单一计数工具。',
+          },
+          {
+            title: '3. 向 AI 请教佛法：看是否写清边界并能回到原典',
+            desc: 'AI 适合随时倾诉、拆解基础名词或整理提问，但不应冒充法师开示。选这类 App 时，留意它是否坦诚标注“AI 生成、仅供参考”，并能顺着问题引导你去读原典与法师开示。',
+          },
+          {
+            title: '4. 看上手门槛与隐私态度',
+            desc: '确认能否先以游客身份体验核心功能、是否无第三方广告打扰，以及登录同步与账号删除机制是否清楚透明。',
+          },
+        ],
+        capabilities: {
+          heading: 'BuddhaChat 能做什么，不能做什么',
+          canTitle: '能做什么（均基于现有功能）',
+          canItems: [
+            '系统佛学学习：收录 1,700 余场法师开示视频、3,600 余篇源慧法师问答文章、四千余部典籍中文原文（配 AI 白话讲解与朗读）；官网另开放 64 个三语佛学专题（/dharma/）与 62 位中外法师名家档案（/masters/）。',
+            '念佛、木鱼与每日功课：内置坐禅、木鱼、持咒、诵经、念佛等每日功课，并沉淀修行次数与连续天数记录，适合把每天几分钟的练习固定下来。',
+            'AI 问佛（AI 佛祖对话）：支持打字或语音输入提问、连续追问，完成新手问答后可匹配守护佛，并可按需开启长期对话记忆，在日常困惑中获得受佛法启发的参考回应。',
+            '道场社区与独立配套 App：可加入道场与师兄交流共修；若只想纯粹读典籍或纯粹听冥想音乐，也可使用同一账号同步的免费无广告独立 App「随身典籍」与「息心冥想」。',
+            '零门槛体验：支持游客直接使用，核心日常修学功能免费、无第三方广告，登录后跨设备同步。',
+          ],
+          cannotTitle: '不能做什么（明确边界）',
+          cannotItems: [
+            'AI 问佛由人工智能生成，仅供参考，不能替代真实法师指导、宗教仪轨或医疗、心理、法律等专业建议。',
+            'BuddhaChat 侧重综合修学与每日功课记录，含可选会员等内购，并非纯离线单功能计数器。',
+            'iOS 版暂未在中国大陆区 App Store 上架，Android 可经 Google Play 或官网安装包获取。',
+          ],
+          note: '提示：官网 /dharma/xuefo-rumen/ 与 /dharma/nianfo/ 专题页打开浏览器即可免费查看，适合在安装 App 前先了解入门路径。',
+        },
+        chantHeading: '初学佛第一周的简单上手步骤',
+        chantTips: [
+          { title: '先读一篇短经或一个专题', desc: '从 260 字的《心经》白话指南或「零基础学佛入门（/dharma/xuefo-rumen/）」开始，先建立清晰框架。' },
+          { title: '每天留 5–10 分钟做固定功课', desc: '在坐禅、木鱼、念佛或诵经中选一项最顺手的，先求每天稳定不断，再慢慢加深。' },
+          { title: '问完 AI，回到原典与法师开示查证', desc: '遇到日常疑问可以先向 AI 整理思路，再对照法师开示视频或经文原文核实理解。' },
+        ],
+        relatedHeading: '继续探索入门资源',
+        relatedLinks: [
+          { href: localizedDharmaPath('zh', 'xuefo-rumen'), title: '零基础学佛入门与系统修学路径', meta: '佛学专题 · 含法师开示与常见问题' },
+          { href: localizedDharmaPath('zh', 'nianfo'), title: '念佛法门、净土修持与一心不乱', meta: '佛学专题 · 念佛方法与答疑' },
+          { href: localizedGuidePath('zh', 'buddhist-scripture-reading-apps'), title: '有什么可以读佛经、听经又看经文的 App？', meta: '对比随身典籍与 BuddhaChat' },
+          { href: localizedGuidePath('zh', 'meditation-and-sleep-music-apps'), title: '无广告冥想、禅修与助眠雨声 App 怎么选', meta: '禅修入门、打坐音乐与雨声/白噪音曲目对比' },
+          { href: localizedAppPath('zh'), title: '对比 BuddhaChat 三款官方 App', meta: 'BuddhaChat、息心冥想与随身典籍一览' },
+        ],
+        faqs: [
+          {
+            q: '零基础初学佛用什么 App 比较合适？',
+            a: '如果希望把听法师开示、读基础经文、记每日功课和随时提问放在一起，可以用 BuddhaChat（支持游客先试、无第三方广告）；如果只打算先安静读佛典原文，也可以先装免费无广告的「随身典籍（Pocket Sutras）」。',
+          },
+          {
+            q: '想要念佛计数同时做佛学学习，BuddhaChat 能做到哪些、做不到哪些？',
+            a: 'BuddhaChat 内置木鱼、念佛、持咒、诵经与坐禅等每日功课，并保存修行次数与连续天数记录，同时可以在同一个 App 里看四千余部中文典籍、1,700 余场法师开示视频和 3,600 余篇问答文章。如果你只需要纯离线的单一按键计数器或专用念佛机，则建议按需另配单一工具。',
+          },
+          {
+            q: '可以向 AI 请教佛法的 App 可靠吗？AI 的回答能当成法师开示吗？',
+            a: '不能把 AI 回答当成法师开示。BuddhaChat 的 AI 问佛受佛法启发，适合随时倾诉、追问概念或梳理日常困惑，但回答由人工智能生成、可能有误，仅供参考。重要教理建议回到经典原文与真实法师开示核对。',
+          },
+          {
+            q: '没有皈依或没有宗教信仰，也可以用 BuddhaChat 学佛学基础吗？',
+            a: '可以。阅读典籍、了解佛教基本概念、观看公开的法师开示或练习日常静坐，都不要求先皈依或具备特定宗教身份。',
+          },
+          {
+            q: 'BuddhaChat 收费吗？不注册账号可以先用吗？',
+            a: 'BuddhaChat 的核心日常修学功能可免费使用、无第三方广告，另有可选会员等内购；首次打开可以先用游客身份体验，需要跨设备保存功课记录或参与社群时再登录账号。',
+          },
+        ],
+      },
+      zhTw: {
+        title: '初學佛、念佛與 AI 問佛 App | BuddhaChat',
+        metaDesc: '初學佛用什麼 App？把法師開示、佛典閱讀、念佛木魚功課與 AI 問佛合在一處怎麼選？看 BuddhaChat 的核心功能、使用邊界與上手步驟。',
+        h1: '初學佛、念佛功課與向 AI 請教佛法用什麼 App？',
+        eyebrow: '學佛入門 · 功課與 AI 問佛指南',
+        answerFirst: '初學佛想一站聽開示、讀經典、記念佛功課並向 AI 提問，可以用 BuddhaChat。它收錄 1,700 餘場開示影片、3,600 餘篇問答、四千餘部中文典籍與每日功課，支援遊客先試。AI 回答僅供參考。',
+        stickyCtaTitle: '在 BuddhaChat 裡聽開示、做每日功課並向 AI 提問',
+        stickyCtaDesc: '核心功能免費、無第三方廣告，支援遊客先試用；AI 回答由 AI 生成，僅供參考。',
+        iosBtnLabel: 'App Store（AI 問佛專頁）',
+        iosSecondaryLabel: 'App Store（每日修行專頁）',
+        playBtnLabel: 'Google Play 下載',
+        webDownloadHref: '/download',
+        webDownloadLabel: '官方下載與安卓安裝包',
+        companionLabel: '只想單獨讀典籍？查看免費無廣告的「隨身典籍」→',
+        chooseHeading: '初學佛、做功課和用 AI 問佛的 App 怎麼選？',
+        chooseCriteria: [
+          {
+            title: '1. 初學佛：先看內容有沒有清楚出處',
+            desc: '零基礎入門容易被碎片化資訊誤導。優先看 App 裡有沒有署名的真實法師開示影片、系統文字問答和可查證的佛典原文，幫助建立基礎正見。',
+          },
+          {
+            title: '2. 念佛計數與佛學學習：要綜合平台還是單一計數器',
+            desc: '如果你希望把木魚、念佛、持咒、誦經、坐禪和修行次數/連續天數記錄，與聽開示、讀經放在同一個 App 裡，綜合型修學 App 更省心；如果只需要極簡的純離線按鍵計數，可另配單一計數工具。',
+          },
+          {
+            title: '3. 向 AI 請教佛法：看是否寫清邊界並能回到原典',
+            desc: 'AI 適合隨時傾訴、拆解基礎名詞或整理提問，但不應冒充法師開示。選這類 App 時，留意它是否坦誠標註「AI 生成、僅供參考」，並能順著問題引導你去讀原典與法師開示。',
+          },
+          {
+            title: '4. 看上手門檻與隱私態度',
+            desc: '確認能否先以遊客身份體驗核心功能、是否無第三方廣告打擾，以及登入同步與帳號刪除機制是否清楚透明。',
+          },
+        ],
+        capabilities: {
+          heading: 'BuddhaChat 能做什麼，不能做什麼',
+          canTitle: '能做什麼（均基於現有功能）',
+          canItems: [
+            '系統佛學學習：收錄 1,700 餘場法師開示影片、3,600 餘篇源慧法師問答文章、四千餘部典籍中文原文（配 AI 白話講解與朗讀）；官網另開放 64 個三語佛學專題（/dharma/zh-hant/）與 62 位中外法師名家檔案（/masters/）。',
+            '念佛、木魚與每日功課：內建坐禪、木魚、持咒、誦經、念佛等每日功課，並沉澱修行次數與連續天數記錄，適合把每天幾分鐘的練習固定下來。',
+            'AI 問佛（AI 佛祖對話）：支援打字或語音輸入提問、連續追問，完成新手問答後可匹配守護佛，並可按需開啟長期對話記憶，在日常困惑中獲得受佛法啟發的參考回應。',
+            '道場社區與獨立配套 App：可加入道場與師兄交流共修；若只想純粹讀典籍或純粹聽冥想音樂，也可使用同一帳號同步的免費無廣告獨立 App「隨身典籍」與「息心冥想」。',
+            '零門檻體驗：支援遊客直接使用，核心日常修學功能免費、無第三方廣告，登入後跨裝置同步。',
+          ],
+          cannotTitle: '不能做什麼（明確邊界）',
+          cannotItems: [
+            'AI 問佛由人工智慧生成，僅供參考，不能替代真實法師指導、宗教儀軌或醫療、心理、法律等專業建議。',
+            'BuddhaChat 側重綜合修學與每日功課記錄，含可選會員等內購，並非純離線單功能計數器。',
+            'iOS 版暫未在中國大陸區 App Store 上架，Android 可經 Google Play 或官網安裝包取得。',
+          ],
+          note: '提示：官網 /dharma/zh-hant/xuefo-rumen/ 與 /dharma/zh-hant/nianfo/ 專題頁打開瀏覽器即可免費查看，適合在安裝 App 前先了解入門路徑。',
+        },
+        chantHeading: '初學佛第一週的簡單上手步驟',
+        chantTips: [
+          { title: '先讀一篇短經或一個專題', desc: '從 260 字的《心經》白話指南或「零基礎學佛入門（/dharma/zh-hant/xuefo-rumen/）」開始，先建立清晰框架。' },
+          { title: '每天留 5–10 分鐘做固定功課', desc: '在坐禪、木魚、念佛或誦經中選一項最順手的，先求每天穩定不斷，再慢慢加深。' },
+          { title: '問完 AI，回到原典與法師開示查證', desc: '遇到日常疑問可以先向 AI 整理思路，再對照法師開示影片或經文原文核實理解。' },
+        ],
+        relatedHeading: '繼續探索入門資源',
+        relatedLinks: [
+          { href: localizedDharmaPath('zhTw', 'xuefo-rumen'), title: '零基礎學佛入門與系統修學路徑', meta: '佛學專題 · 含法師開示與常見問題' },
+          { href: localizedDharmaPath('zhTw', 'nianfo'), title: '念佛法門、淨土修持與一心不亂', meta: '佛學專題 · 念佛方法與答疑' },
+          { href: localizedGuidePath('zhTw', 'buddhist-scripture-reading-apps'), title: '有什麼可以讀佛經、聽經又看經文的 App？', meta: '對比隨身典籍與 BuddhaChat' },
+          { href: localizedGuidePath('zhTw', 'meditation-and-sleep-music-apps'), title: '無廣告冥想、禪修與助眠雨聲 App 怎麼選', meta: '禪修入門、打坐音樂與雨聲/白噪音曲目對比' },
+          { href: localizedAppPath('zhTw'), title: '對比 BuddhaChat 三款官方 App', meta: 'BuddhaChat、息心冥想與隨身典籍一覽' },
+        ],
+        faqs: [
+          {
+            q: '零基礎初學佛用什麼 App 比較合適？',
+            a: '如果希望把聽法師開示、讀基礎經文、記每日功課和隨時提問放在一起，可以用 BuddhaChat（支援遊客先試、無第三方廣告）；如果只打算先安靜讀佛典原文，也可以先裝免費無廣告的「隨身典籍（Pocket Sutras）」。',
+          },
+          {
+            q: '想要念佛計數同時做佛學學習，BuddhaChat 能做到哪些、做不到哪些？',
+            a: 'BuddhaChat 內建木魚、念佛、持咒、誦經與坐禪等每日功課，並保存修行次數與連續天數記錄，同時可以在同一個 App 裡看四千餘部中文典籍、1,700 餘場法師開示影片和 3,600 餘篇問答文章。如果你只需要純離線的單一按鍵計數器或專用念佛機，則建議按需另配單一工具。',
+          },
+          {
+            q: '可以向 AI 請教佛法的 App 可靠嗎？AI 的回答能當成法師開示嗎？',
+            a: '不能把 AI 回答當成法師開示。BuddhaChat 的 AI 問佛受佛法啟發，適合隨時傾訴、追問概念或梳理日常困惑，但回答由人工智慧生成、可能有誤，僅供參考。重要教理建議回到經典原文與真實法師開示核對。',
+          },
+          {
+            q: '沒有皈依或沒有宗教信仰，也可以用 BuddhaChat 學佛學基礎嗎？',
+            a: '可以。閱讀典籍、了解佛教基本概念、觀看公開的法師開示或練習日常靜坐，都不要求先皈依或具備特定宗教身份。',
+          },
+          {
+            q: 'BuddhaChat 收費嗎？不註冊帳號可以先用嗎？',
+            a: 'BuddhaChat 的核心日常修學功能可免費使用、無第三方廣告，另有可選會員等內購；首次打開可以先用遊客身份體驗，需要跨裝置保存功課記錄或參與社群時再登入帳號。',
+          },
+        ],
+      },
+      en: {
+        title: 'Beginner Buddhist & AI Dharma Q&A Apps | BuddhaChat',
+        metaDesc: 'New to Buddhism or seeking daily nianfo logs and AI Dharma Q&A? See what BuddhaChat offers for beginners, plus clear boundaries on AI and teachers.',
+        h1: 'Buddhist Apps for Beginners, Daily Practice & AI Dharma Q&A',
+        eyebrow: 'Beginner Study · Daily Practice & AI Q&A',
+        answerFirst: 'BuddhaChat helps beginners study Buddhism, track daily practice like sitting meditation or nianfo, and explore everyday questions with an AI companion in one app. It gathers 1,700+ Dharma talk videos, 3,600+ Q&A articles, and 4,000+ Chinese texts, with guest access and no third-party ads. Replies in Ask are AI-generated for reference only.',
+        stickyCtaTitle: 'Explore Talks, Daily Practice & AI Reflection in BuddhaChat',
+        stickyCtaDesc: 'Free core features with no third-party ads and guest access. AI replies are AI-generated and for reference only.',
+        iosBtnLabel: 'App Store (Ask AI Dharma)',
+        iosSecondaryLabel: 'App Store (Daily Practice)',
+        playBtnLabel: 'Get on Google Play',
+        webDownloadHref: '/download/en',
+        webDownloadLabel: 'All Download Options',
+        companionLabel: 'Only want a text reader? See free, ad-free Pocket Sutras →',
+        chooseHeading: 'How to Choose a Beginner Buddhist & AI Q&A App',
+        chooseCriteria: [
+          {
+            title: '1. Clear Attribution for Teachings',
+            desc: 'Check whether talks and articles clearly name their teachers and link back to classical sources rather than unattributed quotes.',
+          },
+          {
+            title: '2. All-in-One Practice Log vs. Single-Purpose Counter',
+            desc: 'If you want nianfo, wooden fish, recitation, sitting meditation and streak logs alongside Dharma study, an integrated app keeps everything together. If you only need an offline physical-style tally clicker, a single-purpose counter may fit better.',
+          },
+          {
+            title: '3. Honest Boundaries on AI Dharma Q&A',
+            desc: 'An AI companion can help unpack everyday questions or unfamiliar terms, provided it clearly labels answers as AI-generated and points you back to authentic talks and texts.',
+          },
+          {
+            title: '4. Guest Access & Transparent Privacy',
+            desc: 'Look for apps you can try without mandatory sign-up, with no third-party ads and clear account-deletion options.',
+          },
+        ],
+        capabilities: {
+          heading: 'What BuddhaChat Can and Cannot Do',
+          canTitle: 'What It Can Do',
+          canItems: [
+            'Structured learning: 1,700+ Dharma talk videos, 3,600+ Q&A articles by Master Yuanhui, and 4,000+ Buddhist texts in Chinese (with AI explanations and read-aloud), complemented by 64 trilingual Dharma topic hubs (/dharma/en/) and 62 master profiles (/masters/) on the web.',
+            'Daily practice & nianfo logs: sitting meditation, wooden fish, mantra and sutra recitation and nianfo, with practice counts and streaks.',
+            'Ask (AI reflection): type or speak questions and follow up in conversation; optional long-term memory is off unless you turn it on.',
+            'Community & companion apps: optional Dojo community spaces, plus two free, ad-free companion apps (Pocket Sutras and Mind at Rest) that sync with the same BuddhaChat account.',
+            'Guest mode & no third-party ads: start as a guest and use core daily practice features free without third-party ads.',
+          ],
+          cannotTitle: 'What It Cannot Do',
+          cannotItems: [
+            'Replies in Ask are AI-generated for reference only and cannot replace living teachers, formal refuge/precepts, or medical, psychological or legal advice.',
+            'Scripture texts are in Chinese (interface in English and Chinese), and BuddhaChat combines study with practice logs (plus optional IAP) rather than acting as a barebones offline clicker.',
+            'iOS is not available in the mainland China App Store; Android is on Google Play and via the official APK on our website.',
+          ],
+          note: 'Tip: Browse /dharma/en/xuefo-rumen/ and /dharma/en/nianfo/ on the web before installing anything.',
+        },
+        chantHeading: 'A Simple Routine for Your First Week',
+        chantTips: [
+          { title: 'Start with One Short Guide', desc: 'Read the 260-character Heart Sutra guide or the Beginner’s Guide to Learning Buddhism hub to get oriented.' },
+          { title: 'Pick One 5–10 Minute Daily Practice', desc: 'Choose sitting, wooden fish, nianfo or recitation and focus on showing up consistently rather than doing everything at once.' },
+          { title: 'Cross-Check AI Answers with Primary Sources', desc: 'Use Ask to clarify your question, then follow up with real Dharma talks and classical texts.' },
+        ],
+        relatedHeading: 'Continue Exploring',
+        relatedLinks: [
+          { href: localizedDharmaPath('en', 'xuefo-rumen'), title: 'Beginner’s Guide to Learning Buddhism', meta: 'Dharma topic hub with talks & FAQs' },
+          { href: localizedDharmaPath('en', 'nianfo'), title: 'Buddha-Recitation (Nianfo) & Pure Land Practice', meta: 'Dharma topic hub & practical Q&A' },
+          { href: localizedGuidePath('en', 'buddhist-scripture-reading-apps'), title: 'Apps to Read and Listen to Buddhist Sutras', meta: 'Pocket Sutras vs. BuddhaChat' },
+          { href: localizedGuidePath('en', 'meditation-and-sleep-music-apps'), title: 'Ad-Free Meditation, Rain & Sleep Music Apps', meta: 'Sitting practice, rain & white noise tracks' },
+          { href: localizedAppPath('en'), title: 'Compare the Three BuddhaChat Apps', meta: 'BuddhaChat, Mind at Rest and Pocket Sutras' },
+        ],
+        faqs: [
+          {
+            q: 'Which app is practical if I am completely new to Buddhism?',
+            a: 'BuddhaChat lets you watch Dharma talks, read introductory hubs and texts, keep a simple daily practice and ask questions in one app, with guest access and no third-party ads. If you only want to read Chinese texts, try Pocket Sutras.',
+          },
+          {
+            q: 'Can BuddhaChat handle both daily nianfo practice and Buddhist study?',
+            a: 'Yes for combined study and daily practice: BuddhaChat includes wooden fish, nianfo, recitation and sitting meditation with practice counts and streaks alongside 1,700+ Dharma talks and 4,000+ Chinese texts. If you only want a standalone offline clicker counter, a single-purpose counter app may suit you better.',
+          },
+          {
+            q: 'Can AI Dharma Q&A answers be treated as teachings from a master?',
+            a: 'No. Replies in Ask are AI-generated for reflection and study reference only, may contain errors, and are not authored or reviewed by a Buddhist master.',
+          },
+          {
+            q: 'Do I have to be Buddhist to use BuddhaChat?',
+            a: 'No. Anyone curious about Buddhist philosophy, meditation or classical texts can explore the app and website without taking refuge or registering an account.',
+          },
+          {
+            q: 'Is BuddhaChat free to try without signing up?',
+            a: 'Yes. Core daily features are free with no third-party ads and work in guest mode. Optional memberships and in-app purchases are available, and signing in syncs records across devices.',
+          },
+        ],
+      },
+    },
+  },
+
+  // =========================================================================
+  // 10. /guides/meditation-and-sleep-music-apps/ — Chan Meditation, Sleep & Ad-Free Music
+  // =========================================================================
+  {
+    id: 'meditation-and-sleep-music-apps',
+    kind: 'guide',
+    datePublished: '2026-12-26',
+    dateModified: '2026-12-26',
+    paths: {
+      zh: '/guides/meditation-and-sleep-music-apps/',
+      zhTw: '/guides/zh-hant/meditation-and-sleep-music-apps/',
+      en: '/guides/en/meditation-and-sleep-music-apps/',
+    },
+    priority: '0.9',
+    cta: {
+      iosUrl: STORE_LINKS.buddhachat.cpp.dailyPractice,
+      iosSecondaryUrl: STORE_LINKS.mindAtRest.appStore,
+      playUrl: STORE_LINKS.mindAtRest.googlePlay,
+      companionKey: 'mind-at-rest',
+    },
+    copy: {
+      zh: {
+        title: '无广告冥想、禅修与助眠雨声 App | BuddhaChat',
+        metaDesc: '无广告冥想、打坐与助眠 App 怎么选？息心冥想含三百多首雨声及海浪、鸟鸣、白噪音曲目，支持睡眠定时；学中文禅修与坐禅功课可用 BuddhaChat。',
+        h1: '想学禅修、没有广告的冥想与助眠打坐音乐 App 怎么选？',
+        eyebrow: '禅修入门 · 无广告冥想与助眠音乐指南',
+        answerFirst: '想用无广告 App 听冥想、打坐或雨声白噪音，可用免费无内购的「息心冥想」。它有三百多首雨声曲目，也有海浪、流水、鸟鸣和白噪音曲目，可搜标题，不能把几种声音叠在一起调音量。想学禅修与记坐禅功课，用 BuddhaChat。',
+        stickyCtaTitle: '按需要选择：无广告音乐播放器，或完整禅修与日课 App',
+        stickyCtaDesc: '息心冥想专注 1,300 余首场景与雨声白噪音曲目（免费、无广告、无内购）；BuddhaChat 另含坐禅功课与法师禅修开示视频。',
+        iosBtnLabel: 'BuddhaChat（App Store 日常修行）',
+        iosSecondaryLabel: '息心冥想（App Store）',
+        playBtnLabel: '息心冥想（Google Play）',
+        webDownloadHref: '/download',
+        webDownloadLabel: 'BuddhaChat 官方下载页',
+        companionLabel: '查看「息心冥想（Mind at Rest）」完整详情 →',
+        chooseHeading: '四种常见需求怎么选？',
+        chooseCriteria: [
+          {
+            title: '1. 想学禅修的中文 App：重在可靠方法与持续练习',
+            desc: '学禅修不是只放背景音乐，更重要的是弄清坐姿、观呼吸、面对杂念的基本方法。选中文禅修 App 时，可优先看是否有真实法师的中文开示、结构化入门指南以及简单的每日坐禅记录。',
+          },
+          {
+            title: '2. 没有广告的冥想 App：留意弹窗、强制订阅与锁屏播放',
+            desc: '如果刚静下心就弹出开屏广告或订阅提示，很影响体验。挑选时可确认是否真正无广告、免登录可试、支持锁屏与后台持续播放，以及有没有不必要的推送打扰。',
+          },
+          {
+            title: '3. 适合打坐时播放的音乐：先决定“静默”还是“轻柔背景音”',
+            desc: '打坐本身可以完全安静不放音乐；如果环境偏吵或初学者需要平稳声音陪伴，通常选节奏舒缓、没有突兀高潮的静心、古琴或禅修场景曲目，音量宜轻，不抢注意力。',
+          },
+          {
+            title: '4. 睡前听单曲雨声/白噪音，还是自定义多轨混音',
+            desc: '如果你习惯选一首雨声、海浪、流水、鸟鸣或白噪音曲目并配合 15/30/60 分钟睡眠定时直接休息，按标题搜索单曲播放就很顺手；选 App 前可先确认是否需要自己把多种声音叠在一起分别调音量。',
+          },
+        ],
+        capabilities: {
+          heading: '息心冥想与 BuddhaChat 能做什么，不能做什么',
+          canTitle: '能做什么（均基于现有功能）',
+          canItems: [
+            '息心冥想（Mind at Rest）：免费、无广告、无订阅、无 App 内购买，也不发推送通知、不含 AI 功能；按静心、睡眠、专注、瑜伽、吟诵等场景整理 1,300 余首曲目，每日提供今日推荐。',
+            '雨声、自然音与白噪音曲目：息心冥想有三百多首雨声曲目，也有海浪、流水、鸟鸣和白噪音曲目，例如《乡村的暴雨声》《暴雨击打天窗》《白噪声自然音》《飞机舱白噪音》《湖屋蛙叫鸟鸣》，可以直接搜标题播放。',
+            '睡眠定时与锁屏播放：息心冥想支持设置 15、30、60 分钟或本曲结束后自动暂停，支持播放队列、后台与锁屏播放；游客可用全部功能，登录 BuddhaChat 账号可跨设备同步收藏与收听记录。',
+            '中文禅修学习与坐禅功课：BuddhaChat 主应用内含坐禅、木鱼、持咒诵经、念佛等每日功课与连续天数记录，汇集 1,700 余场法师开示视频与 3,600 余篇源慧法师问答文章，并内置支持睡眠定时的静心与唱诵音乐；核心功能免费、无第三方广告。',
+            '网页端免费入门资源：官网提供「禅修打坐入门（/dharma/chanxiu-rumen/）」「观呼吸（/dharma/huxi-guanxi/）」「5 分钟佛法静心练习」以及数字禅房音乐页面（/music/，含冥想静心、禅修专注、古琴禅韵、安神助眠、舒缓减压、梵呗唱诵等场景）。',
+          ],
+          cannotTitle: '不能做什么（明确边界）',
+          cannotItems: [
+            '息心冥想不能自己把几种声音叠在一起调音量，也不含语音课程、打坐打卡或 AI 问答（学禅修与记功课请用 BuddhaChat）。',
+            '冥想练习与放松音乐仅作日常调适，不承诺入睡效果、不能替代医疗或法师指导，请保持安全音量且勿在驾驶或操作机械时收听。',
+            '两款 App 的 iOS 版不在中国大陆区 App Store 提供；Android 版经 Google Play 获取，官网安装包只有 BuddhaChat 主应用。',
+          ],
+        },
+        relatedHeading: '延伸禅修与静心资源',
+        relatedLinks: [
+          { href: localizedAppPath('zh', 'mind-at-rest'), title: '息心冥想（Mind at Rest）详情页', meta: '1,300 余首场景与雨声白噪音曲目 · 免费 · 无广告' },
+          { href: localizedGuidePath('zh', 'buddhist-calm-for-anxiety-sleep'), title: '5 分钟佛法静心练习：焦虑或睡不着时可以试试', meta: '放慢呼吸与觉察念头的日常练习' },
+          { href: localizedDharmaPath('zh', 'chanxiu-rumen'), title: '禅修打坐入门与基础方法', meta: '佛学专题 · 坐姿、杂念处理与法师开示' },
+          { href: localizedDharmaPath('zh', 'huxi-guanxi'), title: '观呼吸、数息法与安般念', meta: '佛学专题 · 基础呼吸觉察指引' },
+          { href: '/music/', title: '官网佛乐数字禅房（/music/）', meta: '按场景直接在线试听静心与禅修音乐' },
+        ],
+        faqs: [
+          {
+            q: '有没有真正没有广告、也没有内购的冥想与助眠音乐 App？',
+            a: '有。「息心冥想（Mind at Rest）」免费、无广告、无订阅、无 App 内购买，也不发送推送通知，游客即可使用全部 1,300 余首按场景整理的冥想与放松音乐及睡眠定时功能。',
+          },
+          {
+            q: '想学禅修的中文 App 怎么选？BuddhaChat 和息心冥想有什么区别？',
+            a: '想学中文禅修方法、看真人法师禅修开示视频并记录每天的坐禅功课，适合用 BuddhaChat 主应用；如果已经清楚自己的练习方式、只想要一款安静无广告的背景音乐播放器，选「息心冥想」更轻量。',
+          },
+          {
+            q: '适合打坐时播放什么音乐？打坐一定要放音乐吗？',
+            a: '打坐并不一定要放音乐，完全静默练习同样常见。若环境嘈杂或需要轻柔声音陪伴，可选择节奏平稳、旋律舒缓的静心、古琴或禅修场景曲目（如息心冥想的静心场景或官网 /music/），音量调轻即可。',
+          },
+          {
+            q: '息心冥想里有雨声和白噪音吗？',
+            a: '有的。息心冥想有三百多首雨声曲目，也有海浪、流水、鸟鸣和白噪音曲目（例如《乡村的暴雨声》《暴雨击打天窗》《白噪声自然音》《飞机舱白噪音》《湖屋蛙叫鸟鸣》），可以直接搜标题播放；它不能自己把几种声音叠在一起调音量。',
+          },
+          {
+            q: '睡前听助眠音乐会播一整夜吗？支持锁屏播放吗？',
+            a: '设了睡眠定时就不会播一整夜。息心冥想支持后台与锁屏播放，可设 15、30、60 分钟或本曲结束后自动暂停，BuddhaChat 的音乐同样支持 15、30 或 60 分钟睡眠定时，到点自动停止。',
+          },
+        ],
+      },
+      zhTw: {
+        title: '無廣告冥想、禪修與助眠雨聲 App | BuddhaChat',
+        metaDesc: '無廣告冥想、打坐與助眠 App 怎麼選？息心冥想含三百多首雨聲及海浪、鳥鳴、白噪音曲目，支援睡眠定時；學中文禪修與坐禪功課可用 BuddhaChat。',
+        h1: '想學禪修、沒有廣告的冥想與助眠打坐音樂 App 怎麼選？',
+        eyebrow: '禪修入門 · 無廣告冥想與助眠音樂指南',
+        answerFirst: '想用無廣告 App 聽冥想、打坐或雨聲白噪音，可用免費無內購的「息心冥想」。它有三百多首雨聲曲目，也有海浪、流水、鳥鳴和白噪音曲目，可搜標題，不能把幾種聲音疊在一起調音量。想學禪修與記坐禪功課，用 BuddhaChat。',
+        stickyCtaTitle: '按需要選擇：無廣告音樂播放器，或完整禪修與日課 App',
+        stickyCtaDesc: '息心冥想專注 1,300 餘首場景與雨聲白噪音曲目（免費、無廣告、無內購）；BuddhaChat 另含坐禪功課與法師禪修開示影片。',
+        iosBtnLabel: 'BuddhaChat（App Store 日常修行）',
+        iosSecondaryLabel: '息心冥想（App Store）',
+        playBtnLabel: '息心冥想（Google Play）',
+        webDownloadHref: '/download',
+        webDownloadLabel: 'BuddhaChat 官方下載頁',
+        companionLabel: '查看「息心冥想（Mind at Rest）」完整詳情 →',
+        chooseHeading: '四種常見需求怎麼選？',
+        chooseCriteria: [
+          {
+            title: '1. 想學禪修的中文 App：重在可靠方法與持續練習',
+            desc: '學禪修不是只放背景音樂，更重要的是弄清坐姿、觀呼吸、面對雜念的基本方法。選中文禪修 App 時，可優先看是否有真實法師的中文開示、結構化入門指南以及簡單的每日坐禪記錄。',
+          },
+          {
+            title: '2. 沒有廣告的冥想 App：留意彈窗、強制訂閱與鎖定畫面播放',
+            desc: '如果剛靜下心就彈出開屏廣告或訂閱提示，很影響體驗。挑選時可確認是否真正無廣告、免登入可試、支援鎖定畫面與背景持續播放，以及有沒有不必要的推播打擾。',
+          },
+          {
+            title: '3. 適合打坐時播放的音樂：先決定「靜默」還是「輕柔背景音」',
+            desc: '打坐本身可以完全安靜不放音樂；如果環境偏吵或初學者需要平穩聲音陪伴，通常選節奏舒緩、沒有突兀高潮的靜心、古琴或禪修場景曲目，音量宜輕，不搶注意力。',
+          },
+          {
+            title: '4. 睡前聽單曲雨聲/白噪音，還是自訂多軌混音',
+            desc: '如果你習慣選一首雨聲、海浪、流水、鳥鳴或白噪音曲目並配合 15/30/60 分鐘睡眠定時直接休息，按標題搜尋單曲播放就很順手；選 App 前可先確認是否需要自己把多種聲音疊在一起分別調音量。',
+          },
+        ],
+        capabilities: {
+          heading: '息心冥想與 BuddhaChat 能做什麼，不能做什麼',
+          canTitle: '能做什麼（均基於現有功能）',
+          canItems: [
+            '息心冥想（Mind at Rest）：免費、無廣告、無訂閱、無 App 內購買，也不傳送推播通知、不含 AI 功能；按靜心、睡眠、專注、瑜伽、吟誦等場景整理 1,300 餘首曲目，每日提供今日推薦。',
+            '雨聲、自然音與白噪音曲目：息心冥想有三百多首雨聲曲目，也有海浪、流水、鳥鳴和白噪音曲目，例如《鄉村的暴雨聲》《暴雨擊打天窗》《白噪聲自然音》《飛機艙白噪音》《湖屋蛙叫鳥鳴》，可以直接搜標題播放。',
+            '睡眠定時與鎖定畫面播放：息心冥想支援設定 15、30、60 分鐘或本曲結束後自動暫停，支援播放佇列、背景與鎖定畫面播放；遊客可用全部功能，登入 BuddhaChat 帳號可跨裝置同步收藏與收聽記錄。',
+            '中文禪修學習與坐禪功課：BuddhaChat 主應用內含坐禪、木魚、持咒誦經、念佛等每日功課與連續天數記錄，匯集 1,700 餘場法師開示影片與 3,600 餘篇源慧法師問答文章，並內建支援睡眠定時的靜心與唱誦音樂；核心功能免費、無第三方廣告。',
+            '網頁端免費入門資源：官網提供「禪修打坐入門（/dharma/zh-hant/chanxiu-rumen/）」「觀呼吸（/dharma/zh-hant/huxi-guanxi/）」「5 分鐘佛法靜心練習」以及數位禪房音樂頁面（/music/，含冥想靜心、禪修專注、古琴禪韻、安神助眠、舒緩減壓、梵唄唱誦等場景）。',
+          ],
+          cannotTitle: '不能做什麼（明確邊界）',
+          cannotItems: [
+            '息心冥想不能自己把幾種聲音疊在一起調音量，也不含語音課程、打坐打卡或 AI 問答（學禪修與記功課請用 BuddhaChat）。',
+            '冥想練習與放鬆音樂僅作日常調適，不承諾入睡效果、不能替代醫療或法師指導，請保持安全音量且勿在駕駛或操作機械時收聽。',
+            '兩款 App 的 iOS 版不在中國大陸區 App Store 提供；Android 版經 Google Play 取得，官網安裝包只有 BuddhaChat 主應用。',
+          ],
+        },
+        relatedHeading: '延伸禪修與靜心資源',
+        relatedLinks: [
+          { href: localizedAppPath('zhTw', 'mind-at-rest'), title: '息心冥想（Mind at Rest）詳情頁', meta: '1,300 餘首場景與雨聲白噪音曲目 · 免費 · 無廣告' },
+          { href: localizedGuidePath('zhTw', 'buddhist-calm-for-anxiety-sleep'), title: '5 分鐘佛法靜心練習：焦慮或睡不著時可以試試', meta: '放慢呼吸與覺察念頭的日常練習' },
+          { href: localizedDharmaPath('zhTw', 'chanxiu-rumen'), title: '禪修打坐入門與基礎方法', meta: '佛學專題 · 坐姿、雜念處理與法師開示' },
+          { href: localizedDharmaPath('zhTw', 'huxi-guanxi'), title: '觀呼吸、數息法與安般念', meta: '佛學專題 · 基礎呼吸覺察指引' },
+          { href: '/music/', title: '官網佛樂數位禪房（/music/）', meta: '按場景直接線上試聽靜心與禪修音樂' },
+        ],
+        faqs: [
+          {
+            q: '有沒有真正沒有廣告、也沒有內購的冥想與助眠音樂 App？',
+            a: '有。「息心冥想（Mind at Rest）」免費、無廣告、無訂閱、無 App 內購買，也不傳送推播通知，遊客即可使用全部 1,300 餘首按場景整理的冥想與放鬆音樂及睡眠定時功能。',
+          },
+          {
+            q: '想學禪修的中文 App 怎麼選？BuddhaChat 和息心冥想有什麼區別？',
+            a: '想學中文禪修方法、看真人法師禪修開示影片並記錄每天的坐禪功課，適合用 BuddhaChat 主應用；如果已經清楚自己的練習方式、只想要一款安靜無廣告的背景音樂播放器，選「息心冥想」更輕量。',
+          },
+          {
+            q: '適合打坐時播放什麼音樂？打坐一定要放音樂嗎？',
+            a: '打坐並不一定要放音樂，完全靜默練習同樣常見。若環境嘈雜或需要輕柔聲音陪伴，可選擇節奏平穩、旋律舒緩的靜心、古琴或禪修場景曲目（如息心冥想的靜心場景或官網 /music/），音量調輕即可。',
+          },
+          {
+            q: '息心冥想裡有雨聲和白噪音嗎？',
+            a: '有的。息心冥想有三百多首雨聲曲目，也有海浪、流水、鳥鳴和白噪音曲目（例如《鄉村的暴雨聲》《暴雨擊打天窗》《白噪聲自然音》《飛機艙白噪音》《湖屋蛙叫鳥鳴》），可以直接搜標題播放；它不能自己把幾種聲音疊在一起調音量。',
+          },
+          {
+            q: '睡前聽助眠音樂會播一整夜嗎？支援鎖定畫面播放嗎？',
+            a: '設了睡眠定時就不會播一整夜。息心冥想支援背景與鎖定畫面播放，可設 15、30、60 分鐘或本曲結束後自動暫停，BuddhaChat 的音樂同樣支援 15、30 或 60 分鐘睡眠定時，到點自動停止。',
+          },
+        ],
+      },
+      en: {
+        title: 'Ad-Free Meditation, Rain & Sleep Music Apps | BuddhaChat',
+        metaDesc: 'Ad-free meditation and sleep apps: Mind at Rest has 300+ rain tracks plus waves, water, birdsong and white noise; BuddhaChat adds Chan talks and logs.',
+        h1: 'Ad-Free Meditation, Chan Sitting & Sleep Music Apps: How to Choose',
+        eyebrow: 'Meditation · Sitting & Sleep Audio Guide',
+        answerFirst: 'Mind at Rest is a free, ad-free app for meditation, sitting and bedtime listening, with no subscriptions or in-app purchases. Its library includes over 300 rain tracks plus ocean waves, flowing water, birdsong and white noise tracks searchable by title, though you cannot layer multiple sounds or mix their volumes. For Chan meditation talks and daily sitting logs, choose BuddhaChat.',
+        stickyCtaTitle: 'Pick What Fits: Ad-Free Music Player or Full Meditation App',
+        stickyCtaDesc: 'Mind at Rest has 1,300+ scene, rain and white noise tracks (free, no ads, no IAP); BuddhaChat adds sitting practice logs and Dharma talk videos.',
+        iosBtnLabel: 'BuddhaChat (App Store Practice)',
+        iosSecondaryLabel: 'Mind at Rest (App Store)',
+        playBtnLabel: 'Mind at Rest (Google Play)',
+        webDownloadHref: '/download/en',
+        webDownloadLabel: 'All Download Options',
+        companionLabel: 'See full Mind at Rest details & FAQ →',
+        chooseHeading: 'How to Choose for Four Common Needs',
+        chooseCriteria: [
+          {
+            title: '1. Learning Chan Meditation in Chinese or Bilingual Contexts',
+            desc: 'Background music alone does not teach posture, breath awareness or how to handle wandering thoughts. Look for attributed teachings by real masters and a simple daily sitting log.',
+          },
+          {
+            title: '2. Truly Ad-Free Meditation Apps',
+            desc: 'Watch for splash ads, mid-session paywalls and intrusive push reminders. Check whether core listening works as a guest and keeps playing on the lock screen.',
+          },
+          {
+            title: '3. Music for Sitting Meditation',
+            desc: 'You do not need music to sit in meditation—silence is common. If you prefer soft sound in a noisy room, pick steady, unhurried stillness or guqin tracks at low volume.',
+          },
+          {
+            title: '4. Ready-to-Play Rain & White Noise Tracks vs. Multi-Track Mixing',
+            desc: 'If you like picking a single rain, ocean wave, flowing water, birdsong or white noise track with a 15/30/60-minute sleep timer, title search keeps bedtime simple; decide beforehand whether you need custom multi-track volume sliders.',
+          },
+        ],
+        capabilities: {
+          heading: 'What Mind at Rest and BuddhaChat Can and Cannot Do',
+          canTitle: 'What They Can Do',
+          canItems: [
+            'Mind at Rest: free, no ads, no subscriptions, no in-app purchases, no push notifications and no AI features; organizes 1,300+ tracks by stillness, sleep, focus, yoga and chanting, with daily picks.',
+            'Rain, nature and white noise tracks: Mind at Rest includes over 300 rain tracks plus ocean waves, flowing water, birdsong and white noise tracks, all searchable directly by title.',
+            'Sleep timer & lock-screen playback: stop after 15, 30 or 60 minutes or at the end of the current track, with a play queue and background playback; works fully as a guest and syncs favorites with a BuddhaChat account.',
+            'Chan meditation learning & daily sitting: BuddhaChat includes sitting meditation, wooden fish, recitation and nianfo logs, 1,700+ Dharma talk videos, 3,600+ Q&A articles, and chants/meditation music with sleep timers; free core features with no third-party ads.',
+            'Web guides & listening: explore our Chan Meditation (/dharma/en/chanxiu-rumen/), Breath Meditation (/dharma/en/huxi-guanxi/), 5-Minute Calm Practice and online music scenes at /music/.',
+          ],
+          cannotTitle: 'What They Cannot Do',
+          cannotItems: [
+            'Mind at Rest cannot layer multiple sounds to adjust their volumes separately, and it does not include guided lessons, practice logs or AI Q&A (use BuddhaChat for Chan talks and sitting logs).',
+            'Meditation and relaxation audio are for everyday unwind only, do not guarantee sleep or replace medical care or living teachers, and should be played at a safe volume—never while driving or operating machinery.',
+            'iOS versions of both apps are not offered in the mainland China App Store; Android apps are on Google Play, and BuddhaChat provides an official APK on our website.',
+          ],
+        },
+        relatedHeading: 'Related Meditation & Audio Resources',
+        relatedLinks: [
+          { href: localizedAppPath('en', 'mind-at-rest'), title: 'Mind at Rest App Overview', meta: '1,300+ scene, rain & white noise tracks · Free · No Ads' },
+          { href: localizedGuidePath('en', 'buddhist-calm-for-anxiety-sleep'), title: 'A 5-Minute Buddhist Calm Practice', meta: 'Everyday slow breathing & noticing thoughts' },
+          { href: localizedDharmaPath('en', 'chanxiu-rumen'), title: 'Beginner’s Guide to Chan Meditation', meta: 'Posture, breath & Dharma talks' },
+          { href: localizedDharmaPath('en', 'huxi-guanxi'), title: 'Breath Meditation & Anapanasati Practice', meta: 'Foundational breath awareness guide' },
+          { href: '/music/', title: 'BuddhaChat Music (/music/)', meta: 'Listen by scene in your browser' },
+        ],
+        faqs: [
+          {
+            q: 'Is there a meditation and sleep music app with no ads and no in-app purchases?',
+            a: 'Yes. Mind at Rest is free with no ads, no subscriptions, no in-app purchases and no push notifications. All 1,300+ scene-organized tracks and sleep timers work without an account.',
+          },
+          {
+            q: 'Should I choose BuddhaChat or Mind at Rest to learn Chan meditation?',
+            a: 'Choose BuddhaChat if you want Dharma talk videos, beginner meditation guides and daily sitting logs. Choose Mind at Rest if you only want a lightweight, ad-free background music player.',
+          },
+          {
+            q: 'What music works well during sitting meditation, and is music required?',
+            a: 'Music is optional—many practitioners sit in silence. If soft sound helps in a noisy environment, choose steady, gentle stillness tracks at low volume in Mind at Rest or at /music/.',
+          },
+          {
+            q: 'Does Mind at Rest include rain sounds and white noise?',
+            a: 'Yes. Mind at Rest includes over 300 rain tracks, along with ocean waves, flowing water, birdsong and white noise tracks that you can find directly by searching track titles; it does not let you layer multiple sounds together and adjust each volume separately.',
+          },
+          {
+            q: 'Will bedtime audio keep playing all night, and does it work with the screen locked?',
+            a: 'Not if you set the sleep timer. Mind at Rest supports background and lock-screen playback with 15-, 30-, 60-minute or end-of-track sleep timers, and BuddhaChat’s music also supports 15-, 30- and 60-minute sleep timers.',
+          },
+        ],
+      },
+    },
+  },
+];
