@@ -10,7 +10,6 @@ import {
 
 const TODAY = new Date().toISOString().slice(0, 10);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dataPath = path.join(root, 'src/content/dharma-hubs-data.json');
 const entityGraphPath = path.join(root, 'src/content/wikidata-entity-graph.json');
 let ENTITY_GRAPH = { topics: {}, masters: {} };
 try {
@@ -27,7 +26,13 @@ const escapeHtml = (v) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 
-const escapeJsonLd = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
+const escapeJsonLd = (obj) =>
+  JSON.stringify(obj)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
 
 const LANG_CONFIG = {
   zh: {
@@ -152,7 +157,7 @@ function hreflangBlock(zhUrl, zhTwUrl, enUrl) {
   ].join('\n  ');
 }
 
-const ASO_CARD_COPY = {
+export const ASO_CARD_COPY = {
   zh: {
     eyebrow: 'App 配套 · 移动端延伸修学',
     iosBtn: 'App Store 下载',
@@ -196,6 +201,10 @@ const ASO_CARD_COPY = {
     guides: {
       'heart-sutra-plain-guide': '阅读《心经》分段白话与念诵指南 →',
       'diamond-sutra-plain-guide': '阅读《金刚经》四处名句白话解读 →',
+      'ksitigarbha-sutra-reading-guide': '阅读《地藏经》读诵入门指南 →',
+      'buddhist-scripture-reading-apps': '读佛经与听经 App 怎么选 →',
+      'beginner-buddhism-and-ai-dharma-apps': '初学佛、念佛与 AI 问佛 App 指南 →',
+      'meditation-and-sleep-music-apps': '禅修、无广告冥想与助眠音乐 App 指南 →',
       'buddhist-calm-for-anxiety-sleep': '查看 5 分钟佛法静心练习 →',
     },
   },
@@ -242,6 +251,10 @@ const ASO_CARD_COPY = {
     guides: {
       'heart-sutra-plain-guide': '閱讀《心經》分段白話與念誦指南 →',
       'diamond-sutra-plain-guide': '閱讀《金剛經》四處名句白話解讀 →',
+      'ksitigarbha-sutra-reading-guide': '閱讀《地藏經》讀誦入門指南 →',
+      'buddhist-scripture-reading-apps': '讀佛經與聽經 App 怎麼選 →',
+      'beginner-buddhism-and-ai-dharma-apps': '初學佛、念佛與 AI 問佛 App 指南 →',
+      'meditation-and-sleep-music-apps': '禪修、無廣告冥想與助眠音樂 App 指南 →',
       'buddhist-calm-for-anxiety-sleep': '查看 5 分鐘佛法靜心練習 →',
     },
   },
@@ -288,12 +301,16 @@ const ASO_CARD_COPY = {
     guides: {
       'heart-sutra-plain-guide': 'Read the Heart Sutra Plain-Language Guide →',
       'diamond-sutra-plain-guide': 'Read Four Famous Passages of the Diamond Sutra →',
+      'ksitigarbha-sutra-reading-guide': 'Read the Ksitigarbha Sutra Recitation Guide →',
+      'buddhist-scripture-reading-apps': 'How to Choose a Buddhist Scripture Reading App →',
+      'beginner-buddhism-and-ai-dharma-apps': 'Apps for Beginners, Daily Practice & AI Dharma Q&A →',
+      'meditation-and-sleep-music-apps': 'Ad-Free Meditation, Sitting & Sleep Music Apps →',
       'buddhist-calm-for-anxiety-sleep': 'Try the 5-Minute Buddhist Calm Practice →',
     },
   },
 };
 
-function renderAsoConversionCard(hub, langKey) {
+export function renderAsoConversionCard(hub, langKey) {
   const profile = resolveDharmaHubAsoProfile(hub.slug);
   const copy = ASO_CARD_COPY[langKey];
   const cat = copy.categories[profile.category];
@@ -303,9 +320,14 @@ function renderAsoConversionCard(hub, langKey) {
   const companionCopy = profile.companionApp
     ? copy.companion[profile.companionApp]
     : copy.companion.family;
-  const guideBtnHtml = profile.guideSlug
-    ? `<a class="btn sec" href="${localizedGuidePath(langKey, profile.guideSlug)}">${escapeHtml(copy.guides[profile.guideSlug])}</a>`
-    : '';
+  const guideLabel =
+    profile.guideSlug && Object.hasOwn(copy.guides, profile.guideSlug)
+      ? String(copy.guides[profile.guideSlug] ?? '').trim()
+      : '';
+  const guideBtnHtml =
+    profile.guideSlug && guideLabel
+      ? `<a class="btn sec" href="${escapeHtml(localizedGuidePath(langKey, profile.guideSlug))}">${escapeHtml(guideLabel)}</a>`
+      : '';
 
   return `<aside class="aso-card" data-aso-category="${escapeHtml(profile.category)}">
       <span class="aso-eyebrow">${escapeHtml(copy.eyebrow)}</span>
@@ -570,38 +592,48 @@ function renderDirectoryPage(hubs, langKey) {
 </html>`;
 }
 
-let hubs = [];
-try {
-  hubs = JSON.parse(await readFile(dataPath, 'utf8'));
-} catch {
-  console.warn('No src/content/dharma-hubs-data.json found; skipping dharma hub generation.');
-  process.exit(0);
+export async function buildDharmaHubs({ rootDir = root } = {}) {
+  const hubsDataPath = path.join(rootDir, 'src/content/dharma-hubs-data.json');
+  let hubs = [];
+  try {
+    hubs = JSON.parse(await readFile(hubsDataPath, 'utf8'));
+  } catch {
+    console.warn('No src/content/dharma-hubs-data.json found; skipping dharma hub generation.');
+    return { pageCount: 0, sitemapUrls: [] };
+  }
+
+  const sitemapUrls = [];
+  for (const langKey of ['zh', 'zhTw', 'en']) {
+    const cfg = LANG_CONFIG[langKey];
+    const baseDir = path.join(rootDir, 'dist', cfg.prefix.replace(/^\//, ''));
+    await mkdir(baseDir, { recursive: true });
+    await writeFile(path.join(baseDir, 'index.html'), renderDirectoryPage(hubs, langKey), 'utf8');
+    sitemapUrls.push({ loc: `${ORIGIN}${cfg.prefix}/`, priority: '0.9' });
+
+    for (const hub of hubs) {
+      const slugDir = path.join(baseDir, hub.slug);
+      await mkdir(slugDir, { recursive: true });
+      await writeFile(path.join(slugDir, 'index.html'), renderHubPage(hub, langKey, hubs), 'utf8');
+      sitemapUrls.push({ loc: `${ORIGIN}${cfg.prefix}/${encodeURIComponent(hub.slug)}/`, priority: '0.8' });
+    }
+  }
+
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapUrls.map(
+      (u) =>
+        `  <url>\n    <loc>${escapeHtml(u.loc)}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`,
+    ),
+    '</urlset>',
+  ].join('\n');
+  await writeFile(path.join(rootDir, 'dist/sitemap-dharma.xml'), sitemapXml, 'utf8');
+  return { pageCount: sitemapUrls.length, sitemapUrls };
 }
 
-const sitemapUrls = [];
-for (const langKey of ['zh', 'zhTw', 'en']) {
-  const cfg = LANG_CONFIG[langKey];
-  const baseDir = path.join(root, 'dist', cfg.prefix.replace(/^\//, ''));
-  await mkdir(baseDir, { recursive: true });
-  await writeFile(path.join(baseDir, 'index.html'), renderDirectoryPage(hubs, langKey), 'utf8');
-  sitemapUrls.push({ loc: `${ORIGIN}${cfg.prefix}/`, priority: '0.9' });
-
-  for (const hub of hubs) {
-    const slugDir = path.join(baseDir, hub.slug);
-    await mkdir(slugDir, { recursive: true });
-    await writeFile(path.join(slugDir, 'index.html'), renderHubPage(hub, langKey, hubs), 'utf8');
-    sitemapUrls.push({ loc: `${ORIGIN}${cfg.prefix}/${encodeURIComponent(hub.slug)}/`, priority: '0.8' });
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const result = await buildDharmaHubs();
+  if (result.pageCount > 0) {
+    console.log(`Built ${result.pageCount} trilingual Dharma Topic Hub pages + dist/sitemap-dharma.xml`);
   }
 }
-
-const sitemapXml = [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...sitemapUrls.map(
-    (u) =>
-      `  <url>\n    <loc>${escapeHtml(u.loc)}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`,
-  ),
-  '</urlset>',
-].join('\n');
-await writeFile(path.join(root, 'dist/sitemap-dharma.xml'), sitemapXml, 'utf8');
-console.log(`Built ${sitemapUrls.length} trilingual Dharma Topic Hub pages + dist/sitemap-dharma.xml`);

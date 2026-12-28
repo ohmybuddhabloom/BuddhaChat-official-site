@@ -67,9 +67,19 @@ export const MASTER_HUB_SLUGS = new Set([
   'zaijia-xiuxing',
 ]);
 
-const GUIDE_BY_HUB_SLUG = {
+export const GUIDE_BY_HUB_SLUG = {
   xinjing: 'heart-sutra-plain-guide',
   jingangjing: 'diamond-sutra-plain-guide',
+  dizangjing: 'ksitigarbha-sutra-reading-guide',
+  'dujing-chaojing': 'buddhist-scripture-reading-apps',
+  'xuefo-rumen': 'beginner-buddhism-and-ai-dharma-apps',
+  nianfo: 'beginner-buddhism-and-ai-dharma-apps',
+  'gongke-richang': 'beginner-buddhism-and-ai-dharma-apps',
+  'buddhism-science': 'beginner-buddhism-and-ai-dharma-apps',
+  'chanxiu-rumen': 'meditation-and-sleep-music-apps',
+  'dazuo-shenti': 'meditation-and-sleep-music-apps',
+  'huxi-guanxi': 'meditation-and-sleep-music-apps',
+  'jingxing-shuimian': 'meditation-and-sleep-music-apps',
   'jiaolv-yali': 'buddhist-calm-for-anxiety-sleep',
   'shimian-neihao': 'buddhist-calm-for-anxiety-sleep',
 };
@@ -90,7 +100,7 @@ export function localizedDharmaPath(langKey, slug = '') {
 }
 
 export function resolveDharmaHubAsoProfile(slug) {
-  const guideSlug = GUIDE_BY_HUB_SLUG[slug] || null;
+  const guideSlug = Object.hasOwn(GUIDE_BY_HUB_SLUG, slug) ? GUIDE_BY_HUB_SLUG[slug] : null;
   if (SCRIPTURE_HUB_SLUGS.has(slug)) {
     return {
       category: 'sutras',
