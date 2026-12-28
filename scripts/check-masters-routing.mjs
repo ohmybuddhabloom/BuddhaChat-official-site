@@ -15,6 +15,6 @@ for (const [source, destination] of [
 // main deploys only by hand (deploymentEnabled false); staging may auto-deploy itself and nothing else.
 const deploys = config.git.deploymentEnabled;
 assert.ok(deploys === false || (deploys && deploys['*'] === false && deploys['**'] === false && !deploys.main), 'Git pushes must never auto-deploy main');
-assert.ok(config.rewrites.some(route => route.source === '/download' && route.destination === '/api/page-entry?page=download'));
+assert.ok(config.rewrites.some(route => route.source === '/download' && route.destination === '/api/page-entry?page=download&via=page'));
 assert.ok([...config.rewrites, ...(config.redirects ?? [])].some(route => route.source === '/download/android/latest.apk'), 'Android APK download path must stay reachable');
 console.log('Masters route configuration passed. Does not prove source packaging or a deployed route.');

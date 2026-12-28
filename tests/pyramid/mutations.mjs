@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 
 const changes = {
   R01: ['src/lib/siteRoutes.js', ' || OTHER_SITE.test(target)', ''],
-  R02: ['src/lib/siteRoutes.js', 'paths.some(isPage)', 'paths.every(isPage)'],
+  R02: ['src/lib/siteRoutes.js', 'isPage(paths[0])', 'paths.some(isPage)'],
   R03: ['api/android-apk.js', 'direct: overseasBase', 'direct: mainlandBase'],
   R04: ['src/lib/apkLine.js', 'received[b] - received[a]', 'received[a] - received[b]'],
 }

@@ -54,6 +54,9 @@ from z3 import (
     unsat,
 )
 
+if not __debug__:
+    sys.exit("Do not run this with -O: it removes the assert statements that call the solver.")
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BINDINGS_PATH = Path(__file__).resolve().parent / "model-source-bindings.json"
 

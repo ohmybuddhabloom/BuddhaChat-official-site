@@ -55,21 +55,24 @@ function registeredForm(pathname) {
 }
 
 /**
- * vercel.json marks its catch-all rules with `via=any`. Only the pages with a rule of their own bring
- * a `page=`, so next to that mark it was typed by the visitor and must not choose the page.
+ * Every rule in vercel.json marks what it hands over: `via=page` for the pages with a rule of their own,
+ * `via=any` for the catch-all. Vercel replaces a visitor's parameter of the same name with the rule's
+ * (checked on the live site), so the mark cannot be typed in. A `page=` that came through the catch-all
+ * was typed by the visitor and must not choose the page.
  */
 export function dropVisitorPage(url) {
-  if (url.searchParams.getAll('via').includes('any') && url.searchParams.has('path')) url.searchParams.delete('page')
+  const via = url.searchParams.getAll('via')
+  if (via.includes('any') && !via.includes('page')) url.searchParams.delete('page')
   return url
 }
 
 /** `url` is what the entry function receives: the public address, or the rewritten `?page=` / `?path=`. */
 export function resolveSiteRoute(url) {
   if (ENTRY_PAGES.has(url.searchParams.get('page'))) return { found: true }
-  // A visitor's own ?path= can sit next to the rewritten one, and must not turn a real page into a 404.
+  // Only the first ?path= counts, the one the rule wrote: another one can neither break nor fake a page.
   const rewritten = url.searchParams.getAll('path')
   const paths = (rewritten.length ? rewritten : [url.pathname]).map(normalize)
-  if (paths.some(isPage)) return { found: true }
+  if (isPage(paths[0])) return { found: true }
   if (paths.length > 1) return { found: false }
   // A static page that is missing arrives under its file name.
   const shown = paths[0].replace(/^\/_masters(?=\/)/, '/masters').replace(/\/index\.html$/, '')

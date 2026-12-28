@@ -47,7 +47,7 @@ test('规则 R02：未知路径判缺失，重复路径不劫持下载页', asyn
       assert.deepEqual(resolveSiteRoute(entry(unknown, 'DOWNLOAD')), { found: false })
       assert.deepEqual(resolveSiteRoute(entry('DOWNLOAD', unknown)), { found: false })
       assert.deepEqual(resolveSiteRoute(entry('download', unknown)), { found: true })
-      assert.deepEqual(resolveSiteRoute(entry(unknown, 'download')), { found: true })
+      assert.deepEqual(resolveSiteRoute(entry(unknown, 'download')), { found: false })
     }), options)
 })
 

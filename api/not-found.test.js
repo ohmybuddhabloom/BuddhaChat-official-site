@@ -84,6 +84,11 @@ describe('a visitor who adds ?page= or ?path= changes nothing', () => {
     }
   })
 
+  it('a second ?path= can neither fake nor break a page', async () => {
+    expect((await viaCatchAll('/nope', '&path=me')).status).toBe(404)
+    expect((await viaCatchAll('/me', '&path=nope')).status).toBe(200)
+  })
+
   it('still redirects a wrong case, and never shows our own marker in the address', async () => {
     const page = await viaCatchAll('/Me', '&page=home&ch=a%26b')
     expect(page.status).toBe(308)
@@ -92,7 +97,8 @@ describe('a visitor who adds ?page= or ?path= changes nothing', () => {
 
   it('leaves the pages with their own rule alone', async () => {
     for (const page of ['home', 'download', 'download-en', 'guide-yuanhui']) {
-      for (const extra of ['&path=nope', '&via=any', '&via=x&path=nope']) expect((await open(`/api/page-entry?page=${page}${extra}`)).status, page + extra).toBe(200)
+      // The rule's own mark stands first; whatever the visitor adds, the page stays.
+      for (const extra of ['', '&path=nope', '&via=any', '&via=any&path=nope', '&page=nope&via=any&path=nope']) expect((await open(`/api/page-entry?page=${page}&via=page${extra}`)).status, page + extra).toBe(200)
     }
   })
 })

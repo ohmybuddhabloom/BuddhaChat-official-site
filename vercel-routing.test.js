@@ -44,7 +44,7 @@ describe('website product routing', () => {
     expect(rewrites[storyRoute]).toEqual({
       source: '/',
       has: [{ type: 'query', key: 'story' }],
-      destination: '/api/page-entry?page=home',
+      destination: '/api/page-entry?page=home&via=page',
     })
     expect(homeRoute).toBeGreaterThan(storyRoute)
     expect(rewrites[homeRoute].has).toBeUndefined()
@@ -73,15 +73,15 @@ describe('website product routing', () => {
     expect(config.rewrites).toEqual(expect.arrayContaining([
       {
         source: '/download',
-        destination: '/api/page-entry?page=download',
+        destination: '/api/page-entry?page=download&via=page',
       },
       {
         source: '/download/',
-        destination: '/api/page-entry?page=download',
+        destination: '/api/page-entry?page=download&via=page',
       },
       {
         source: '/download/yuanhui',
-        destination: '/api/page-entry?page=download',
+        destination: '/api/page-entry?page=download&via=page',
       },
     ]))
   })
@@ -108,11 +108,11 @@ describe('website product routing', () => {
     expect(config.rewrites).toEqual(expect.arrayContaining([
       {
         source: '/guide/yuanhui',
-        destination: '/api/page-entry?page=guide-yuanhui',
+        destination: '/api/page-entry?page=guide-yuanhui&via=page',
       },
       {
         source: '/guide/yuanhui/',
-        destination: '/api/page-entry?page=guide-yuanhui',
+        destination: '/api/page-entry?page=guide-yuanhui&via=page',
       },
     ]))
   })
@@ -278,7 +278,7 @@ describe('website product routing', () => {
 
     expect(destinationFor('www.buddhachat.online', '/music')).toBe('https://buddhachat-music.vercel.app/music/')
     expect(destinationFor('www.buddhachat.online', '/music/assets/index.js')).toBe('https://buddhachat-music.vercel.app/music/assets/index.js')
-    expect(destinationFor('www.buddhachat.online', '/')).toBe('/api/page-entry?page=home')
+    expect(destinationFor('www.buddhachat.online', '/')).toBe('/api/page-entry?page=home&via=page')
     expect(destinationFor('www.buddhachat.online', '/api/music/state')).toBe('https://zentube.buddhachat.online/api/music/state')
   })
 })

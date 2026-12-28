@@ -399,7 +399,7 @@
           "key": "story"
         }
       ],
-      "destination": "/api/page-entry?page=home"
+      "destination": "/api/page-entry?page=home&via=page"
     },
     {
       "source": "/",
@@ -407,27 +407,27 @@
     },
     {
       "source": "/download",
-      "destination": "/api/page-entry?page=download"
+      "destination": "/api/page-entry?page=download&via=page"
     },
     {
       "source": "/download/",
-      "destination": "/api/page-entry?page=download"
+      "destination": "/api/page-entry?page=download&via=page"
     },
     {
       "source": "/download/yuanhui",
-      "destination": "/api/page-entry?page=download"
+      "destination": "/api/page-entry?page=download&via=page"
     },
     {
       "source": "/download/en",
-      "destination": "/api/page-entry?page=download-en"
+      "destination": "/api/page-entry?page=download-en&via=page"
     },
     {
       "source": "/guide/yuanhui",
-      "destination": "/api/page-entry?page=guide-yuanhui"
+      "destination": "/api/page-entry?page=guide-yuanhui&via=page"
     },
     {
       "source": "/guide/yuanhui/",
-      "destination": "/api/page-entry?page=guide-yuanhui"
+      "destination": "/api/page-entry?page=guide-yuanhui&via=page"
     },
     {
       "source": "/downloads/android/latest.json",
