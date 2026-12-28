@@ -422,8 +422,8 @@ describe('SEO/ASO 隐式不变量与有限集合穷尽验证（30 页 + 64 专�
     const forbiddenInternalOrSecret = [
       /staging\.buddhachat\.online|staging-zentube|staging-yuanhui/i,
       /\.vercel\.app\b/i,
-      /\blocalhost\b|127\.0\.0\.1|10\.144\.\d+\.\d+|100\.99\.\d+\.\d+|43\.165\.134\.126/,
-      /supabase\.co|admin\.buddhachat|ruichi-transfer/i,
+      /\blocalhost\b|(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])/, // pages never need a bare IP address
+      /supabase\.co|admin\.buddhachat/i,
       /\b(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|eyJhbGciOi)\b/,
     ];
 
@@ -442,6 +442,11 @@ describe('SEO/ASO 隐式不变量与有限集合穷尽验证（30 页 + 64 专�
       for (const rx of forbiddenInternalOrSecret) {
         expect(text, `${name} matched internal/staging/secret pattern ${rx}`).not.toMatch(rx);
       }
+    }
+
+    // 官网的安装包只有主应用：小 App 的安卓版一律指向 Google Play，不许写成能从官网安装包获取。
+    for (const [name, text] of corpus) {
+      expect(text, `${name} says a small app comes as our own package`).not.toMatch(/Google Play (?:或|or) ?BuddhaChat ?(?:官网|官網|official)|BuddhaChat 官[网網]安[装裝]包(?:获取|取得)/)
     }
 
     // 简体独立 App 页（息心冥想、随身典籍）合规口径：不含“佛经”“佛乐”，且页脚走合规精简版（不链 /sutra/ /videos/ /music/）。

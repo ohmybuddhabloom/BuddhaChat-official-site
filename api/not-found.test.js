@@ -23,7 +23,7 @@ async function open(url) {
 
 // What the last two rewrites in vercel.json hand over for a public address.
 const viaCatchAll = (pathname, query = '') =>
-  open(`/api/page-entry?path=${encodeURIComponent(pathname.replace(/^\/+|\/+$/g, ''))}${query}`)
+  open(`/api/page-entry?path=${encodeURIComponent(pathname.replace(/^\/+|\/+$/g, ''))}&via=any${query}`)
 
 describe('missing pages answer 404', () => {
   it.each([
@@ -64,6 +64,36 @@ describe('missing pages answer 404', () => {
     expect((await viaCatchAll('/nope', '&ch=poster&utm_source=x')).status).toBe(404)
     expect((await viaCatchAll('/nope', '&story=children-of-scripture')).status).toBe(404)
     expect((await open('/nope')).status).toBe(404)
+  })
+})
+
+// Every pair of a page name and an address, so a visitor's own ?page= can neither fake nor break a page.
+describe('a visitor who adds ?page= or ?path= changes nothing', () => {
+  const NAMES = ['home', 'download', 'download-en', 'guide-yuanhui', 'nope', '']
+
+  it.each(['/nope', '/guides/nope', '/s/nope/1', '/assets/gone.js'])('%s stays missing', async (pathname) => {
+    for (const name of NAMES) expect((await viaCatchAll(pathname, `&page=${name}`)).status, name).toBe(404)
+  })
+
+  it.each(['/me', '/join/ABCD12', '/guide/app-faq', '/download'])('%s stays a page and keeps its own title', async (pathname) => {
+    const plain = await viaCatchAll(pathname)
+    for (const name of NAMES) {
+      const page = await viaCatchAll(pathname, `&page=${name}`)
+      expect(page.status, name).toBe(200)
+      expect(page.body, name).toBe(plain.body)
+    }
+  })
+
+  it('still redirects a wrong case, and never shows our own marker in the address', async () => {
+    const page = await viaCatchAll('/Me', '&page=home&ch=a%26b')
+    expect(page.status).toBe(308)
+    expect(page.headers.location).toBe('/me?page=home&ch=a%26b')
+  })
+
+  it('leaves the pages with their own rule alone', async () => {
+    for (const page of ['home', 'download', 'download-en', 'guide-yuanhui']) {
+      for (const extra of ['&path=nope', '&via=any', '&via=x&path=nope']) expect((await open(`/api/page-entry?page=${page}${extra}`)).status, page + extra).toBe(200)
+    }
   })
 })
 
@@ -128,7 +158,7 @@ describe('addresses that only redirect survive a trailing slash', () => {
     expect(page.status).toBe(308)
     expect(page.headers.location).toBe(`${pathname}?t=754`)
     // Without the slash another rule answers, so the redirect cannot come back here.
-    expect(vercelRuleFor(pathname).rewrite).not.toBe('/api/page-entry?path=:path*')
+    expect(vercelRuleFor(pathname).rewrite).not.toBe('/api/page-entry?path=:path*&via=any')
   })
 
   it('never redirects off the site', async () => {
