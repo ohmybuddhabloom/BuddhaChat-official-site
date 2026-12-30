@@ -1,3 +1,4 @@
+import * as fc from 'fast-check'
 import { EventEmitter } from 'node:events'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -87,6 +88,45 @@ describe('api/analytics', () => {
       },
     })
     expect(readJson(res)).toEqual({ ok: true })
+  })
+
+  it('keeps the linked visit ids and the Android Google app as a source', async () => {
+    const req = createRequest({
+      body: {
+        eventName: 'cta_click',
+        visitorId: 'visitor_123',
+        referrer: 'android-app://com.google.android.googlequicksearchbox/https/www.google.com?q=secret',
+        metadata: { sutraSession: 'session a', videoSession: 42, otherSession: 'session_c' },
+      },
+    })
+
+    await handler(req, createResponse())
+
+    expect(insertAnalyticsEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        referrer: 'android-app://com.google.android.googlequicksearchbox',
+        metadata: { sutraSession: 'session_a' },
+      }),
+    )
+  })
+
+  it('stores only known, cleaned fields whatever a client sends', async () => {
+    const known = ['targetProduct', 'placement', 'contentId', 'contentSlug', 'scene', 'playbackSource', 'sutraSession', 'videoSession', 'queryLength', 'resultCount']
+    await fc.assert(fc.asyncProperty(
+      fc.dictionary(fc.oneof(fc.constantFrom(...known), fc.string()), fc.jsonValue()),
+      fc.oneof(fc.webUrl({ withQueryParameters: true, withFragments: true }), fc.string(), fc.string().map((tail) => `android-app://com.example.app/${tail}`)),
+      async (metadata, referrer) => {
+        insertAnalyticsEvent.mockClear()
+        await handler(createRequest({ body: { eventName: 'cta_click', visitorId: 'v', metadata, referrer } }), createResponse())
+
+        const [stored] = insertAnalyticsEvent.mock.calls[0]
+        for (const [key, value] of Object.entries(stored.metadata)) {
+          expect(known).toContain(key)
+          if (key.endsWith('Session')) expect(value).toMatch(/^[a-zA-Z0-9_.:-]{1,120}$/)
+        }
+        expect(stored.referrer ?? '').not.toMatch(/[?#]/)
+      },
+    ))
   })
 
   it('rejects unsupported event names', async () => {

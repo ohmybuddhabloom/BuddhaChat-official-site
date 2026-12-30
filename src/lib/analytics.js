@@ -1,6 +1,12 @@
 const visitorStorageKey = 'buddhachat-official:analytics-visitor-id:v1'
 const sessionStorageKey = 'buddhachat-official:analytics-session-id:v1'
 const channelStorageKey = 'buddhachat-official:analytics-channel-code:v1'
+// The scripture and video sites share this origin and count visits under their own keys. Sending their
+// ids along lets a report follow one visit from a search result there to a store button here.
+const linkedSessionKeys = {
+  sutraSession: 'koodo-scripture-reader:analytics-session-id:v1',
+  videoSession: 'zentube:buddhabloom-analytics-session-id:v1',
+}
 
 function createId(prefix) {
   const random =
@@ -62,6 +68,18 @@ function cleanMetadata(metadata = {}) {
   )
 }
 
+function linkedSessions() {
+  return Object.fromEntries(
+    Object.entries(linkedSessionKeys).map(([name, key]) => {
+      try {
+        return [name, window.sessionStorage.getItem(key) ?? undefined]
+      } catch {
+        return [name, undefined]
+      }
+    }),
+  )
+}
+
 function currentPath() {
   const { pathname, search } = window.location
   const params = new URLSearchParams()
@@ -77,6 +95,9 @@ function currentPath() {
 
 function cleanReferrer() {
   if (!document.referrer) return null
+  // The Google app on Android sends android-app://…, whose URL origin reads as "null".
+  const app = document.referrer.match(/^android-app:\/\/[\w.-]+/)
+  if (app) return app[0]
 
   try {
     const url = new URL(document.referrer)
@@ -122,7 +143,7 @@ export function trackOfficialEvent(eventName, metadata = {}) {
       path: currentPath(),
       referrer: cleanReferrer(),
       userAgent: navigator.userAgent || null,
-      metadata: cleanMetadata(metadata),
+      metadata: cleanMetadata({ ...linkedSessions(), ...metadata }),
     }),
     keepalive: true,
   }).catch(() => undefined)
