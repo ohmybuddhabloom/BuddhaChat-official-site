@@ -30,7 +30,7 @@
   <nav class="langs" aria-label="Language"><a href="#en">English</a><a href="#zh-Hans">简体中文</a><a href="#zh-Hant">繁體中文</a></nav>
   <section id="en" lang="en">
   <h1>Wan Xing Account Deletion</h1>
-  <p class="date">Last updated: December 21, 2026</p>
+  <p class="date">Last updated: December 30, 2026</p>
   <p>You can delete your Wan Xing account and the data linked to it at any time.</p>
   <ul>
     <li>In the App: open "Me" (我的), tap "Account" (账号), then "Delete account" (删除账号) and confirm.</li>
@@ -43,7 +43,7 @@
   </section>
   <section id="zh-Hans" lang="zh-Hans">
   <h1>万行 账号删除</h1>
-  <p class="date">更新日期：2026 年 12 月 21 日</p>
+  <p class="date">更新日期：2026 年 12 月 30 日</p>
   <p>你可以随时删除你的万行账号及其关联数据。</p>
   <ul>
     <li>在 App 内：打开“我的”，点“账号”，再点“删除账号”并确认。</li>
@@ -56,7 +56,7 @@
   </section>
   <section id="zh-Hant" lang="zh-Hant">
   <h1>萬行 帳號刪除</h1>
-  <p class="date">更新日期：2026 年 12 月 21 日</p>
+  <p class="date">更新日期：2026 年 12 月 30 日</p>
   <p>你可以隨時刪除你的萬行帳號及其關聯資料。</p>
   <ul>
     <li>在 App 內：開啟“我的”，點“帳號”，再點“刪除帳號”並確認。</li>
@@ -67,5 +67,14 @@
   </ul>
   <p>透過電子郵件提出的刪除請求，我們會在 30 天內完成並回覆確認。</p>
   </section>
+  <script>
+    var to = (function sectionFor(hash, languages) {
+  if (hash) return null;
+  const first = (languages || []).find((x) => /^(zh|en)/i.test(x)) || '';
+  if (!/^zh/i.test(first)) return null;
+  return !/hans/i.test(first) && /hant|-(tw|hk|mo)/i.test(first) ? 'zh-Hant' : 'zh-Hans';
+})(location.hash, navigator.languages || [navigator.language]);
+    if (to) location.replace('#' + to);
+  </script>
 </body>
 </html>
