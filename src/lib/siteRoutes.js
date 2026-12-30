@@ -54,6 +54,15 @@ function registeredForm(pathname) {
   return null
 }
 
+/**
+ * vercel.json marks its catch-all rules with `via=any`. Only the pages with a rule of their own bring
+ * a `page=`, so next to that mark it was typed by the visitor and must not choose the page.
+ */
+export function dropVisitorPage(url) {
+  if (url.searchParams.getAll('via').includes('any') && url.searchParams.has('path')) url.searchParams.delete('page')
+  return url
+}
+
 /** `url` is what the entry function receives: the public address, or the rewritten `?page=` / `?path=`. */
 export function resolveSiteRoute(url) {
   if (ENTRY_PAGES.has(url.searchParams.get('page'))) return { found: true }

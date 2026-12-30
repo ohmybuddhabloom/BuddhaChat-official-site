@@ -254,6 +254,27 @@ describe('AppDownloadPage', () => {
     expect(assign).toHaveBeenLastCalledWith('/api/android-apk?line=direct')
   })
 
+  it('still offers the stable link when only one line survives the test and then stalls', async () => {
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Linux; Android 15)', platform: 'Linux armv8l' })
+    const assign = vi.fn()
+    vi.stubGlobal('location', { ...window.location, href: 'https://www.buddhachat.online/download', search: '', assign })
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      const line = /line=(\w+)/.exec(String(url))?.[1]
+      if (!line) return { ok: true, json: async () => androidRelease }
+      // The browser may refuse to measure a line that would still download.
+      if (line === 'direct') throw new TypeError('Failed to fetch')
+      if (line === 'tokyo') return { ok: true, body: new ReadableStream({ start: (controller) => controller.close() }) }
+      return { ok: true, body: new ReadableStream({ start: (controller) => controller.enqueue(new Uint8Array(512 * 1024)) }) }
+    }))
+    render(<AppDownloadPage />)
+    await screen.findByText('版本 1.3.1 · 官网直供 · 安装步骤可查看')
+    fireEvent.click(screen.getByRole('button', { name: /安卓安装包下载/ }))
+    fireEvent.click(await screen.findByRole('link', { name: '继续下载官方 APK' }))
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/api/android-apk?line=hk'))
+    fireEvent.click(await screen.findByRole('button', { name: '下载慢？换条线路重新下载' }))
+    expect(assign).toHaveBeenLastCalledWith(androidRelease.apkUrl)
+  })
+
   it('shows the five product advantages', () => {
     render(<AppDownloadPage />)
 

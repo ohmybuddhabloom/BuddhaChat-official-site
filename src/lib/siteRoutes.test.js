@@ -4,7 +4,7 @@ import { ASO_PAGES } from '../../scripts/aso-landing-data.mjs'
 import { vercelRuleFor } from '../test/vercelRoute.js'
 import { resolveSiteRoute } from './siteRoutes.js'
 
-const CATCH_ALL = '/api/page-entry?path=:path*'
+const CATCH_ALL = '/api/page-entry?path=:path*&via=any'
 
 /** Why a public address is served, or null when it would end on the 404 page. */
 function servedBy(pathname) {

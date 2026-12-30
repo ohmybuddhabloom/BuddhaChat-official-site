@@ -17,7 +17,7 @@
     "description": "/apps/*、/guides/* 与 /:path*/、/:path* 顺序重写优先级规则",
     "firstLine": "    {",
     "lastLine": "    }",
-    "sha256": "3d2697092ac14e30cc48f438a64d0609ba653d7c93d3b2dc53230534f095fb1a"
+    "sha256": "e5d0bbc55606bede764fbd738221b6b6f0c65d8ca00fc05294fec5a7ad311b97"
   },
   {
     "ruleId": "T2_hubSlugPartitions",

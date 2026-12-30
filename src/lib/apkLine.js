@@ -17,6 +17,14 @@ export function apkLineUrl(apkUrl, line) {
 }
 
 /**
+ * What the visitor can pick from, best first; null is the stable link. There are always at least two:
+ * a line that won the test can still stall, and a line the browser may not measure can still download.
+ */
+export function apkChoices(ranked) {
+  return ranked.length ? [...ranked, null] : [null, ...APK_LINES]
+}
+
+/**
  * Lines ordered fastest first, or [] when no line delivered anything. Lines that failed outright are
  * left out (Tokyo does while it forwards to Hong Kong: that redirect has no CORS headers); lines
  * that were merely slower stay, so the visitor can still switch to them.

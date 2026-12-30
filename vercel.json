@@ -709,11 +709,11 @@
     },
     {
       "source": "/:path*/",
-      "destination": "/api/page-entry?path=:path*"
+      "destination": "/api/page-entry?path=:path*&via=any"
     },
     {
       "source": "/:path*",
-      "destination": "/api/page-entry?path=:path*"
+      "destination": "/api/page-entry?path=:path*&via=any"
     }
   ],
   "git": {
