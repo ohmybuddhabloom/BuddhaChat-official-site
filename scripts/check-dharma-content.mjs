@@ -12,6 +12,14 @@ const unsafe = [
 const mental = /精神(?:分裂|疾病|病)|抑[郁鬱]|[憂忧]鬱症|躁[鬱郁]症|恐慌症|强迫症|強迫症|mental illness|depression/i;
 const advice = /及[時时]就[醫医]|seek.{0,30}(medical|professional)|see.{0,20}(doctor|professional)/i;
 
+// 负责人 2026-12-30 定：这 4 条法师视频恢复推荐。只放行编号和原标题都对上的标题，站方摘要照查。
+export const ownerKept = new Map([
+  ['ekqmlgibpFj', '20多年的精神疾病，念佛治好了！【大安法师开示】'],
+  ['-vyzz3oBeZQ', '经咒治疗抑郁'],
+  ['eB2_F7qw6Q4', 'Place SALT in Your Room Like THIS for Rapid Financial Growth || Shi Heng Yi Motivation'],
+  ['DSdUgfhoxvn', '医学上说人只能活到“基因允许的岁数”，延长不了寿命。但是佛教却讲修行可以“延寿”。——万行法师'],
+]);
+
 export function problems(hub) {
   const errors = [];
   const check = (label, text) => {
@@ -32,10 +40,14 @@ export function problems(hub) {
     if (hub.slug === 'chizhou' && (/池州|九[华華]山|Chizhou|Jiuhua/i.test(text) || !/持咒|mantra/i.test(text))) errors.push(lang + ' 持咒文不对题');
     if (hub.slug === 'donghuachan' && (/天童|曹洞|Tiantong|Caodong/i.test(text) || !/万行|萬行|Wanxing/i.test(text))) errors.push(lang + ' 东华禅出处');
   }
-  for (const item of [...hub.articles, ...hub.videos]) {
-    check(item.id, item.title + '\n' + (item.answerFirst || ''));
-    if (/[a-z]{3}/i.test(item.answerFirst || '')) errors.push(item.id + ' 摘要夹英文');
-  }
+  const checkItem = (item, kept) => {
+    const summary = item.answerFirst || '';
+    check(item.id, kept ? summary : item.title + '\n' + summary);
+    if (kept && mental.test(item.title) && !advice.test(summary)) errors.push(item.id + ' 缺少及时就医提示');
+    if (/[a-z]{3}/i.test(summary)) errors.push(item.id + ' 摘要夹英文');
+  };
+  for (const item of hub.articles) checkItem(item, false);
+  for (const item of hub.videos) checkItem(item, ownerKept.get(item.id) === item.title);
   return errors;
 }
 

@@ -5,7 +5,7 @@ import path from 'node:path';
 import * as fc from 'fast-check';
 import * as OpenCC from 'opencc-js';
 import { buildDharmaHubs } from './build-dharma-hubs.mjs';
-import { problems } from './check-dharma-content.mjs';
+import { ownerKept, problems } from './check-dharma-content.mjs';
 import hubs from '../src/content/dharma-hubs-data.json';
 
 const routes = { zh: '/dharma/', zhTw: '/dharma/zh-hant/', en: '/dharma/en/' };
@@ -13,6 +13,42 @@ const origin = 'https://www.buddhachat.online';
 const topic = slug => hubs.find(h => h.slug === slug);
 
 describe('专题、推荐与三语目录', () => {
+  it('负责人 2026-12-30 定：4 条视频回到原来的 7 个推荐位', () => {
+    const places = {
+      ekqmlgibpFj: [['amituojing', 9]], '-vyzz3oBeZQ': [['chizhou', 5]],
+      'eB2_F7qw6Q4': [['caifu-bushi', 9], ['mengjing-ganying', 5], ['buddhism-science', 8]],
+      DSdUgfhoxvn: [['shengbing-yangsheng', 8], ['buddhism-science', 15]],
+    };
+    const found = hubs.flatMap(h => h.videos.flatMap((v, i) => ownerKept.has(v.id) ? [[v.id, h.slug, i]] : []));
+    expect(found.sort()).toEqual(Object.entries(places).flatMap(([id, at]) => at.map(([slug, i]) => [id, slug, i])).sort());
+    for (const h of hubs) expect(new Set(h.videos.map(v => v.id)).size).toBe(h.videos.length);
+  });
+
+  it('只放行这 4 个标题本身：换标题、换编号、加摘要、用在问答上，照样报错', () => {
+    const others = hubs.flatMap(h => h.videos).filter(v => !ownerKept.has(v.id)).map(v => v.id);
+    fc.assert(fc.property(fc.constantFrom(...ownerKept.entries()), fc.constantFrom(...others), fc.integer({ min: 0, max: hubs.length - 1 }),
+      fc.constantFrom('念佛治好了抑郁症', '盐水吸引财富', '增福延寿', '激活自愈基因'), fc.integer({ min: 0, max: 4 }),
+      ([id, title], other, index, phrase, way) => {
+        const h = structuredClone(hubs[index]);
+        const advice = '如有持续困扰，请及时就医。';
+        const item = [{ id, title: title + ' ' + phrase, answerFirst: advice }, { id: other, title, answerFirst: advice },
+          { id, title, answerFirst: advice + phrase }, null, { id, title: title.slice(1), answerFirst: advice }][way];
+        if (item) h.videos.push(item); else h.articles.push({ id, title, answerFirst: advice });
+        return problems(h).length > 0;
+      }), { numRuns: 400, seed: 20261230 });
+  });
+
+  it('提到精神疾病的两条必须带就医提示，另外两条不配站方摘要', () => {
+    const summary = id => [...new Set(hubs.flatMap(h => h.videos).filter(v => v.id === id).map(v => v.answerFirst))];
+    for (const id of ['ekqmlgibpFj', '-vyzz3oBeZQ']) expect(summary(id)).toEqual(['本站提示：如有精神疾病或持续的情绪困扰，请及时就医。宗教修行不能替代专业诊疗。']);
+    for (const id of ['eB2_F7qw6Q4', 'DSdUgfhoxvn']) expect(summary(id)).toEqual(['']);
+    for (const id of ['ekqmlgibpFj', '-vyzz3oBeZQ']) {
+      const h = structuredClone(hubs.find(x => x.videos.some(v => v.id === id)));
+      h.videos.find(v => v.id === id).answerFirst = '';
+      expect(problems(h)).toEqual([id + ' 缺少及时就医提示']);
+    }
+  });
+
   it('逐条检查站方说明、问答、推荐标题和摘要', () => {
     expect(hubs.flatMap(h => problems(h).map(p => h.slug + ' ' + p))).toEqual([]);
   });
