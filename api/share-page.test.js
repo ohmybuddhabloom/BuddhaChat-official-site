@@ -252,7 +252,7 @@ describe('佛乐 and 藏经阁 share pages', () => {
     expect(page.status).toBe(200)
     expect(page.meta.title).toBe('百字明｜梵音与藏音')
     expect(page.meta.description).toBe('梵音与藏音 · 4 分钟')
-    expect(page.data.media).toEqual({ kind: 'audio', audioUrl: 'https://buddha-tokyo-1300001083.cos.ap-tokyo.myqcloud.com/audio/%E7%99%BE%E5%AD%97%E6%98%8E.mp3', durationSec: 214 })
+    expect(page.data.media).toEqual({ kind: 'audio', audioUrl: 'https://dl.buddhachat.online/r2/audio/%E7%99%BE%E5%AD%97%E6%98%8E.mp3', durationSec: 214 })
     // The catalog is production's in both environments, read with the public anon key.
     expect(seen[0][0]).toMatch(/^https:\/\/xqibxlpzghveyqemprjr\.supabase\.co\/rest\/v1\/music_tracks\?.*id=eq\.1&is_published=eq\.true/)
     expect(seen[0][1]).toBe('eyJ')
