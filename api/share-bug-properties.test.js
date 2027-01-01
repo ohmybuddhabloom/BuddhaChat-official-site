@@ -57,7 +57,7 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
   it('#124：封面只从白名单 HTTPS 主机（佛乐、藏经阁、日行一善按路径）取，任何别的地址一律丢弃', async () => {
     const host = fc.oneof(
       fc.constantFrom('customer-abc123.cloudflarestream.com', 'videodelivery.net', 'imagedelivery.net', 'yuanhui.buddhachat.online', 'staging-yuanhui.buddhachat.online',
-        'buddha-tokyo-1300001083.cos.ap-tokyo.myqcloud.com', 'www.buddhachat.online', 'staging.buddhachat.online', 'xqibxlpzghveyqemprjr.supabase.co', 'bjswjgadnariutxibsfh.supabase.co',
+        'buddha-tokyo-1300001083.cos.ap-tokyo.myqcloud.com', 'media.buddhachat.cc', 'www.buddhachat.online', 'staging.buddhachat.online', 'xqibxlpzghveyqemprjr.supabase.co', 'bjswjgadnariutxibsfh.supabase.co',
         '169.254.169.254', 'localhost', 'evil.com', 'cloudflarestream.com.evil.com', 'buddhachat.net'),
       fc.domain(),
     )
@@ -72,7 +72,7 @@ describe('1.4.5 任务8 修过的缺陷：全称性质', () => {
       expect(parsed.username + parsed.password + parsed.port).toBe('')
       expect(parsed.pathname.includes('..')).toBe(false)
       const h = parsed.hostname
-      const byHost = /^customer-[a-z0-9]+\.cloudflarestream\.com$|^videodelivery\.net$|^imagedelivery\.net$|^(?:staging-)?yuanhui\.buddhachat\.online$|^buddha-tokyo-1300001083\.cos\.ap-tokyo\.myqcloud\.com$/.test(h)
+      const byHost = /^customer-[a-z0-9]+\.cloudflarestream\.com$|^videodelivery\.net$|^imagedelivery\.net$|^(?:staging-)?yuanhui\.buddhachat\.online$|^media\.buddhachat\.cc$/.test(h)
       const byPath = (h === 'www.buddhachat.online' && /^\/music\/assets\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(parsed.pathname))
         || (/^(?:www|staging)\.buddhachat\.online$/.test(h) && /^\/share\/deed\/[a-z0-9-]+\.jpg$/.test(parsed.pathname))
         || (/^(?:xqibxlpzghveyqemprjr|bjswjgadnariutxibsfh)\.supabase\.co$/.test(h) && parsed.pathname.startsWith('/storage/v1/object/public/cangjing/'))
