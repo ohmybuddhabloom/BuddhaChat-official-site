@@ -18,6 +18,7 @@ const METADATA_STRING_KEYS = new Set([
   'scene',
   'playbackSource',
 ])
+const METADATA_ID_KEYS = new Set(['sutraSession', 'videoSession'])
 const METADATA_NUMBER_KEYS = new Set(['queryLength', 'resultCount'])
 
 function cleanString(value, maxLength) {
@@ -81,6 +82,11 @@ function cleanReferrer(value) {
     return null
   }
 
+  const app = referrer.match(/^android-app:\/\/[\w.-]+/)
+  if (app) {
+    return app[0]
+  }
+
   try {
     const url = new URL(referrer)
     return `${url.origin}${url.pathname}`.slice(0, 512)
@@ -101,6 +107,13 @@ function cleanMetadata(value) {
       const cleaned = cleanString(entryValue, 120)
       if (cleaned) {
         metadata[key] = cleaned
+      }
+    }
+
+    if (METADATA_ID_KEYS.has(key)) {
+      const id = cleanId(entryValue)
+      if (id) {
+        metadata[key] = id
       }
     }
 
