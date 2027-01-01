@@ -13,7 +13,7 @@ const IMAGE_HOSTS = [
   /^videodelivery\.net$/,
   /^imagedelivery\.net$/,
   /^(?:staging-)?yuanhui\.buddhachat\.online$/,
-  /^buddha-tokyo-1300001083\.cos\.ap-tokyo\.myqcloud\.com$/,
+  /^media\.buddhachat\.cc$/,
 ]
 
 /** A cover we may fetch, sized for a 1200×630 card when the host can crop; anything else is dropped. */
@@ -234,7 +234,7 @@ async function loadMusic(id, env, fetcher, params = {}) {
   try {
     const published = new URL(track.audio_url)
     if (published.protocol === 'https:' && published.hostname === 'music.buddhachat.online' && published.pathname.startsWith('/audio/')) {
-      audioUrl = new URL(published.pathname, MUSIC_CATALOG.audioOrigin).toString()
+      audioUrl = `${MUSIC_CATALOG.audioBase}${published.pathname}`
     }
   } catch {
     audioUrl = null

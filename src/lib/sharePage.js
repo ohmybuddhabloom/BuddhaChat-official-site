@@ -42,11 +42,11 @@ const ENVIRONMENTS = {
 }
 
 // 佛乐 reads production's catalog in both environments (the App's EXPO_PUBLIC_MUSIC_SUPABASE_URL), and
-// plays from the Tokyo copy of music.buddhachat.online/audio, which Mainland China reaches.
+// plays the R2 copy through the Tokyo node, which Mainland China reaches. A path prefix, so append to it.
 export const MUSIC_CATALOG = {
   supabase: 'https://xqibxlpzghveyqemprjr.supabase.co',
   anonKey: ENVIRONMENTS.production.mainAnonKey,
-  audioOrigin: 'https://buddha-tokyo-1300001083.cos.ap-tokyo.myqcloud.com',
+  audioBase: 'https://dl.buddhachat.online/r2',
 }
 
 const STAGING_HOSTS = /^(?:staging\.buddhachat\.online|buddha-chat-official-site-env-staging-chenjunyu-1990s-projects\.vercel\.app)$/i
